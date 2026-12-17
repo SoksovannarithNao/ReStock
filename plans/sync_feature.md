@@ -216,7 +216,7 @@ the owner.
 
 -   Each logged conflict records the product, field, kept value,
     replaced value, the device and edit time of each side, the conflict
-    type (overwrite or delete versus edit), and a status (unseen, seen,
+    type (overwrite, delete versus edit, or stale delete), and a status (unseen, seen,
     restored, or dismissed).
 -   Conflict log entries are downloaded through the same change download
     as other data.
@@ -228,7 +228,15 @@ the owner.
     like any other update. Status only moves forward (unseen, then seen,
     then restored or dismissed), so the server keeps the furthest
     status.
--   Conflict log entries are kept for 90 days.
+-   Conflict log entries are kept for 90 days. Delete-versus-edit and
+    stale-delete entries are removed only after the owner has answered
+    them; unanswered ones stay until the owner picks.
+-   A delete that is not applied because the product changed (see
+    above) is logged as a stale-delete entry, which offers **Delete
+    anyway** or **Keep**.
+-   Category conflicts are not logged: the newest edit wins, and a
+    category deleted on one phone stays deleted even if renamed on
+    another.
 
 ### Data integrity safeguards
 
@@ -238,6 +246,12 @@ the owner.
     overwritten by the latest edit.
 -   Record stock-in, stock-out, and adjustment activity as separate
     stock movements.
+-   An Adjust movement stores the counted quantity. A product's stock is
+    its latest count plus the movements dated after it.
+-   Stock movements can never be edited or deleted. Corrections are new
+    movements.
+-   A product's currency, cost price and sell price are resolved as one
+    block in conflicts: the newest edit wins all three.
 -   Stock may go below zero when stock-out movements from separate
     devices are combined. Negative stock is shown in red, and the owner
     corrects it with an adjustment.

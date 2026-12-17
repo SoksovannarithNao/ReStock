@@ -17,6 +17,13 @@
 
 -   The backend issues its own JWTs: a short-lived access token that
     carries the Business ID, and a long-lived refresh token.
+-   The login (refresh token) belongs to the account, not to one
+    business. An account can have up to 3 businesses.
+-   The app gets a separate access token (business pass) for each of the
+    account's businesses from one extra endpoint, so switching business
+    is instant and background sync covers every business.
+-   With Google sign-in, the server checks the Google login and then
+    issues its own tokens.
 
 ## 4. Synchronization Triggers
 

@@ -1,0 +1,406 @@
+# ReStock --- Data Model
+
+## 1. Storage Rules
+
+-   **IDs:** every record and every sync operation uses a UUIDv7. Phones
+    create the IDs, so records can be made offline. PostgreSQL stores
+    them in its `uuid` type; SQLite stores them as lowercase `TEXT`, so
+    text order matches PostgreSQL's `uuid` order.
+-   **Quantities:** whole thousandths of the unit (2.5 kg = `2500`).
+    `BIGINT` in PostgreSQL, `INTEGER` in SQLite. At most 3 decimals.
+-   **Prices:** whole smallest units plus a currency. USD in cents
+    ($1.25 = `125`), riel in whole riel (5,000 riel = `5000`). Riel must
+    be a multiple of 100.
+-   **Times:** always stored as UTC instants (`timestamptz` in
+    PostgreSQL, Unix milliseconds `INTEGER` in SQLite). Reports and the
+    Dashboard split days using the business's `time_zone`.
+-   **Deletes:** a deleted product or category keeps its row, with
+    `deleted_at` set, on the server and on phones (the tombstone).
+    Undelete clears `deleted_at`.
+-   **Current stock:** never stored on the server and never synced. Each
+    phone keeps a cached `stock_qty` on its products (see 3.3).
+-   **Business scoping:** on the server, every business table's primary
+    key is `(business_id, id)`, and `category_id` / `product_id` are
+    composite foreign keys `(business_id, …)`. A record ID from one
+    business can never touch another business's rows.
+
+## 2. Server (PostgreSQL)
+
+### 2.1 accounts
+
+| Column            | Type        | Notes                                     |
+|-------------------|-------------|-------------------------------------------|
+| id                | uuid PK     |                                           |
+| email             | text        | unique, stored lowercase                  |
+| email_verified_at | timestamptz | null until the email code is confirmed    |
+| password_hash     | text        | null for Google-only accounts             |
+| google_sub        | text        | unique, null if not linked to Google      |
+| phone             | text        | optional, not used to log in              |
+| created_at        | timestamptz |                                           |
+| updated_at        | timestamptz |                                           |
+| deleted_at        | timestamptz | set by Delete account; locks the account  |
+
+-   Erase date = `deleted_at` + 30 days.
+-   Logging back in to a deleted account does not restore it. The app
+    shows **Restore account**, **Erase now** and **Log out** (keep
+    waiting), with the erase date. Until the owner picks Restore, the
+    login can only do these three things; nothing syncs.
+-   **Erase now** is also offered on the Delete account screen. Either
+    way, a pop-up first asks "Are you sure?" and explains that the
+    account and all its businesses are gone for good, with no 30-day
+    restore.
+
+### 2.2 refresh_tokens
+
+One row per logged-in device.
+
+| Column       | Type        | Notes                                         |
+|--------------|-------------|-----------------------------------------------|
+| id           | uuid PK     |                                               |
+| account_id   | uuid FK     |                                               |
+| device_id    | uuid        | the phone's install ID                        |
+| token_hash   | bytea       | SHA-256 of the token, unique; never the token |
+| created_at   | timestamptz |                                               |
+| expires_at   | timestamptz |                                               |
+| last_used_at | timestamptz |                                               |
+| revoked_at   | timestamptz | set on log out, rotation, password reset or account delete |
+| revoked_reason | text      | `logout`, `rotation`, `password_reset` or `account_deleted` |
+| replaced_by  | uuid        | the new token's row after rotation            |
+
+-   Each refresh swaps the token for a new one and revokes the old row.
+    For 60 seconds after that, the old token still returns the same new
+    token, so a reply lost on bad internet doesn't force a new login.
+-   A password reset revokes every row of the account, so all other
+    phones must log in again with the new password.
+-   `revoked_reason` tells a refused phone what to do: `account_deleted`
+    wipes its data; the others show **Sign in to sync**.
+-   Delete account revokes every row of the account, so every phone is
+    refused at its next sync and wipes its data.
+
+### 2.3 auth_codes
+
+Email verification and Forgot password codes.
+
+| Column     | Type        | Notes                                   |
+|------------|-------------|-----------------------------------------|
+| id         | uuid PK     |                                         |
+| account_id | uuid FK     |                                         |
+| purpose    | text        | `verify_email` or `reset_password`      |
+| code_hash  | text        | hash of the 6-digit code                |
+| attempts   | int         | max 5, then the code is dead            |
+| expires_at | timestamptz | 15 minutes after creation               |
+| used_at    | timestamptz |                                         |
+| created_at | timestamptz |                                         |
+
+### 2.4 businesses
+
+| Column     | Type        | Notes                                              |
+|------------|-------------|----------------------------------------------------|
+| id         | uuid PK     |                                                    |
+| account_id | uuid FK     |                                                    |
+| name       | text        | required                                           |
+| kind       | text        | null, `cafe`, `small_shop`, `small_mart`, `small_storage` |
+| time_zone  | text        | default `Asia/Phnom_Penh`                          |
+| change_seq | bigint      | the business's change counter, starts at 0         |
+| created_at | timestamptz |                                                    |
+| updated_at | timestamptz |                                                    |
+| deleted_at | timestamptz | set by Delete business; erased 30 days later       |
+
+-   An account can have at most 3 businesses (checked by the server). A
+    deleted business still counts until it is erased.
+-   **Erase now:** instead of waiting 30 days, the owner can erase a
+    deleted business at once, when deleting it or later from **More**.
+    A pop-up first asks "Are you sure?" and explains that the data is
+    gone for good, with no 30-day restore. It frees the slot right away.
+-   The server checks `businesses.deleted_at` and `accounts.deleted_at`
+    on every sync request, because business access tokens are
+    stateless.
+-   Phones learn about deleted, restored and erased businesses from the
+    account-level business list, which returns `deleted_at`. A business
+    missing from the list has been erased, so the phone deletes its
+    `business_<id>.db`.
+
+### Erase
+
+Erasing (after 30 days, or **Erase now**) runs in one transaction:
+delete the business's `applied_ops`, then its business tables, then the
+business (and, for an account, every business, its tokens and codes,
+then the account). All other foreign keys use `ON DELETE CASCADE`.
+
+The Delete business / Delete account screen gets its counts (products
+and movements per business) from the server, which includes every
+phone's synced data. The phone adds its own count of unsynced changes.
+
+### 2.5 Columns shared by synced tables
+
+`categories`, `products`, `stock_movements` and `conflict_log` all have:
+
+| Column      | Type    | Notes                                              |
+|-------------|---------|----------------------------------------------------|
+| business_id | uuid FK | taken from the login token, never from the request |
+| change_seq  | bigint  | stamped from `businesses.change_seq` on every save |
+
+-   Index on `(business_id, change_seq, id)` for the change feed.
+-   Indexes on foreign keys: `businesses(account_id)`,
+    `refresh_tokens(account_id)`, `auth_codes(account_id, purpose,
+    created_at)`, `products(business_id, category_id)`,
+    `stock_movements(business_id, product_id)`.
+
+### 2.5a field_edited_at
+
+`categories` and `products` keep, per field, who made the current value
+and when:
+
+```json
+{ "name": { "at": "2026-12-17T04:00:00Z", "op_id": "…", "device_id": "…" },
+  "price": { "at": "…", "op_id": "…", "device_id": "…" },
+  "deleted_at": { "at": "…", "op_id": "…", "device_id": "…" } }
+```
+
+-   `at` is the effective edit time (device time, never later than 5
+    minutes after the server's receive time).
+-   `op_id` is used for the tie-break (higher op ID wins) and
+    `device_id` for the conflict log.
+
+### 2.5b Re-stamping
+
+Whenever an incoming operation is not fully applied (a field loses, a
+`delete_vs_edit`, or a `stale_delete`), the server gives the record a new
+`change_seq`, so every phone, including the sender, downloads the
+server's real state. Re-stamping does not raise `version`.
+
+### 2.6 categories
+
+| Column          | Type        | Notes                                    |
+|-----------------|-------------|------------------------------------------|
+| id              | uuid PK     |                                          |
+| name            | text        | required                                 |
+| version         | int         | raised by the server on every change     |
+| field_edited_at | jsonb       | see 2.5a                                 |
+| created_at      | timestamptz |                                          |
+| updated_at      | timestamptz |                                          |
+| deleted_at      | timestamptz | tombstone                                |
+
+-   Deleting a category sets `category_id` to null on its products, as
+    normal update operations.
+-   Category conflicts: a same-field conflict is settled by the newest
+    edit (same rule as products) but is not written to the conflict log.
+    A category deleted on one phone and renamed on another stays
+    deleted.
+
+### 2.7 products
+
+| Column          | Type        | Notes                                                  |
+|-----------------|-------------|--------------------------------------------------------|
+| id              | uuid PK     |                                                        |
+| name            | text        | required                                               |
+| unit            | text        | required; a preset key (`pcs`, `kg`, `g`, `L`, `ml`, `box`, `pack`, `bottle`, `can`, `bag`) or the custom text typed |
+| category_id     | uuid FK     | null = no category                                     |
+| sku             | text        | optional                                               |
+| currency        | text        | null, `USD` or `KHR`; required if a price is set       |
+| cost_price      | bigint      | optional; cents or whole riel                          |
+| sell_price      | bigint      | optional; cents or whole riel                          |
+| low_stock_level | bigint      | optional; thousandths                                  |
+| archived        | boolean     | default false                                          |
+| version         | int         | raised by the server on every change                   |
+| field_edited_at | jsonb       | see 2.5a; `currency`, `cost_price` and `sell_price` share one key, `price` |
+| created_at      | timestamptz |                                                        |
+| updated_at      | timestamptz |                                                        |
+| deleted_at      | timestamptz | tombstone                                              |
+
+-   CHECKs (also in Drift):
+    -   `currency` is not null when `cost_price` or `sell_price` is set;
+    -   if `currency = 'KHR'`, each price is a multiple of 100;
+    -   prices are 0 or more; `low_stock_level` is 0 or more.
+-   A preset unit is shown in Khmer or English; a custom unit is shown
+    as typed.
+
+### 2.8 stock_movements
+
+Immutable: rows are only inserted, never updated or deleted.
+
+| Column      | Type        | Notes                                                |
+|-------------|-------------|------------------------------------------------------|
+| id          | uuid PK     |                                                      |
+| product_id  | uuid FK     | accepted even if the product is deleted              |
+| type        | text        | `in`, `out` or `adjust`                              |
+| qty         | bigint      | thousandths; CHECK In/Out > 0, Adjust >= 0 (counted qty) |
+| occurred_at | timestamptz | the movement date, editable by the owner (see below) |
+| note        | text        | optional                                             |
+| device_id   | uuid        | phone that recorded it                               |
+| created_at  | timestamptz | when the phone saved it                              |
+| received_at | timestamptz | when the server received it                          |
+
+-   The app does not allow future dates. The server never rejects a
+    movement for its date: if `occurred_at` is more than 5 minutes after
+    the receive time, it is clamped to receive time + 5 minutes.
+-   If the server rejects a movement as invalid data, the phone removes
+    that local row, recalculates `stock_qty` and shows the error.
+
+### 2.9 conflict_log
+
+| Column             | Type        | Notes                                              |
+|--------------------|-------------|----------------------------------------------------|
+| id                 | uuid PK     |                                                    |
+| product_id         | uuid FK     |                                                    |
+| conflict_type      | text        | `overwrite`, `delete_vs_edit` or `stale_delete`    |
+| field              | text        | for `overwrite`; `price` for the price block       |
+| kept_value         | jsonb       | for `overwrite`                                    |
+| replaced_value     | jsonb       | for `overwrite`                                    |
+| rejected_fields    | jsonb       | for `delete_vs_edit`: every rejected field value   |
+| kept_device_id     | uuid        |                                                    |
+| kept_edited_at     | timestamptz |                                                    |
+| replaced_device_id | uuid        |                                                    |
+| replaced_edited_at | timestamptz |                                                    |
+| op_id              | uuid        | the operation that caused the entry                |
+| status             | text        | `unseen` → `seen` → `restored` or `dismissed`; only moves forward |
+| created_at         | timestamptz | start of the 90-day expiry (see below)             |
+
+-   `stale_delete`: a delete was not applied because the product changed
+    since that phone last saw it. The entry offers **Delete anyway** or
+    **Keep**.
+-   Expiry: `overwrite` entries are deleted 90 days after `created_at`.
+    `delete_vs_edit` and `stale_delete` entries are deleted 90 days after
+    `created_at` only once answered (`restored` or `dismissed`);
+    unanswered ones stay until the owner picks.
+-   A status change for an entry that has already expired is answered
+    `no_change`.
+-   `rejected_fields` format: `{field: {from, to}}` plus the effective
+    edit time of the rejected operation.
+-   **Restore with this edit** sends an `undelete` operation whose
+    payload carries `conflict_id` and the fields to apply.
+
+### 2.10 applied_ops
+
+Every operation the server has handled, kept forever, so a resent
+operation is never applied twice.
+
+| Column      | Type        | Notes                                                   |
+|-------------|-------------|---------------------------------------------------------|
+| business_id | uuid        | primary key with `op_id`                                |
+| op_id       | uuid        |                                                         |
+| record_type | text        |                                                         |
+| record_id   | uuid        |                                                         |
+| result      | text        | `applied`, `no_change`, `conflict_logged` or `rejected` |
+| error       | text        | reason when rejected (invalid data)                     |
+| received_at | timestamptz |                                                         |
+
+-   A resent operation gets the stored result back.
+
+## 3. Phone (Drift / SQLite)
+
+### 3.1 Files
+
+-   `app.db`: one per install; account-level data.
+-   `business_<id>.db`: one per business. Switching business opens
+    another file. Log out deletes all of them.
+-   When a business is deleted, each phone keeps its file and queue,
+    locked read-only. Restore unlocks it and uploads the waiting
+    changes; erase (Erase now or after 30 days) deletes the file.
+-   Login tokens are kept in the phone's secure storage, not in SQLite.
+-   Every database file uses WAL mode and a busy timeout, so background
+    sync and the open app can use the same file.
+
+### 3.2 app.db
+
+| Table      | Columns                                                       |
+|------------|---------------------------------------------------------------|
+| device     | device_id (made once per install)                             |
+| account    | account_id, email                                             |
+| businesses | id, name, kind, time_zone, deleted_at                         |
+| settings   | language (`km`, `en`, or null = first launch not done), active_business_id |
+| auth       | auth_state (`ok` or `sign_in_needed`); login is per account   |
+
+### 3.3 business_<id>.db
+
+-   **categories:** same columns as the server, without `business_id`
+    and `field_edited_at`, plus `change_seq`.
+-   **products:** same columns as the server, without `business_id` and
+    `field_edited_at`, plus:
+    -   `stock_qty` (thousandths): cached, never synced. Recalculated
+        for one product whenever one of its movements is saved or
+        downloaded: the latest Adjust count plus the In and Out
+        movements dated after it. It can always be rebuilt from the
+        movements.
+    -   Movements are ordered by `occurred_at`; at the same time, In
+        and Out come before Adjust; then by `id`. Every phone uses this
+        order, so a count includes anything else dated at the same
+        time.
+-   **stock_movements:** same columns as the server, without
+    `business_id` and `received_at`.
+-   **conflict_log:** same columns as the server, without
+    `business_id`. Entries expire by the same rule as the server (2.9).
+-   **search_text** (phone only, never synced): products, categories and
+    stock movements have a hidden column holding their searchable text
+    (product name and SKU, category name, movement note), lower-cased
+    and Unicode-normalised (NFC). Search finds rows whose `search_text`
+    contains what was typed, normalised the same way. This works for
+    Khmer, which has no spaces between words.
+-   A row shows the "not synced" dot when the sync queue holds an unsent
+    operation for it.
+-   Indexes:
+    -   `stock_movements(product_id, occurred_at, (type = 'adjust'), id)`
+        for stock recalculation and product history;
+    -   `stock_movements(occurred_at, (type = 'adjust'), id)` for
+        History, the Dashboard and Reports;
+    -   `products(deleted_at, archived)`, `products(category_id)`;
+    -   `sync_queue(record_type, record_id)`,
+        `sync_queue(status, next_attempt_at, created_at)`;
+    -   `conflict_log(status)`.
+-   Reports, In/out by period: the Adjust column is the sum of each
+    count's difference (counted minus what the app showed just before
+    it), found by replaying the ordered movements when the report opens.
+    It is not stored.
+-   "Adjust after In/Out" is ordered by `(type = 'adjust')`, not by
+    `type`, because `adjust` sorts first alphabetically.
+
+### 3.4 sync_queue
+
+| Column          | Type    | Notes                                                    |
+|-----------------|---------|----------------------------------------------------------|
+| op_id           | TEXT PK | UUIDv7                                                   |
+| business_id     | TEXT    |                                                          |
+| record_type     | TEXT    | `category`, `product`, `stock_movement`, `conflict_log`  |
+| record_id       | TEXT    |                                                          |
+| op_type         | TEXT    | `create`, `update`, `delete`, `undelete`                 |
+| status          | TEXT    | `pending`, `sending`, `synced`, `conflict_logged`, `failed` |
+| base_version    | INTEGER | the record version the phone had                         |
+| payload         | TEXT    | JSON: full record for create; `{field: {from, to}}` for update |
+| edited_at       | INTEGER | device edit time                                         |
+| device_id       | TEXT    |                                                          |
+| created_at      | INTEGER | upload order                                             |
+| attempts        | INTEGER | for retry delays                                         |
+| next_attempt_at | INTEGER |                                                          |
+| last_error      | TEXT    | shown when `failed`                                      |
+| acked_at        | INTEGER | when the server acknowledged it                          |
+
+-   Rows are uploaded in `created_at` order.
+-   An unsent create is edited in place, or removed with its unsent
+    movements when the product is deleted, only while its status is
+    `pending`. If it is `sending`, a new update or delete operation is
+    queued instead.
+-   At app start, any `sending` row goes back to `pending`.
+-   Acknowledged rows (`synced`, `conflict_logged`) stay for 7 days after
+    `acked_at`, then are deleted.
+
+### 3.5 sync_state
+
+One row per business DB.
+
+| Column             | Type    | Notes                                         |
+|--------------------|---------|-----------------------------------------------|
+| cursor_seq         | INTEGER | change feed cursor: change number             |
+| cursor_type        | TEXT    | change feed cursor: record type               |
+| cursor_id          | TEXT    | change feed cursor: record ID                 |
+| initial_target_seq | INTEGER | server change number at start of initial sync |
+| initial_total      | INTEGER | for the progress display                      |
+| initial_done       | INTEGER | 0 or 1; set when `cursor_seq >= initial_target_seq` |
+| last_sync_at       | INTEGER | shown in Settings                             |
+
+-   `initial_total` is approximate (records can be re-stamped during
+    initial sync).
+
+## 4. Implementation Notes
+
+-   Drizzle: use `bigint({ mode: 'number' })` for quantities, prices and
+    `change_seq`, and a custom type for `bytea`.
