@@ -1,0 +1,36 @@
+# Stock Management App --- Technical Stack
+
+## 1. Mobile Application
+
+-   The mobile application is built with Flutter.
+-   The local database is SQLite, accessed through Drift.
+-   State management uses Riverpod.
+
+## 2. Backend
+
+-   The backend is built with Node.js and TypeScript, using the Fastify
+    framework.
+-   The server database is PostgreSQL.
+-   The backend accesses PostgreSQL through Drizzle ORM.
+
+## 3. Authentication
+
+-   The backend issues its own JWTs: a short-lived access token that
+    carries the Business ID, and a long-lived refresh token.
+
+## 4. Synchronization Triggers
+
+-   While the application is open, synchronization starts as soon as an
+    internet connection becomes available.
+-   While the application is closed, background synchronization uses the
+    `workmanager` package and runs when the device is online. Android
+    usually runs it within minutes; iOS runs it only when the operating
+    system allows.
+
+## 5. Shared Data Format
+
+-   The sync operation format is defined once, in a shared JSON Schema.
+-   The Dart (mobile) and TypeScript (backend) types are generated from
+    that schema, so both sides always use the same format.
+-   The types are generated with quicktype, which produces both the Dart
+    and the TypeScript code from the schema.
