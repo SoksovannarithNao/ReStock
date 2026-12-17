@@ -236,7 +236,8 @@ the owner.
     anyway** or **Keep**.
 -   Category conflicts are not logged: the newest edit wins, and a
     category deleted on one phone stays deleted even if renamed on
-    another.
+    another. A product saved into a category that another phone
+    already deleted is kept with no category.
 
 ### Data integrity safeguards
 

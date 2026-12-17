@@ -15,8 +15,10 @@
 
 ## 3. Authentication
 
--   The backend issues its own JWTs: a short-lived access token that
-    carries the Business ID, and a long-lived refresh token.
+-   The backend issues its own tokens: short-lived JWT access tokens
+    (one carries the Business ID) and a long-lived refresh token, which
+    is a random secret stored on the server only as a hash. Details are
+    in `api.md`.
 -   The login (refresh token) belongs to the account, not to one
     business. An account can have up to 3 businesses.
 -   The app gets a separate access token (business pass) for each of the

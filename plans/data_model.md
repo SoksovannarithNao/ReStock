@@ -39,6 +39,7 @@
 | created_at        | timestamptz |                                           |
 | updated_at        | timestamptz |                                           |
 | deleted_at        | timestamptz | set by Delete account; locks the account  |
+| tokens_valid_after | timestamptz | set on password reset and Google link; older access tokens are refused |
 
 -   Erase date = `deleted_at` + 30 days.
 -   Logging back in to a deleted account does not restore it. The app
@@ -57,14 +58,14 @@ One row per logged-in device.
 | Column       | Type        | Notes                                         |
 |--------------|-------------|-----------------------------------------------|
 | id           | uuid PK     |                                               |
-| account_id   | uuid FK     |                                               |
+| account_id   | uuid FK     | cleared on erase (row kept, see below)        |
 | device_id    | uuid        | the phone's install ID                        |
 | token_hash   | bytea       | SHA-256 of the token, unique; never the token |
 | created_at   | timestamptz |                                               |
 | expires_at   | timestamptz |                                               |
 | last_used_at | timestamptz |                                               |
 | revoked_at   | timestamptz | set on log out, rotation, password reset or account delete |
-| revoked_reason | text      | `logout`, `rotation`, `password_reset` or `account_deleted` |
+| revoked_reason | text      | `logout`, `rotation`, `password_reset`, `reuse_detected`, `account_deleted` or `account_erased` |
 | replaced_by  | uuid        | the new token's row after rotation            |
 
 -   Each refresh swaps the token for a new one and revokes the old row.
@@ -72,10 +73,18 @@ One row per logged-in device.
     token, so a reply lost on bad internet doesn't force a new login.
 -   A password reset revokes every row of the account, so all other
     phones must log in again with the new password.
--   `revoked_reason` tells a refused phone what to do: `account_deleted`
-    wipes its data; the others show **Sign in to sync**.
+-   `revoked_reason` tells a refused phone what to do:
+    `account_deleted` locks its data read-only and keeps it (see 3.1);
+    `account_erased` deletes all its data; the others show **Sign in to
+    sync**.
 -   Delete account revokes every row of the account, so every phone is
-    refused at its next sync and wipes its data.
+    refused at its next sync and locks its data.
+-   A rotated token used outside the 60-second grace is treated as
+    stolen: that device's whole token chain is revoked
+    (`reuse_detected`).
+-   On erase, the account's rows are kept with `account_id` cleared and
+    `revoked_reason = account_erased`, so every phone learns to wipe.
+    They are deleted after 90 days, when every token has expired.
 
 ### 2.3 auth_codes
 
@@ -85,8 +94,8 @@ Email verification and Forgot password codes.
 |------------|-------------|-----------------------------------------|
 | id         | uuid PK     |                                         |
 | account_id | uuid FK     |                                         |
-| purpose    | text        | `verify_email` or `reset_password`      |
-| code_hash  | text        | hash of the 6-digit code                |
+| purpose    | text        | `verify_email`, `reset_password` or `confirm_delete` |
+| code_hash  | text        | HMAC of the 6-digit code with a server key |
 | attempts   | int         | max 5, then the code is dead            |
 | expires_at | timestamptz | 15 minutes after creation               |
 | used_at    | timestamptz |                                         |
@@ -124,8 +133,8 @@ Email verification and Forgot password codes.
 
 Erasing (after 30 days, or **Erase now**) runs in one transaction:
 delete the business's `applied_ops`, then its business tables, then the
-business (and, for an account, every business, its tokens and codes,
-then the account). All other foreign keys use `ON DELETE CASCADE`.
+business (and, for an account, every business, its codes, then the
+account; its refresh tokens are kept as described in 2.2). All other foreign keys use `ON DELETE CASCADE`.
 
 The Delete business / Delete account screen gets its counts (products
 and movements per business) from the server, which includes every
@@ -173,7 +182,7 @@ server's real state. Re-stamping does not raise `version`.
 
 | Column          | Type        | Notes                                    |
 |-----------------|-------------|------------------------------------------|
-| id              | uuid PK     |                                          |
+| id              | uuid        | primary key is `(business_id, id)`       |
 | name            | text        | required                                 |
 | version         | int         | raised by the server on every change     |
 | field_edited_at | jsonb       | see 2.5a                                 |
@@ -187,12 +196,15 @@ server's real state. Re-stamping does not raise `version`.
     edit (same rule as products) but is not written to the conflict log.
     A category deleted on one phone and renamed on another stays
     deleted.
+-   A product create or update that points at a deleted category is
+    accepted with `category_id` set to null, and the product is
+    re-stamped.
 
 ### 2.7 products
 
 | Column          | Type        | Notes                                                  |
 |-----------------|-------------|--------------------------------------------------------|
-| id              | uuid PK     |                                                        |
+| id              | uuid        | primary key is `(business_id, id)`                     |
 | name            | text        | required                                               |
 | unit            | text        | required; a preset key (`pcs`, `kg`, `g`, `L`, `ml`, `box`, `pack`, `bottle`, `can`, `bag`) or the custom text typed |
 | category_id     | uuid FK     | null = no category                                     |
@@ -221,7 +233,7 @@ Immutable: rows are only inserted, never updated or deleted.
 
 | Column      | Type        | Notes                                                |
 |-------------|-------------|------------------------------------------------------|
-| id          | uuid PK     |                                                      |
+| id          | uuid        | primary key is `(business_id, id)`                   |
 | product_id  | uuid FK     | accepted even if the product is deleted              |
 | type        | text        | `in`, `out` or `adjust`                              |
 | qty         | bigint      | thousandths; CHECK In/Out > 0, Adjust >= 0 (counted qty) |
@@ -241,7 +253,7 @@ Immutable: rows are only inserted, never updated or deleted.
 
 | Column             | Type        | Notes                                              |
 |--------------------|-------------|----------------------------------------------------|
-| id                 | uuid PK     |                                                    |
+| id                 | uuid        | primary key is `(business_id, id)`                 |
 | product_id         | uuid FK     |                                                    |
 | conflict_type      | text        | `overwrite`, `delete_vs_edit` or `stale_delete`    |
 | field              | text        | for `overwrite`; `price` for the price block       |
@@ -281,6 +293,7 @@ operation is never applied twice.
 | op_id       | uuid        |                                                         |
 | record_type | text        |                                                         |
 | record_id   | uuid        |                                                         |
+| op_hash     | bytea       | hash of the op; same `op_id` with another body is rejected |
 | result      | text        | `applied`, `no_change`, `conflict_logged` or `rejected` |
 | error       | text        | reason when rejected (invalid data)                     |
 | received_at | timestamptz |                                                         |
@@ -297,6 +310,9 @@ operation is never applied twice.
 -   When a business is deleted, each phone keeps its file and queue,
     locked read-only. Restore unlocks it and uploads the waiting
     changes; erase (Erase now or after 30 days) deletes the file.
+-   When the account is deleted, each phone also keeps every business
+    file and queue locked read-only. Restore account unlocks them and
+    uploads the waiting changes; erase deletes them.
 -   Login tokens are kept in the phone's secure storage, not in SQLite.
 -   Every database file uses WAL mode and a busy timeout, so background
     sync and the open app can use the same file.

@@ -39,6 +39,14 @@
     example the business names and how many products and movements each
     has) and warns that the data will be erased for good. The owner
     types DELETE to confirm.
+-   If the owner has not logged in within the last 5 minutes, Delete
+    account and every **Erase now** first ask them to prove it is them
+    again: their password, Google sign-in, or a code emailed to them.
+-   After Delete account or any **Erase now**, the owner gets a
+    confirmation email saying what was deleted or erased.
+-   While an account is deleted, every phone keeps its data, including
+    unsynced changes, locked read-only. **Restore account** unlocks it
+    and uploads the unsynced changes.
 -   The deleted business or account is locked straight away and erased
     for good after 30 days. Within those 30 days the owner can cancel: a
     deleted business can be restored from **More**. Logging in to a
