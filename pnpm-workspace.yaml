@@ -1,0 +1,9 @@
+packages:
+  - server
+  - shared
+allowBuilds:
+  argon2: true
+  cpu-features: false
+  esbuild: true
+  protobufjs: false
+  ssh2: false

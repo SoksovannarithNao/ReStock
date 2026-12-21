@@ -13,6 +13,11 @@
     `data_model.md` §1).
 -   Record IDs (businesses, categories, products, movements, conflict
     entries) and operation IDs are made by the phone.
+-   **Health check:** `GET /v1/health` answers `200 { "status": "ok" }`
+    while the server process is running. It is used by Fly.io only. It
+    needs no token and no `X-App-Version`, is not rate limited, and
+    does not query the database, so a database outage does not make Fly
+    restart healthy machines.
 
 ### Errors
 
@@ -228,7 +233,11 @@ runs inside each op's transaction with the business row locked, so a
 delete or erase racing a batch can't let writes through.
 
 Push, pull and the delete summaries are rate limited per account and
-per business. Only one push runs at a time per business.
+per business (counters in `rate_limits`, `data_model.md` §2.11). Only
+one push runs at a time per business: a push that finds the business's
+push lease taken (`push_locked_until`, `data_model.md` §2.4) answers
+`429 rate_limited` with `Retry-After`, and the phone retries the same
+batch later.
 
 ### Push
 

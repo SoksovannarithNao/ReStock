@@ -13,7 +13,7 @@
 -   The owner signs up and logs in with Google, or with an email address
     and a password.
 -   Registering with an email address requires verification: the app
-    sends a code or link to that email.
+    emails a 6-digit code, and the owner types it in the app.
 -   **Forgot password** on the login screen emails a 6-digit code. The
     owner types the code and sets a new password. Owners who use Google
     sign-in do not need this.

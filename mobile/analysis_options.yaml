@@ -1,0 +1,13 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - build/**
+    - android/**
+    - lib/gen/**
+    - lib/l10n/app_localizations*.dart
+    - "**/*.g.dart"
+    - "**/*.freezed.dart"
+
+plugins:
+  riverpod_lint: ^3.2.0

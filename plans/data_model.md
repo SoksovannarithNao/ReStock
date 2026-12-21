@@ -114,7 +114,14 @@ Email verification and Forgot password codes.
 | created_at | timestamptz |                                                    |
 | updated_at | timestamptz |                                                    |
 | deleted_at | timestamptz | set by Delete business; erased 30 days later       |
+| push_locked_until | timestamptz | push lease; null or in the past = no push running |
 
+-   **Push lease:** a push takes the lease with
+    `UPDATE businesses SET push_locked_until = now() + interval '60 seconds'
+    WHERE … AND (push_locked_until IS NULL OR push_locked_until < now())`
+    and clears it when the push ends. If no row is updated, another push
+    is running and the request answers `429 rate_limited`. A crashed
+    push frees the lease after 60 seconds.
 -   An account can have at most 3 businesses (checked by the server). A
     deleted business still counts until it is erased.
 -   **Erase now:** instead of waiting 30 days, the owner can erase a
@@ -299,6 +306,25 @@ operation is never applied twice.
 | received_at | timestamptz |                                                         |
 
 -   A resent operation gets the stored result back.
+
+### 2.11 rate_limits
+
+Counters for every rate limit in `api.md` (auth, push, pull, delete
+summaries). Kept in PostgreSQL so limits hold across several server
+machines and restarts.
+
+| Column     | Type        | Notes                                                   |
+|------------|-------------|---------------------------------------------------------|
+| key        | text PK     | limit name + subject, for example `login_fail:email:<email>` or `push:business:<id>` |
+| hits       | int         | requests counted in the current window                  |
+| reset_at   | timestamptz | end of the current window                               |
+
+-   Counted atomically in one statement:
+    `INSERT … ON CONFLICT (key) DO UPDATE SET hits = CASE WHEN rate_limits.reset_at < now() THEN 1 ELSE rate_limits.hits + 1 END, reset_at = …
+    RETURNING hits, reset_at`.
+-   `Retry-After` is `reset_at` minus now, in whole seconds.
+-   Rows whose `reset_at` has passed are deleted by a cleanup job.
+-   Not tied to an account, so erase does not touch it.
 
 ## 3. Phone (Drift / SQLite)
 
