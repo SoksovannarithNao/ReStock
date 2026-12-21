@@ -10,8 +10,11 @@
 
 -   The backend is built with Node.js and TypeScript, using the Fastify
     framework.
--   The server database is PostgreSQL.
+-   The server database is PostgreSQL, hosted on Supabase (database
+    only).
 -   The backend accesses PostgreSQL through Drizzle ORM.
+-   The backend connects through Supabase's connection pooler in
+    transaction mode, so prepared statements are turned off.
 
 ## 3. Authentication
 
