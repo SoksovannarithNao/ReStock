@@ -71,7 +71,7 @@ Every failed request returns:
 
 ### Login result
 
-Login, Google login, email verification and password reset all return:
+Login, Google login, phone login and email verification all return:
 
 ```json
 {
@@ -96,8 +96,10 @@ server refuses every other endpoint with `account_deleted`.
 | `POST /v1/auth/resend-code`      | `email`, `purpose` (`verify_email` or `reset_password`) | `202` |
 | `POST /v1/auth/login`            | `email`, `password`, `device_id`         | Login result, or `403 email_not_verified` (a fresh code is sent) |
 | `POST /v1/auth/google`           | `id_token`, `device_id`                  | Login result |
+| `POST /v1/auth/phone/send-code`  | `phone`, `device_id`                     | `202`; a 6-digit code is sent to the phone (v1: written to the server log, see below). `503 phone_login_unavailable` in prod |
+| `POST /v1/auth/phone/verify`     | `phone`, `code`, `device_id`             | Login result |
 | `POST /v1/auth/forgot-password`  | `email`                                  | `202`; a 6-digit code is emailed |
-| `POST /v1/auth/reset-password`   | `email`, `code`, `new_password`, `device_id` | Login result |
+| `POST /v1/auth/reset-password`   | `email`, `code`, `new_password`, `device_id` | `204`; no tokens, the owner logs in with the new password |
 | `POST /v1/auth/refresh`          | `refresh_token`, `device_id`             | New `refresh_token` + `account_token` |
 | `POST /v1/auth/logout`           | `refresh_token`                          | `204`; revokes this device's token |
 
@@ -127,6 +129,23 @@ server refuses every other endpoint with `account_deleted`.
     -   `code_hash` is an HMAC with a server key (a plain hash of 6
         digits can be reversed), compared in constant time.
     -   A correct reset code also marks the email verified.
+-   **Phone login** (sign-up and login are the same step):
+    -   `phone` is normalised to E.164 (Cambodia `+855` when no country
+        code is typed). Invalid numbers answer `400 invalid_phone`.
+    -   Send-code always answers `202`. If no account has that phone, an
+        unverified phone-only account is created (no email, no
+        password); unverified phone-only accounts with no successful
+        verify are removed after 7 days.
+    -   Verify uses the same code rules as email codes (6 digits, 15
+        minutes, 5 tries, newest code only, HMAC). A correct code sets
+        `phone_verified_at` and returns the login result.
+    -   **v1 (testing only):** no SMS is sent and nothing is paid. With
+        `SMS_SENDER=log` the server writes `phone code for +855…: 123456`
+        to its log (dev and staging only); the tester reads it there.
+        In prod `log` is refused: the phone endpoints answer
+        `503 phone_login_unavailable` and the app hides phone login
+        until a real SMS or Telegram sender is configured.
+    -   Rate limits are the same as for emailed codes, per phone number.
 -   **Google login:** the server checks the Google ID token (signature
     against Google's keys, issuer `accounts.google.com` or
     `https://accounts.google.com`, audience = ReStock's client IDs,
@@ -141,8 +160,8 @@ server refuses every other endpoint with `account_deleted`.
         the link is refused.
 -   **Rate limits** (no account lockout, so nobody can lock the real
     owner out):
-    -   Emailed codes: at most 1 per minute, 5 per hour and 10 per day
-        per email.
+    -   Emailed and phone codes: at most 1 per minute, 5 per hour and 10
+        per day per email or phone number.
     -   Failed logins and wrong codes: growing waits per email (from any
         IP) and per IP.
     -   Each IP has an hourly cap on all auth endpoints, kept loose
@@ -152,7 +171,8 @@ server refuses every other endpoint with `account_deleted`.
     -   Over a limit, the server answers `429 rate_limited` with
         `Retry-After`.
 -   **Password reset:** revokes every refresh token of the account
-    (`revoked_reason = password_reset`), then logs in this device.
+    (`revoked_reason = password_reset`), on this device too. It gives no
+    tokens: the app goes back to the login screen.
 -   **Refresh:** swaps the refresh token for a new one and revokes the
     old one. `device_id` must match the token's row.
     -   **Grace:** for 60 seconds the old token returns the same new
@@ -349,7 +369,7 @@ Allowed combinations:
 Payloads:
 
 -   **create:** the full record (product: `name`, `unit`,
-    `category_id`, `sku`, `currency`, `cost_price`, `sell_price`,
+    `category_id`, `barcode`, `currency`, `cost_price`, `sell_price`,
     `low_stock_level`, `archived`; category: `name`; movement:
     `product_id`, `type`, `qty`, `occurred_at`, `note`).
 -   **update:** `{ field: { "from": …, "to": … } }` with only the
@@ -410,7 +430,7 @@ Payloads:
         "name":            { "type": "string", "minLength": 1, "maxLength": 200 },
         "unit":            { "type": "string", "minLength": 1, "maxLength": 30 },
         "category_id":     { "anyOf": [{ "$ref": "#/$defs/Uuid" }, { "type": "null" }] },
-        "sku":             { "type": ["string", "null"], "maxLength": 100 },
+        "barcode":         { "type": ["string", "null"], "maxLength": 100 },
         "currency":        { "enum": ["USD", "KHR", null] },
         "cost_price":      { "type": ["integer", "null"], "minimum": 0, "maximum": 9007199254740991 },
         "sell_price":      { "type": ["integer", "null"], "minimum": 0, "maximum": 9007199254740991 },
@@ -436,7 +456,7 @@ Payloads:
     },
     "FieldChanges": {
       "type": "object", "minProperties": 1,
-      "propertyNames": { "enum": ["name", "unit", "category_id", "sku", "price",
+      "propertyNames": { "enum": ["name", "unit", "category_id", "barcode", "price",
                                   "low_stock_level", "archived", "status"] },
       "additionalProperties": { "$ref": "#/$defs/Change" }
     },

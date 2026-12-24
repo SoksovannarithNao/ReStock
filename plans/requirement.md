@@ -241,6 +241,7 @@ grace token.
 | `GOOGLE_CLIENT_IDS`      | allowed `aud` values for Google ID tokens |
 | `RESEND_API_KEY`         | |
 | `EMAIL_FROM`             | sender on the verified domain |
+| `SMS_SENDER`             | `log` in local and staging (v1: phone codes are written to the server log, no SMS cost). Prod refuses `log`; phone login stays off there until a real sender is added |
 | `MIN_APP_VERSION`        | below it, requests get `426 update_required` |
 | `SENTRY_DSN`             | |
 | `TRUST_PROXY`            | Fly's proxy; the client IP comes from `Fly-Client-IP`, never from a header the client controls |
@@ -271,6 +272,7 @@ Secrets are set with `fly secrets set` and are never committed.
 |-----------------|-----|-------|
 | Supabase        | PostgreSQL **17** | region `ap-southeast-1` (Singapore). Prod on the Pro plan, for daily backups and because Free projects pause after a week without use. Staging on Free is fine |
 | Fly.io          | runs the server | region `sin` (Singapore); `fly.toml` per environment (`restock-api-staging`, `restock-api`); at least 1 machine always on in prod; health check on `GET /v1/health` |
+| SMS             | none in v1 | phone login codes go to the server log (`SMS_SENDER=log`); pick an SMS or Telegram Gateway sender before a public release |
 | Resend          | email | a domain the project owns, with SPF and DKIM set; one sender per environment |
 | Sentry          | errors | projects `restock-mobile` and `restock-api`; tokens, codes, passwords and emails are scrubbed before sending |
 | Google Cloud    | Google sign-in | OAuth client IDs: one Web client (the server's audience and the app's `serverClientId`) and one Android client per flavor with its SHA-1 (debug, upload and Play signing keys) |

@@ -1,0 +1,1659 @@
+﻿ReStock - Khmer text to check (DRAFT)
+24 December 2026
+
+All the Khmer for the app. Claude wrote it, so a Khmer speaker must check it.
+
+How to check:
+- Right: leave "Correct:" empty.
+- Wrong: write the right Khmer after "Correct:".
+- Keep the words in { } as they are. The app puts a number or a name there.
+- DELETE, PDF, Wi-Fi, Google and ReStock stay in English.
+
+CHECK THESE WORDS FIRST. They are used many times, so fixing one here
+fixes many lines. Write your choice after "Correct:".
+
+A. Product
+   ទំនិញ
+   Correct:
+
+B. Stock in / Stock out
+   ចូលស្តុក / ចេញស្តុក
+   Correct:
+
+C. Adjust
+   កែចំនួន
+   Correct:
+
+D. Sync
+   ធ្វើសមកាលកម្ម
+   Correct:
+
+E. Archive
+   ទុកក្នុងបណ្ណសារ
+   Correct:
+
+F. Business
+   អាជីវកម្ម
+   Correct:
+
+G. Erase for good
+   លុបជាអចិន្ត្រៃយ៍
+   Correct:
+
+H. Running low
+   ជិតអស់
+   Correct:
+
+
+============================================================
+LANGUAGE SCREEN (02B)
+============================================================
+
+1. Choose your language
+   ជ្រើសរើសភាសា
+   Correct:
+
+2. Khmer
+   ខ្មែរ
+   Correct:
+
+3. You can change it later in More.
+   អ្នកអាចប្តូរភាសាបាននៅពេលក្រោយ។
+   Correct:
+
+
+============================================================
+BOTTOM MENU
+============================================================
+
+4. Home
+   ទំព័រដើម
+   Correct:
+
+5. Products
+   ទំនិញ
+   Correct:
+
+6. Add
+   បន្ថែម
+   Correct:
+
+7. History
+   ប្រវត្តិ
+   Correct:
+
+8. More
+   ច្រើនទៀត
+   Correct:
+
+
+============================================================
+BUTTONS USED IN MANY PLACES
+============================================================
+
+9. Continue
+   បន្ត
+   Correct:
+
+10. Save
+   រក្សាទុក
+   Correct:
+
+11. Cancel
+   បោះបង់
+   Correct:
+
+12. Delete
+   លុប
+   Correct:
+
+13. Edit
+   កែ
+   Correct:
+
+14. Undo
+   មិនធ្វើវិញ
+   Correct:
+
+15. Apply
+   អនុវត្ត
+   Correct:
+
+16. Retry
+   ព្យាយាមម្តងទៀត
+   Correct:
+
+17. Try again
+   ព្យាយាមម្តងទៀត
+   Correct:
+
+18. See all
+   មើលទាំងអស់
+   Correct:
+
+19. Show all
+   បង្ហាញទាំងអស់
+   Correct:
+
+20. Got it
+   យល់ហើយ
+   Correct:
+
+21. Archive
+   ទុកក្នុងបណ្ណសារ
+   Correct:
+
+22. Unarchive
+   យកចេញពីបណ្ណសារ
+   Correct:
+
+23. Print
+   បោះពុម្ព
+   Correct:
+
+24. Share
+   ចែករំលែក
+   Correct:
+
+25. Keep
+   រក្សាទុកវិញ
+   Correct:
+
+26. Dismiss
+   បិទចោល
+   Correct:
+
+
+============================================================
+SPLASH AND LOGIN (01 TO 05)
+============================================================
+
+27. Stock control for small shops
+   គ្រប់គ្រងស្តុកសម្រាប់ហាងតូចៗ
+   Correct:
+
+28. Welcome to ReStock
+   សូមស្វាគមន៍មកកាន់ ReStock
+   Correct:
+
+29. Log in with your phone number.
+   ចូលដោយប្រើលេខទូរស័ព្ទរបស់អ្នក។
+   Correct:
+
+30. Log in with your email.
+   ចូលដោយប្រើអ៊ីមែលរបស់អ្នក។
+   Correct:
+
+31. Phone number
+   លេខទូរស័ព្ទ
+   Correct:
+
+32. Email
+   អ៊ីមែល
+   Correct:
+
+33. Password
+   ពាក្យសម្ងាត់
+   Correct:
+
+34. Use email instead
+   ប្រើអ៊ីមែលជំនួស
+   Correct:
+
+35. Use phone number instead
+   ប្រើលេខទូរស័ព្ទជំនួស
+   Correct:
+
+36. Forgot password?
+   ភ្លេចពាក្យសម្ងាត់?
+   Correct:
+
+37. Log in
+   ចូលគណនី
+   Correct:
+
+38. or
+   ឬ
+   Correct:
+
+39. Continue with Google
+   បន្តជាមួយ Google
+   Correct:
+
+40. New to ReStock?
+   ទើបប្រើ ReStock ដំបូង?
+   Correct:
+
+41. Create account
+   បង្កើតគណនី
+   Correct:
+
+42. Internet is needed the first time. After that, ReStock works offline.
+   លើកដំបូងត្រូវការអ៊ីនធឺណិត។ បន្ទាប់មក ReStock អាចប្រើបានដោយគ្មានអ៊ីនធឺណិត។
+   Correct:
+
+
+============================================================
+ENTER CODE (04, 08)
+============================================================
+
+43. Enter the code
+   បញ្ចូលលេខកូដ
+   Correct:
+
+44. We sent a 6-digit code to {phone or email}.
+   យើងបានផ្ញើលេខកូដ ៦ ខ្ទង់ទៅ {phone or email}។
+   Correct:
+
+45. Wrong number? Edit
+   លេខខុស? កែ
+   Correct:
+
+46. Wrong email? Edit
+   អ៊ីមែលខុស? កែ
+   Correct:
+
+47. The code expires in 15 minutes.
+   លេខកូដនឹងផុតកំណត់ក្នុងរយៈពេល ១៥ នាទី។
+   Correct:
+
+48. Verify
+   ផ្ទៀងផ្ទាត់
+   Correct:
+
+49. Didn't get it?
+   មិនបានទទួលទេ?
+   Correct:
+
+50. Resend in {time}
+   ផ្ញើម្តងទៀតក្នុង {time}
+   Correct:
+
+51. Resend
+   ផ្ញើម្តងទៀត
+   Correct:
+
+52. Send new code
+   ផ្ញើលេខកូដថ្មី
+   Correct:
+
+
+============================================================
+REGISTER AND NEW PASSWORD (06, 07, 09)
+============================================================
+
+53. Create your account
+   បង្កើតគណនីរបស់អ្នក
+   Correct:
+
+54. Set up your shop in under a minute.
+   រៀបចំហាងរបស់អ្នកក្នុងរយៈពេលមិនដល់មួយនាទី។
+   Correct:
+
+55. At least 8 characters.
+   យ៉ាងតិច ៨ តួអក្សរ។
+   Correct:
+
+56. Sign up with Google
+   ចុះឈ្មោះដោយប្រើ Google
+   Correct:
+
+57. By creating an account you agree to the Terms and Privacy Policy.
+   ដោយបង្កើតគណនី អ្នកយល់ព្រមតាមលក្ខខណ្ឌ និងគោលការណ៍ឯកជនភាព។
+   Correct:
+
+58. Already have an account?
+   មានគណនីរួចហើយ?
+   Correct:
+
+59. Forgot password? (title)
+   ភ្លេចពាក្យសម្ងាត់?
+   Correct:
+
+60. Enter your email. We'll send you a 6-digit code to reset it.
+   បញ្ចូលអ៊ីមែលរបស់អ្នក។ យើងនឹងផ្ញើលេខកូដ ៦ ខ្ទង់ ដើម្បីកំណត់ពាក្យសម្ងាត់ថ្មី។
+   Correct:
+
+61. Send code
+   ផ្ញើលេខកូដ
+   Correct:
+
+62. Back to log in
+   ត្រឡប់ទៅការចូលគណនី
+   Correct:
+
+63. Set a new password
+   កំណត់ពាក្យសម្ងាត់ថ្មី
+   Correct:
+
+64. Choose a password you have not used before.
+   ជ្រើសពាក្យសម្ងាត់ដែលអ្នកមិនធ្លាប់ប្រើពីមុន។
+   Correct:
+
+65. New password
+   ពាក្យសម្ងាត់ថ្មី
+   Correct:
+
+66. Save password
+   រក្សាទុកពាក្យសម្ងាត់
+   Correct:
+
+
+============================================================
+LOGIN ERRORS (E1 TO E8)
+============================================================
+
+67. Wrong email or password. Try again or reset your password.
+   អ៊ីមែល ឬពាក្យសម្ងាត់មិនត្រឹមត្រូវ។ ព្យាយាមម្តងទៀត ឬកំណត់ពាក្យសម្ងាត់ថ្មី។
+   Correct:
+
+68. Wrong code. Check the message and try again. {n} tries left.
+   លេខកូដខុស។ ពិនិត្យសារ ហើយព្យាយាមម្តងទៀត។ នៅសល់ {n} ដងទៀត។
+   Correct:
+
+69. This code has expired. Send a new one.
+   លេខកូដនេះផុតកំណត់ហើយ។ សូមផ្ញើលេខកូដថ្មី។
+   Correct:
+
+70. Too short. Use at least 8 characters.
+   ខ្លីពេក។ ប្រើយ៉ាងតិច ៨ តួអក្សរ។
+   Correct:
+
+71. No internet connection
+   គ្មានអ៊ីនធឺណិត
+   Correct:
+
+72. Connect to Wi-Fi or mobile data to log in the first time. After that, ReStock works offline.
+   សូមភ្ជាប់ Wi-Fi ឬអ៊ីនធឺណិតទូរស័ព្ទ ដើម្បីចូលគណនីលើកដំបូង។ បន្ទាប់មក ReStock អាចប្រើបានដោយគ្មានអ៊ីនធឺណិត។
+   Correct:
+
+73. Too many wrong codes. Send a new one.
+   បញ្ចូលលេខកូដខុសច្រើនដងពេក។ សូមផ្ញើលេខកូដថ្មី។
+   Correct:
+
+74. Too many tries. Try again in {time}, or reset your password.
+   ព្យាយាមច្រើនដងពេក។ សូមព្យាយាមម្តងទៀតក្នុង {time} ឬកំណត់ពាក្យសម្ងាត់ថ្មី។
+   Correct:
+
+75. Try again in {time}.
+   សូមព្យាយាមម្តងទៀតក្នុង {time}។
+   Correct:
+
+
+============================================================
+HOME (10)
+============================================================
+
+76. Good morning
+   អរុណសួស្តី
+   Correct:
+
+77. Welcome
+   សូមស្វាគមន៍
+   Correct:
+
+78. Synced · {time} ago
+   បានធ្វើសមកាលកម្ម · {time} មុន
+   Correct:
+
+79. Syncing…
+   កំពុងធ្វើសមកាលកម្ម…
+   Correct:
+
+80. Offline · {n} waiting
+   គ្មានអ៊ីនធឺណិត · រង់ចាំ {n}
+   Correct:
+
+81. Search product or barcode
+   ស្វែងរកទំនិញ ឬបាកូដ
+   Correct:
+
+82. Last 7 days
+   ៧ ថ្ងៃចុងក្រោយ
+   Correct:
+
+83. In {n} · Out {n}
+   ចូល {n} · ចេញ {n}
+   Correct:
+
+84. Restock needed
+   ត្រូវបន្ថែមស្តុក
+   Correct:
+
+85. Out of stock
+   អស់ស្តុក
+   Correct:
+
+86. Running low
+   ជិតអស់
+   Correct:
+
+87. Stock In
+   ចូលស្តុក
+   Correct:
+
+88. Receive goods
+   ទទួលទំនិញ
+   Correct:
+
+89. Stock Out
+   ចេញស្តុក
+   Correct:
+
+90. Sell or remove
+   លក់ ឬដកចេញ
+   Correct:
+
+91. Adjust stock count
+   កែចំនួនស្តុក
+   Correct:
+
+92. fix a miscount
+   កែការរាប់ខុស
+   Correct:
+
+93. Recent movements
+   ចលនាស្តុកថ្មីៗ
+   Correct:
+
+94. {time} ago
+   {time} មុន
+   Correct:
+
+95. not synced
+   មិនទាន់ធ្វើសមកាលកម្ម
+   Correct:
+
+96. Add your first product
+   បន្ថែមទំនិញដំបូងរបស់អ្នក
+   Correct:
+
+97. ReStock keeps count of your stock and warns you before anything runs out.
+   ReStock រាប់ស្តុករបស់អ្នក ហើយប្រាប់អ្នកមុនពេលទំនិញអស់។
+   Correct:
+
+98. Next steps
+   ជំហានបន្ទាប់
+   Correct:
+
+99. 1. Add your products
+   ១. បន្ថែមទំនិញរបស់អ្នក
+   Correct:
+
+100. 2. Set a low-stock alert for each
+   ២. កំណត់ការជូនដំណឹងពេលជិតអស់ សម្រាប់ទំនិញនីមួយៗ
+   Correct:
+
+101. 3. Record stock in and out every day
+   ៣. កត់ត្រាស្តុកចូល និងចេញរាល់ថ្ងៃ
+   Correct:
+
+102. You're offline
+   អ្នកគ្មានអ៊ីនធឺណិត
+   Correct:
+
+103. {n} changes are saved on this phone. They will sync when you are back online.
+   ការផ្លាស់ប្តូរ {n} ត្រូវបានរក្សាទុកក្នុងទូរស័ព្ទនេះ។ វានឹងធ្វើសមកាលកម្មពេលមានអ៊ីនធឺណិតវិញ។
+   Correct:
+
+104. Couldn't sync
+   មិនអាចធ្វើសមកាលកម្មបាន
+   Correct:
+
+105. {n} changes are saved on this phone. We'll keep trying.
+   ការផ្លាស់ប្តូរ {n} ត្រូវបានរក្សាទុកក្នុងទូរស័ព្ទនេះ។ យើងនឹងបន្តព្យាយាម។
+   Correct:
+
+
+============================================================
+ADD AND EDIT PRODUCT (11, 13)
+============================================================
+
+106. Add product
+   បន្ថែមទំនិញ
+   Correct:
+
+107. Edit product
+   កែទំនិញ
+   Correct:
+
+108. Basic info
+   ព័ត៌មានមូលដ្ឋាន
+   Correct:
+
+109. Product name
+   ឈ្មោះទំនិញ
+   Correct:
+
+110. e.g. Cooking oil 1L
+   ឧ. ប្រេងឆា ១ លីត្រ
+   Correct:
+
+111. Category
+   ប្រភេទ
+   Correct:
+
+112. Choose category
+   ជ្រើសប្រភេទ
+   Correct:
+
+113. Stock
+   ស្តុក
+   Correct:
+
+114. Starting qty (optional)
+   ចំនួនដំបូង (មិនចាំបាច់)
+   Correct:
+
+115. Saved as the first Stock in.
+   រក្សាទុកជាការចូលស្តុកដំបូង។
+   Correct:
+
+116. Current stock
+   ស្តុកបច្ចុប្បន្ន
+   Correct:
+
+117. Changing the count saves it as an Adjust count in History.
+   ការប្តូរចំនួននឹងត្រូវរក្សាទុកជាការកែចំនួនក្នុងប្រវត្តិ។
+   Correct:
+
+118. Unit
+   ឯកតា
+   Correct:
+
+119. Low stock alert at
+   ជូនដំណឹងពេលនៅសល់
+   Correct:
+
+120. It shows up on Home under "running low".
+   វានឹងបង្ហាញនៅទំព័រដើម ក្រោម «ជិតអស់»។
+   Correct:
+
+121. Price
+   តម្លៃ
+   Correct:
+
+122. Cost price
+   តម្លៃដើម
+   Correct:
+
+123. Selling price
+   តម្លៃលក់
+   Correct:
+
+124. Each product has its own currency (USD or KHR). Both prices are optional.
+   ទំនិញនីមួយៗមានរូបិយប័ណ្ណរបស់ខ្លួន (ដុល្លារ ឬរៀល)។ តម្លៃទាំងពីរមិនចាំបាច់បំពេញទេ។
+   Correct:
+
+125. Barcode (optional)
+   បាកូដ (មិនចាំបាច់)
+   Correct:
+
+126. Barcode
+   បាកូដ
+   Correct:
+
+127. Type or scan
+   វាយបញ្ចូល ឬស្កេន
+   Correct:
+
+128. Scan the code on the package, or type it in.
+   ស្កេនកូដលើកញ្ចប់ ឬវាយបញ្ចូល។
+   Correct:
+
+129. Save product
+   រក្សាទុកទំនិញ
+   Correct:
+
+130. Save changes
+   រក្សាទុកការផ្លាស់ប្តូរ
+   Correct:
+
+131. Archive product
+   ទុកទំនិញក្នុងបណ្ណសារ
+   Correct:
+
+132. Hides it from your lists. You can bring it back any time.
+   លាក់វាពីបញ្ជីរបស់អ្នក។ អ្នកអាចយកវាមកវិញបានគ្រប់ពេល។
+   Correct:
+
+133. Delete product
+   លុបទំនិញ
+   Correct:
+
+134. Asks for confirmation. History is kept.
+   នឹងសួរបញ្ជាក់មុនលុប។ ប្រវត្តិនៅរក្សាទុក។
+   Correct:
+
+
+============================================================
+UNITS
+============================================================
+
+135. pcs
+   ដុំ
+   Correct:
+
+136. kg
+   គីឡូក្រាម
+   Correct:
+
+137. g
+   ក្រាម
+   Correct:
+
+138. L
+   លីត្រ
+   Correct:
+
+139. ml
+   មីលីលីត្រ
+   Correct:
+
+140. box
+   ប្រអប់
+   Correct:
+
+141. pack
+   កញ្ចប់
+   Correct:
+
+142. bottle
+   ដប
+   Correct:
+
+143. can
+   កំប៉ុង
+   Correct:
+
+144. bag
+   បាវ
+   Correct:
+
+
+============================================================
+PRODUCT PAGE (12)
+============================================================
+
+145. Product
+   ទំនិញ
+   Correct:
+
+146. In stock
+   មានក្នុងស្តុក
+   Correct:
+
+147. Low stock alert at {n}
+   ជូនដំណឹងពេលនៅសល់ {n}
+   Correct:
+
+148. Total cost
+   តម្លៃដើមសរុប
+   Correct:
+
+149. Added
+   បានបន្ថែម
+   Correct:
+
+150. Count needed
+   ត្រូវរាប់ឡើងវិញ
+   Correct:
+
+151. Archived
+   ក្នុងបណ្ណសារ
+   Correct:
+
+152. This product is archived
+   ទំនិញនេះនៅក្នុងបណ្ណសារ
+   Correct:
+
+153. Hidden from your lists. Unarchive it to record stock again.
+   លាក់ពីបញ្ជីរបស់អ្នក។ យកវាចេញពីបណ្ណសារ ដើម្បីកត់ត្រាស្តុកម្តងទៀត។
+   Correct:
+
+154. Unarchive product
+   យកទំនិញចេញពីបណ្ណសារ
+   Correct:
+
+
+============================================================
+STOCK IN, OUT AND ADJUST (14A, 14B)
+============================================================
+
+155. Stock in · choose product
+   ចូលស្តុក · ជ្រើសទំនិញ
+   Correct:
+
+156. Stock out · choose product
+   ចេញស្តុក · ជ្រើសទំនិញ
+   Correct:
+
+157. Adjust · choose product
+   កែចំនួន · ជ្រើសទំនិញ
+   Correct:
+
+158. Search or scan
+   ស្វែងរក ឬស្កេន
+   Correct:
+
+159. Recent
+   ថ្មីៗ
+   Correct:
+
+160. In
+   ចូល
+   Correct:
+
+161. Out
+   ចេញ
+   Correct:
+
+162. Adjust
+   កែចំនួន
+   Correct:
+
+163. Now {n}
+   ឥឡូវ {n}
+   Correct:
+
+164. {n} → {n} after this
+   {n} → {n} បន្ទាប់ពីនេះ
+   Correct:
+
+165. Date
+   កាលបរិច្ឆេទ
+   Correct:
+
+166. Today
+   ថ្ងៃនេះ
+   Correct:
+
+167. Yesterday
+   ម្សិលមិញ
+   Correct:
+
+168. Note (optional), e.g. supplier
+   កំណត់ចំណាំ (មិនចាំបាច់) ឧ. អ្នកផ្គត់ផ្គង់
+   Correct:
+
+169. Add {n} to stock
+   បន្ថែម {n} ចូលស្តុក
+   Correct:
+
+170. Remove {n} from stock
+   ដក {n} ចេញពីស្តុក
+   Correct:
+
+171. Set count to {n}
+   កំណត់ចំនួនជា {n}
+   Correct:
+
+172. Only {n} left
+   នៅសល់តែ {n}
+   Correct:
+
+173. Miscount
+   រាប់ខុស
+   Correct:
+
+174. Damaged
+   ខូចខាត
+   Correct:
+
+175. Expired
+   ផុតកំណត់
+   Correct:
+
+176. Starting stock
+   ស្តុកដំបូង
+   Correct:
+
+
+============================================================
+PRODUCTS LIST (15)
+============================================================
+
+177. {n} items
+   {n} មុខ
+   Correct:
+
+178. {n} results
+   រកឃើញ {n}
+   Correct:
+
+179. {n} running low
+   ជិតអស់ {n}
+   Correct:
+
+180. {n} out of stock
+   អស់ស្តុក {n}
+   Correct:
+
+181. {n} archived
+   ក្នុងបណ្ណសារ {n}
+   Correct:
+
+182. All
+   ទាំងអស់
+   Correct:
+
+183. No products yet
+   មិនទាន់មានទំនិញទេ
+   Correct:
+
+184. Add your first product to start tracking your stock.
+   បន្ថែមទំនិញដំបូង ដើម្បីចាប់ផ្តើមតាមដានស្តុករបស់អ្នក។
+   Correct:
+
+185. No products match "{search}"
+   រកមិនឃើញទំនិញ «{search}»
+   Correct:
+
+186. Check the spelling, or add it as a new product.
+   ពិនិត្យអក្ខរាវិរុទ្ធ ឬបន្ថែមជាទំនិញថ្មី។
+   Correct:
+
+187. Add "{search}"
+   បន្ថែម «{search}»
+   Correct:
+
+188. Clear search
+   សម្អាតការស្វែងរក
+   Correct:
+
+189. {product} archived
+   បានទុក {product} ក្នុងបណ្ណសារ
+   Correct:
+
+190. Swipe a product left to edit, archive or delete it.
+   អូសទំនិញទៅឆ្វេង ដើម្បីកែ ទុកក្នុងបណ្ណសារ ឬលុប។
+   Correct:
+
+
+============================================================
+SORT, CATEGORY AND DATES (P1 TO P3)
+============================================================
+
+191. Sort by
+   តម្រៀបតាម
+   Correct:
+
+192. Name A–Z
+   ឈ្មោះ A–Z
+   Correct:
+
+193. Name Z–A
+   ឈ្មោះ Z–A
+   Correct:
+
+194. Lowest stock first
+   ស្តុកតិចជាងគេមុន
+   Correct:
+
+195. Recently updated
+   ទើបកែថ្មីៗ
+   Correct:
+
+196. All categories
+   ប្រភេទទាំងអស់
+   Correct:
+
+197. No category
+   គ្មានប្រភេទ
+   Correct:
+
+198. Manage categories
+   គ្រប់គ្រងប្រភេទ
+   Correct:
+
+199. Date range
+   ចន្លោះកាលបរិច្ឆេទ
+   Correct:
+
+200. Last 30 days
+   ៣០ ថ្ងៃចុងក្រោយ
+   Correct:
+
+201. Custom range
+   កំណត់ដោយខ្លួនឯង
+   Correct:
+
+202. From
+   ពី
+   Correct:
+
+203. To
+   ដល់
+   Correct:
+
+204. Pick both dates, then Apply. Up to 1 year.
+   ជ្រើសកាលបរិច្ឆេទទាំងពីរ រួចចុចអនុវត្ត។ មិនលើសពី ១ ឆ្នាំ។
+   Correct:
+
+
+============================================================
+HISTORY (16, 17)
+============================================================
+
+205. All stock changes
+   ការផ្លាស់ប្តូរស្តុកទាំងអស់
+   Correct:
+
+206. Search product
+   ស្វែងរកទំនិញ
+   Correct:
+
+207. Stock in
+   ចូលស្តុក
+   Correct:
+
+208. Stock out
+   ចេញស្តុក
+   Correct:
+
+209. Adjusted
+   បានកែចំនួន
+   Correct:
+
+210. count edited
+   បានកែការរាប់
+   Correct:
+
+211. {product} only
+   តែ {product}
+   Correct:
+
+212. No stock changes yet
+   មិនទាន់មានការផ្លាស់ប្តូរស្តុកទេ
+   Correct:
+
+213. When you record Stock in, Stock out or an Adjust count, it shows up here.
+   ពេលអ្នកកត់ត្រាចូលស្តុក ចេញស្តុក ឬកែចំនួន វានឹងបង្ហាញនៅទីនេះ។
+   Correct:
+
+214. Record stock in
+   កត់ត្រាចូលស្តុក
+   Correct:
+
+215. Nothing in this range
+   គ្មានអ្វីក្នុងចន្លោះនេះទេ
+   Correct:
+
+216. No stock changes match these filters and dates.
+   គ្មានការផ្លាស់ប្តូរស្តុកត្រូវនឹងតម្រង និងកាលបរិច្ឆេទនេះទេ។
+   Correct:
+
+217. Stock change
+   ការផ្លាស់ប្តូរស្តុក
+   Correct:
+
+218. Stock before
+   ស្តុកមុន
+   Correct:
+
+219. Stock after
+   ស្តុកក្រោយ
+   Correct:
+
+220. Note
+   កំណត់ចំណាំ
+   Correct:
+
+221. Recorded on
+   កត់ត្រានៅលើ
+   Correct:
+
+222. This phone
+   ទូរស័ព្ទនេះ
+   Correct:
+
+223. Undo this change
+   មិនធ្វើការផ្លាស់ប្តូរនេះវិញ
+   Correct:
+
+224. Adds an opposite change ({n}) so History stays complete.
+   បន្ថែមការផ្លាស់ប្តូរផ្ទុយ ({n}) ដើម្បីឱ្យប្រវត្តិនៅពេញលេញ។
+   Correct:
+
+
+============================================================
+REPORTS (R1, R2 AND THE PDF)
+============================================================
+
+225. Reports
+   របាយការណ៍
+   Correct:
+
+226. Stock report
+   របាយការណ៍ស្តុក
+   Correct:
+
+227. A PDF list of every product and how many you have right now.
+   បញ្ជី PDF នៃទំនិញទាំងអស់ និងចំនួនដែលអ្នកមានឥឡូវនេះ។
+   Correct:
+
+228. Stock as of
+   ស្តុកគិតត្រឹម
+   Correct:
+
+229. Create PDF
+   បង្កើត PDF
+   Correct:
+
+230. Works offline. Archived products are not included.
+   ប្រើបានដោយគ្មានអ៊ីនធឺណិត។ មិនរួមបញ្ចូលទំនិញក្នុងបណ្ណសារទេ។
+   Correct:
+
+231. Add a product first.
+   សូមបន្ថែមទំនិញជាមុនសិន។
+   Correct:
+
+232. Scroll to see all {n} pages
+   អូសដើម្បីមើលទាំង {n} ទំព័រ
+   Correct:
+
+233. Page {n} of {total}
+   ទំព័រ {n} នៃ {total}
+   Correct:
+
+234. Made with ReStock
+   បង្កើតដោយ ReStock
+   Correct:
+
+
+============================================================
+MORE (18)
+============================================================
+
+235. Account and settings
+   គណនី និងការកំណត់
+   Correct:
+
+236. Tap to switch business
+   ចុចដើម្បីប្តូរអាជីវកម្ម
+   Correct:
+
+237. Shop
+   ហាង
+   Correct:
+
+238. Shop details
+   ព័ត៌មានហាង
+   Correct:
+
+239. Categories
+   ប្រភេទទំនិញ
+   Correct:
+
+240. App
+   កម្មវិធី
+   Correct:
+
+241. Language
+   ភាសា
+   Correct:
+
+242. Theme
+   រូបរាង
+   Correct:
+
+243. Data & sync
+   ទិន្នន័យ និងសមកាលកម្ម
+   Correct:
+
+244. Sync
+   សមកាលកម្ម
+   Correct:
+
+245. Help & about
+   ជំនួយ និងអំពី
+   Correct:
+
+246. Help & feedback
+   ជំនួយ និងមតិយោបល់
+   Correct:
+
+247. Terms of use
+   លក្ខខណ្ឌប្រើប្រាស់
+   Correct:
+
+248. Privacy policy
+   គោលការណ៍ឯកជនភាព
+   Correct:
+
+249. App version
+   កំណែកម្មវិធី
+   Correct:
+
+250. Log out
+   ចេញពីគណនី
+   Correct:
+
+251. Logging out removes this shop's data from the phone. If changes haven't synced yet, you'll be asked to sync first.
+   ការចេញពីគណនីនឹងលុបទិន្នន័យហាងនេះចេញពីទូរស័ព្ទ។ បើមានការផ្លាស់ប្តូរមិនទាន់ធ្វើសមកាលកម្ម យើងនឹងសុំឱ្យអ្នកធ្វើសមកាលកម្មជាមុន។
+   Correct:
+
+252. Delete business
+   លុបអាជីវកម្ម
+   Correct:
+
+253. Delete account
+   លុបគណនី
+   Correct:
+
+
+============================================================
+POP-UPS (D1 TO D5)
+============================================================
+
+254. Delete {product}?
+   លុប {product}?
+   Correct:
+
+255. It will be removed from your products. Its History stays, so past stock changes are not lost.
+   វានឹងត្រូវដកចេញពីទំនិញរបស់អ្នក។ ប្រវត្តិរបស់វានៅរក្សាទុក ដូច្នេះការផ្លាស់ប្តូរស្តុកពីមុនមិនបាត់ទេ។
+   Correct:
+
+256. Discard changes?
+   បោះបង់ការផ្លាស់ប្តូរ?
+   Correct:
+
+257. Your edits to this product haven't been saved.
+   ការកែទំនិញនេះមិនទាន់បានរក្សាទុកទេ។
+   Correct:
+
+258. Keep editing
+   បន្តកែ
+   Correct:
+
+259. Discard
+   បោះបង់
+   Correct:
+
+260. Undo this change?
+   មិនធ្វើការផ្លាស់ប្តូរនេះវិញ?
+   Correct:
+
+261. This adds a Stock out of {n} for {product}. Stock goes from {n} to {n}.
+   វានឹងបន្ថែមការចេញស្តុក {n} សម្រាប់ {product}។ ស្តុកនឹងប្តូរពី {n} ទៅ {n}។
+   Correct:
+
+262. This adds a Stock in of {n} for {product}. Stock goes from {n} to {n}.
+   វានឹងបន្ថែមការចូលស្តុក {n} សម្រាប់ {product}។ ស្តុកនឹងប្តូរពី {n} ទៅ {n}។
+   Correct:
+
+263. {n} changes not synced
+   ការផ្លាស់ប្តូរ {n} មិនទាន់ធ្វើសមកាលកម្ម
+   Correct:
+
+264. Logging out removes this shop's data from the phone. Sync first, or these changes will be lost for good.
+   ការចេញពីគណនីនឹងលុបទិន្នន័យហាងនេះចេញពីទូរស័ព្ទ។ សូមធ្វើសមកាលកម្មជាមុន បើមិនដូច្នេះទេ ការផ្លាស់ប្តូរទាំងនេះនឹងបាត់ជារៀងរហូត។
+   Correct:
+
+265. Sync now
+   ធ្វើសមកាលកម្មឥឡូវនេះ
+   Correct:
+
+266. Log out anyway
+   នៅតែចេញពីគណនី
+   Correct:
+
+267. Log out?
+   ចេញពីគណនី?
+   Correct:
+
+268. You can log back in any time.
+   អ្នកអាចចូលវិញបានគ្រប់ពេល។
+   Correct:
+
+269. Delete "{category}"?
+   លុប «{category}»?
+   Correct:
+
+270. {n} products use this category. They will stay, with no category. Their stock and History are not changed.
+   ទំនិញ {n} មុខប្រើប្រភេទនេះ។ ទំនិញទាំងនោះនៅដដែល ប៉ុន្តែគ្មានប្រភេទ។ ស្តុក និងប្រវត្តិមិនផ្លាស់ប្តូរទេ។
+   Correct:
+
+271. No products use this category.
+   គ្មានទំនិញណាប្រើប្រភេទនេះទេ។
+   Correct:
+
+
+============================================================
+SHOP DETAILS, CATEGORIES AND NEW BUSINESS (M1, M2, M3, M5)
+============================================================
+
+272. Business name
+   ឈ្មោះអាជីវកម្ម
+   Correct:
+
+273. Kind of business (optional)
+   ប្រភេទអាជីវកម្ម (មិនចាំបាច់)
+   Correct:
+
+274. Cafe
+   ហាងកាហ្វេ
+   Correct:
+
+275. Small shop
+   ហាងតូច
+   Correct:
+
+276. Small mart
+   ម៉ាតតូច
+   Correct:
+
+277. Small storage
+   ឃ្លាំងតូច
+   Correct:
+
+278. Tap the selected kind again to clear it. It is only used to describe your shop.
+   ចុចប្រភេទដែលបានជ្រើសម្តងទៀត ដើម្បីដកចេញ។ វាប្រើសម្រាប់ពណ៌នាហាងរបស់អ្នកប៉ុណ្ណោះ។
+   Correct:
+
+279. Signed in as
+   ចូលដោយប្រើ
+   Correct:
+
+280. Add category
+   បន្ថែមប្រភេទ
+   Correct:
+
+281. {n} products
+   ទំនិញ {n} មុខ
+   Correct:
+
+282. Tap a category to rename or delete it. Products with no category show under "No category".
+   ចុចប្រភេទមួយ ដើម្បីប្តូរឈ្មោះ ឬលុប។ ទំនិញដែលគ្មានប្រភេទបង្ហាញក្រោម «គ្មានប្រភេទ»។
+   Correct:
+
+283. Edit category
+   កែប្រភេទ
+   Correct:
+
+284. New category
+   ប្រភេទថ្មី
+   Correct:
+
+285. Category name
+   ឈ្មោះប្រភេទ
+   Correct:
+
+286. Delete category
+   លុបប្រភេទ
+   Correct:
+
+287. New business
+   អាជីវកម្មថ្មី
+   Correct:
+
+288. Optional. It is only used to describe your shop. You can change both later in Shop details.
+   មិនចាំបាច់ទេ។ វាប្រើសម្រាប់ពណ៌នាហាងរបស់អ្នកប៉ុណ្ណោះ។ អ្នកអាចប្តូរទាំងពីរនៅពេលក្រោយក្នុងព័ត៌មានហាង។
+   Correct:
+
+289. Add business
+   បន្ថែមអាជីវកម្ម
+   Correct:
+
+
+============================================================
+SYNC (M4)
+============================================================
+
+290. Up to date
+   ទាន់សម័យហើយ
+   Correct:
+
+291. {n} changes waiting
+   ការផ្លាស់ប្តូរ {n} កំពុងរង់ចាំ
+   Correct:
+
+292. Sync failed
+   សមកាលកម្មបរាជ័យ
+   Correct:
+
+293. Sign in to sync
+   ចូលគណនីដើម្បីធ្វើសមកាលកម្ម
+   Correct:
+
+294. Last synced today at {time} · this phone
+   សមកាលកម្មចុងក្រោយថ្ងៃនេះ ម៉ោង {time} · ទូរស័ព្ទនេះ
+   Correct:
+
+295. Changes sync by themselves when you are online. Use Sync now to send them straight away.
+   ការផ្លាស់ប្តូរធ្វើសមកាលកម្មដោយស្វ័យប្រវត្តិពេលមានអ៊ីនធឺណិត។ ចុច «ធ្វើសមកាលកម្មឥឡូវនេះ» ដើម្បីផ្ញើភ្លាមៗ។
+   Correct:
+
+296. Conflict log
+   កំណត់ត្រាទិន្នន័យមិនត្រូវគ្នា
+   Correct:
+
+297. {n} new
+   ថ្មី {n}
+   Correct:
+
+298. When two phones changed the same thing, the newest edit was kept. You can put the other value back.
+   ពេលទូរស័ព្ទពីរកែរឿងដូចគ្នា ការកែថ្មីបំផុតត្រូវបានរក្សាទុក។ អ្នកអាចយកតម្លៃមួយទៀតមកវិញ។
+   Correct:
+
+299. Kept: {value} — {phone}, {time}
+   បានរក្សា៖ {value} — {phone}, {time}
+   Correct:
+
+300. Replaced: {value} — {phone}, {time}
+   បានជំនួស៖ {value} — {phone}, {time}
+   Correct:
+
+301. other phone
+   ទូរស័ព្ទផ្សេង
+   Correct:
+
+302. Restore {value}
+   យក {value} មកវិញ
+   Correct:
+
+303. {product} · deleted on another phone
+   {product} · បានលុបនៅលើទូរស័ព្ទផ្សេង
+   Correct:
+
+304. It was changed on this phone after it was deleted, so it was not removed. Waiting for you.
+   វាត្រូវបានកែនៅលើទូរស័ព្ទនេះបន្ទាប់ពីបានលុប ដូច្នេះវាមិនត្រូវបានដកចេញទេ។ កំពុងរង់ចាំការសម្រេចរបស់អ្នក។
+   Correct:
+
+305. Delete anyway
+   នៅតែលុប
+   Correct:
+
+
+============================================================
+YOUR BUSINESSES (P5, X6, X7, X8)
+============================================================
+
+306. Your businesses
+   អាជីវកម្មរបស់អ្នក
+   Correct:
+
+307. {n} not synced
+   {n} មិនទាន់ធ្វើសមកាលកម្ម
+   Correct:
+
+308. Up to 3 businesses. {n} of 3 used. Each one keeps its own products, stock and History; unsynced changes are kept when you switch.
+   អាចមានអាជីវកម្មរហូតដល់ ៣។ បានប្រើ {n} ក្នុងចំណោម ៣។ អាជីវកម្មនីមួយៗមានទំនិញ ស្តុក និងប្រវត្តិផ្ទាល់ខ្លួន។ ការផ្លាស់ប្តូរមិនទាន់ធ្វើសមកាលកម្មនៅរក្សាទុកពេលអ្នកប្តូរ។
+   Correct:
+
+309. Deleted · erases on {date}
+   បានលុប · នឹងលុបជាអចិន្ត្រៃយ៍នៅ {date}
+   Correct:
+
+310. Up to 3 businesses. {n} of 3 used. A deleted business counts until it is erased. Tap it to restore it or erase it now.
+   អាចមានអាជីវកម្មរហូតដល់ ៣។ បានប្រើ {n} ក្នុងចំណោម ៣។ អាជីវកម្មដែលបានលុបនៅតែរាប់បញ្ចូល រហូតដល់វាត្រូវលុបជាអចិន្ត្រៃយ៍។ ចុចវាដើម្បីស្តារ ឬលុបជាអចិន្ត្រៃយ៍ឥឡូវនេះ។
+   Correct:
+
+311. Deleted on {date}. It is locked, and everything in it will be erased for good on {date}.
+   បានលុបនៅ {date}។ វាត្រូវបានចាក់សោ ហើយអ្វីៗទាំងអស់ក្នុងនោះនឹងត្រូវលុបជាអចិន្ត្រៃយ៍នៅ {date}។
+   Correct:
+
+312. Restore business
+   ស្តារអាជីវកម្មវិញ
+   Correct:
+
+313. Brings back its products, stock and History on all your phones. Needs internet.
+   យកទំនិញ ស្តុក និងប្រវត្តិមកវិញលើទូរស័ព្ទទាំងអស់របស់អ្នក។ ត្រូវការអ៊ីនធឺណិត។
+   Correct:
+
+314. Erase now
+   លុបជាអចិន្ត្រៃយ៍ឥឡូវនេះ
+   Correct:
+
+315. Are you sure?
+   តើអ្នកប្រាកដទេ?
+   Correct:
+
+316. {business} and all its data are erased for good, on every phone. There is no 30-day restore.
+   {business} និងទិន្នន័យទាំងអស់របស់វានឹងត្រូវលុបជាអចិន្ត្រៃយ៍លើគ្រប់ទូរស័ព្ទ។ មិនអាចស្តារក្នុងរយៈពេល ៣០ ថ្ងៃបានទេ។
+   Correct:
+
+
+============================================================
+DELETE BUSINESS OR ACCOUNT (X1 TO X5)
+============================================================
+
+317. This deletes {business}
+   វានឹងលុប {business}
+   Correct:
+
+318. It is locked straight away and erased for good after 30 days. Until then you can restore it from More.
+   វាត្រូវចាក់សោភ្លាមៗ ហើយលុបជាអចិន្ត្រៃយ៍ក្រោយ ៣០ ថ្ងៃ។ មុនពេលនោះ អ្នកអាចស្តារវាវិញពី «ច្រើនទៀត»។
+   Correct:
+
+319. What will be deleted
+   អ្វីដែលនឹងត្រូវលុប
+   Correct:
+
+320. Stock changes in History
+   ការផ្លាស់ប្តូរស្តុកក្នុងប្រវត្តិ
+   Correct:
+
+321. Type DELETE to confirm
+   វាយ DELETE ដើម្បីបញ្ជាក់
+   Correct:
+
+322. Capital letters. The button works only when it matches.
+   ប្រើអក្សរធំ។ ប៊ូតុងដំណើរការតែពេលវាយត្រូវប៉ុណ្ណោះ។
+   Correct:
+
+323. This deletes your account and both businesses
+   វានឹងលុបគណនី និងអាជីវកម្មទាំងពីររបស់អ្នក
+   Correct:
+
+324. Every phone keeps the data locked, read-only, for 30 days. Logging in during that time lets you restore the account. After 30 days everything is erased for good, and we email you to confirm.
+   ទូរស័ព្ទទាំងអស់រក្សាទិន្នន័យដោយចាក់សោ អាចមើលបានតែមិនអាចកែបាន រយៈពេល ៣០ ថ្ងៃ។ ក្នុងអំឡុងពេលនោះ អ្នកអាចចូលគណនីដើម្បីស្តារវាវិញ។ ក្រោយ ៣០ ថ្ងៃ អ្វីៗទាំងអស់ត្រូវលុបជាអចិន្ត្រៃយ៍ ហើយយើងនឹងផ្ញើអ៊ីមែលបញ្ជាក់។
+   Correct:
+
+325. {n} items · {n} changes
+   {n} មុខ · {n} ការផ្លាស់ប្តូរ
+   Correct:
+
+326. Account
+   គណនី
+   Correct:
+
+327. Confirm it's you
+   បញ្ជាក់ថាជាអ្នក
+   Correct:
+
+328. You last logged in more than 5 minutes ago. Enter your password to continue.
+   អ្នកបានចូលគណនីចុងក្រោយលើសពី ៥ នាទីមុន។ បញ្ចូលពាក្យសម្ងាត់ដើម្បីបន្ត។
+   Correct:
+
+329. Email me a code instead
+   ផ្ញើលេខកូដតាមអ៊ីមែលជំនួស
+   Correct:
+
+330. Account deleted
+   គណនីត្រូវបានលុប
+   Correct:
+
+331. Your account is deleted
+   គណនីរបស់អ្នកត្រូវបានលុប
+   Correct:
+
+332. Everything will be erased for good on {date}. Until then the data on this phone is locked and read-only, including changes that were not synced.
+   អ្វីៗទាំងអស់នឹងត្រូវលុបជាអចិន្ត្រៃយ៍នៅ {date}។ មុនពេលនោះ ទិន្នន័យលើទូរស័ព្ទនេះត្រូវចាក់សោ អាចមើលបានតែមិនអាចកែបាន រួមទាំងការផ្លាស់ប្តូរមិនទាន់ធ្វើសមកាលកម្ម។
+   Correct:
+
+333. Restore account
+   ស្តារគណនីវិញ
+   Correct:
+
+334. Restoring unlocks your data and uploads the changes that were waiting.
+   ការស្តារនឹងដោះសោទិន្នន័យរបស់អ្នក ហើយផ្ញើការផ្លាស់ប្តូរដែលកំពុងរង់ចាំ។
+   Correct:
+
+335. Your account, both businesses and all their data are erased for good, on every phone. There is no 30-day restore.
+   គណនី អាជីវកម្មទាំងពីរ និងទិន្នន័យទាំងអស់នឹងត្រូវលុបជាអចិន្ត្រៃយ៍លើគ្រប់ទូរស័ព្ទ។ មិនអាចស្តារក្នុងរយៈពេល ៣០ ថ្ងៃបានទេ។
+   Correct:
+
+
+============================================================
+SCANNER (S1 TO S3)
+============================================================
+
+336. Scan barcode
+   ស្កេនបាកូដ
+   Correct:
+
+337. Point the camera at the barcode
+   តម្រង់កាមេរ៉ាទៅបាកូដ
+   Correct:
+
+338. Type it instead
+   វាយបញ្ចូលជំនួស
+   Correct:
+
+339. No product found
+   រកមិនឃើញទំនិញ
+   Correct:
+
+340. No product has the barcode {code}.
+   គ្មានទំនិញណាមានបាកូដ {code} ទេ។
+   Correct:
+
+341. The barcode is filled in for you.
+   បាកូដត្រូវបានបំពេញឱ្យអ្នករួចហើយ។
+   Correct:
+
+342. Scan again
+   ស្កេនម្តងទៀត
+   Correct:
+
+343. Camera is off
+   កាមេរ៉ាបិទ
+   Correct:
+
+344. Allow camera access in your phone settings to scan barcodes. You can also type the barcode.
+   សូមអនុញ្ញាតឱ្យប្រើកាមេរ៉ាក្នុងការកំណត់ទូរស័ព្ទ ដើម្បីស្កេនបាកូដ។ អ្នកក៏អាចវាយបាកូដបញ្ចូលបានដែរ។
+   Correct:
+
+345. Open settings
+   បើកការកំណត់
+   Correct:
+
+
+============================================================
+HELP (S4)
+============================================================
+
+346. How do I record stock?
+   តើខ្ញុំកត់ត្រាស្តុកដោយរបៀបណា?
+   Correct:
+
+347. On Home, tap Stock In or Stock Out, pick the product, then enter how many.
+   នៅទំព័រដើម ចុចចូលស្តុក ឬចេញស្តុក ជ្រើសទំនិញ រួចបញ្ចូលចំនួន។
+   Correct:
+
+348. Does it work without internet?
+   តើអាចប្រើដោយគ្មានអ៊ីនធឺណិតបានទេ?
+   Correct:
+
+349. Yes. Changes are saved on this phone and sync when you are back online.
+   បាន។ ការផ្លាស់ប្តូរត្រូវរក្សាទុកក្នុងទូរស័ព្ទនេះ ហើយធ្វើសមកាលកម្មពេលមានអ៊ីនធឺណិតវិញ។
+   Correct:
+
+350. My stock number is wrong
+   ចំនួនស្តុករបស់ខ្ញុំមិនត្រឹមត្រូវ
+   Correct:
+
+351. Tap Adjust stock count on Home and enter how many you really have.
+   ចុចកែចំនួនស្តុកនៅទំព័រដើម រួចបញ្ចូលចំនួនដែលអ្នកមានពិតប្រាកដ។
+   Correct:
+
+352. Why is a number below 0?
+   ហេតុអ្វីបានជាចំនួនតិចជាង ០?
+   Correct:
+
+353. Two phones sold the same items while offline. Count the shelf and use Adjust.
+   ទូរស័ព្ទពីរបានលក់ទំនិញដដែលពេលគ្មានអ៊ីនធឺណិត។ សូមរាប់ទំនិញលើធ្នើ រួចប្រើកែចំនួន។
+   Correct:
+
+354. How do I get a deleted shop back?
+   តើខ្ញុំយកហាងដែលបានលុបមកវិញដោយរបៀបណា?
+   Correct:
+
+355. More, tap your shop name, then tap the deleted shop. You have 30 days.
+   ចូល «ច្រើនទៀត» ចុចឈ្មោះហាងរបស់អ្នក រួចចុចហាងដែលបានលុប។ អ្នកមានពេល ៣០ ថ្ងៃ។
+   Correct:
+
+356. Email us
+   ផ្ញើអ៊ីមែលមកយើង
+   Correct:
+
+357. Opens your email app. It adds the app version, never your stock data.
+   បើកកម្មវិធីអ៊ីមែលរបស់អ្នក។ វាបញ្ចូលតែកំណែកម្មវិធី មិនដែលបញ្ចូលទិន្នន័យស្តុករបស់អ្នកទេ។
+   Correct:
+
+
+============================================================
+WHILE WAITING
+============================================================
+
+358. Sending code…
+   កំពុងផ្ញើលេខកូដ…
+   Correct:
+
+359. Logging in…
+   កំពុងចូលគណនី…
+   Correct:
+
+360. Checking…
+   កំពុងពិនិត្យ…
+   Correct:
+
+361. Saving…
+   កំពុងរក្សាទុក…
+   Correct:
+
+
+============================================================
+SHORT MESSAGES AFTER AN ACTION
+============================================================
+
+362. Product added
+   បានបន្ថែមទំនិញ
+   Correct:
+
+363. Changes saved
+   បានរក្សាទុកការផ្លាស់ប្តូរ
+   Correct:
+
+364. Stock updated
+   បានធ្វើបច្ចុប្បន្នភាពស្តុក
+   Correct:
+
+365. {product} unarchived
+   បានយក {product} ចេញពីបណ្ណសារ
+   Correct:
+
+366. Product deleted
+   បានលុបទំនិញ
+   Correct:
+
+367. Change undone
+   បានត្រឡប់ការផ្លាស់ប្តូរវិញ
+   Correct:
+
+368. Category saved
+   បានរក្សាទុកប្រភេទ
+   Correct:
+
+369. {business} restored
+   បានស្តារ {business} វិញ
+   Correct:
+
+370. {business} erased
+   បានលុប {business} ជាអចិន្ត្រៃយ៍
+   Correct:
+
+371. Password updated
+   បានប្តូរពាក្យសម្ងាត់
+   Correct:

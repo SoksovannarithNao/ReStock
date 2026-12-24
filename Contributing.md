@@ -13,6 +13,7 @@
 | `server/`   | the API only |
 | `sync/`     | a change that touches the schema, server and app together |
 | `plans/`    | the documents in `plans/` |
+| `design/`   | the design documents in `design/` |
 | `chore/`    | tooling, CI, dependency upgrades |
 
 -   One branch may change any folder. A change to

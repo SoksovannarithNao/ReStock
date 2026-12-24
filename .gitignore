@@ -30,3 +30,6 @@ app.*.map.json
 *.keystore
 
 tmp/
+
+# Preview images from Claude sessions
+Claude outputs/
