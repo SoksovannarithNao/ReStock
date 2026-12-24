@@ -1,0 +1,13 @@
+{
+  "name": "shared",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "codegen": "node scripts/prepare-codegen.mjs && pnpm run codegen:ts && pnpm run codegen:dart",
+    "codegen:ts": "quicktype --src-lang schema --lang ts --just-types --top-level SyncOp -o ../server/src/gen/sync_op.ts build/sync_op.codegen.json",
+    "codegen:dart": "quicktype --src-lang schema --lang dart --top-level SyncOp -o ../mobile/lib/gen/sync_op.dart build/sync_op.codegen.json"
+  },
+  "devDependencies": {
+    "quicktype": "26.0.0"
+  }
+}

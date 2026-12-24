@@ -15,4 +15,6 @@ from 'file_name' | "Line Number" | "Function name" | Detail that I have to know
 
 ---
 
+- Claude never commit the change to github
+
 *This file can be changed later. I may add more rules to it.*

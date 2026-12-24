@@ -1,0 +1,6 @@
+{
+  "FLAVOR": "staging",
+  "API_BASE_URL": "https://restock-api-staging.fly.dev",
+  "SENTRY_DSN": "",
+  "GOOGLE_SERVER_CLIENT_ID": ""
+}

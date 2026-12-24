@@ -33,7 +33,7 @@ Versions were checked on 2026-12-21.
 | Android SDK        | Platform **36**, Build-Tools 36 | |
 | Android NDK        | **28.2.13676358**      | Flutter 3.50.3 default |
 | Node.js            | **26.15.1** (LTS "Lithium") | |
-| pnpm               | **12.30.1**            | `npm i -g pnpm@12.30.1`; also set in `package.json` `packageManager` (Corepack is no longer shipped with Node) |
+| pnpm               | **12.30.1**            | `npm i -g pnpm@12.30.1`; also set in `package.json` `packageManager` (Corepack is no longer shipped with Node). Install scripts run only for packages allowed in `pnpm-workspace.yaml` `allowBuilds` (`argon2`, `esbuild`) |
 | Docker Desktop     | 29.x                   | PostgreSQL for local runs and server tests |
 | flyctl             | current                | Fly.io deploys |
 | Supabase CLI       | not needed             | Supabase is used as a database only |
@@ -87,11 +87,12 @@ The Gradle, AGP, Kotlin and NDK values are the defaults that
 | Package                 | Version    | Used for |
 |-------------------------|------------|----------|
 | flutter_localizations   | SDK        | Khmer and English |
+| material_ui             | ^1.14.0    | Material widgets (moved out of the Flutter SDK; the Flutter 3.50 template uses it) |
 | intl                    | ^0.20.3    | number and date formats; gen-l10n |
 | drift                   | ^2.36.0    | local database (`app.db`, `business_<id>.db`) |
 | drift_flutter           | ^0.3.1     | opens Drift files on the phone; brings in `sqlite3` 3.x, which bundles SQLite |
 | path_provider           | ^2.1.7     | where the database files go |
-| path                    | ^1.9.0     | building file paths |
+| path                    | ^1.9.1     | building file paths |
 | flutter_riverpod        | ^3.5.0     | state |
 | riverpod_annotation     | ^4.0.8     | `@riverpod` providers |
 | freezed_annotation      | ^3.1.0     | immutable models and states |
@@ -127,9 +128,15 @@ Do not add `sqlite3_flutter_libs` directly: it is marked end-of-life.
 
 ### 4.4 Build Settings
 
+-   **App ID:** `applicationId` is **`com.sovannarith.restock`**, and the
+    Kotlin package is the same. It can't change after the first Play
+    upload. The project is created with
+    `flutter create --org com.sovannarith --project-name restock
+    --platforms android`.
 -   **Flavors:** `dev`, `staging`, `prod`. Each has its own
     `applicationIdSuffix` (`.dev`, `.staging`, none), app name and API
-    URL, so all three can be on one phone.
+    URL, so all three can be on one phone: `com.sovannarith.restock.dev`,
+    `com.sovannarith.restock.staging`, `com.sovannarith.restock`.
 -   **Build-time config:** `--dart-define-from-file=config/<flavor>.json`
     with `API_BASE_URL`, `SENTRY_DSN`, `GOOGLE_SERVER_CLIENT_ID`,
     `FLAVOR`. No secrets live in the app.
@@ -142,6 +149,10 @@ Do not add `sqlite3_flutter_libs` directly: it is marked end-of-life.
 -   **Release builds:** an AAB signed with an upload key; Google Play App
     Signing holds the real key. R8 shrinking on, with keep rules for
     Drift, workmanager and Sentry checked in.
+-   **Kotlin incremental compilation is off**
+    (`kotlin.incremental=false` in `android/gradle.properties`). On
+    Windows the pub cache (C:) and the project (D:) are on different
+    drives, and Kotlin's incremental caches fail across drives.
 -   **Android permissions:** `INTERNET`, `ACCESS_NETWORK_STATE` and those
     the workmanager plugin adds (`RECEIVE_BOOT_COMPLETED`,
     `WAKE_LOCK`). No others.
@@ -230,6 +241,7 @@ grace token.
 | `GOOGLE_CLIENT_IDS`      | allowed `aud` values for Google ID tokens |
 | `RESEND_API_KEY`         | |
 | `EMAIL_FROM`             | sender on the verified domain |
+| `SMS_SENDER`             | `log` in local and staging (v1: phone codes are written to the server log, no SMS cost). Prod refuses `log`; phone login stays off there until a real sender is added |
 | `MIN_APP_VERSION`        | below it, requests get `426 update_required` |
 | `SENTRY_DSN`             | |
 | `TRUST_PROXY`            | Fly's proxy; the client IP comes from `Fly-Client-IP`, never from a header the client controls |
@@ -244,10 +256,15 @@ Secrets are set with `fly secrets set` and are never committed.
 |-----------|----------|-------|
 | quicktype | 26.0.0   | dev dependency of `/shared`, exact pin |
 
--   `pnpm --filter shared codegen` writes the Dart and TypeScript types
-    from `shared/schema/sync_op.schema.json`.
--   The server also loads the same schema file into Ajv at start, so the
-    check and the types never differ.
+-   `pnpm codegen` (root) writes the Dart and TypeScript types from
+    `shared/schema/sync_op.schema.json`.
+-   Before quicktype runs, `shared/scripts/prepare-codegen.mjs` makes a
+    copy of the schema in which `payload` is any JSON value (`unknown`
+    in TypeScript, `dynamic` in Dart) and `edited_at` is a plain string.
+    quicktype's Dart code for a nullable map crashes on a null payload,
+    and a `Date` type would be wrong for JSON that has not been parsed.
+-   The server also loads the real schema file into Ajv at start, so
+    every check (formats, patterns, payload shapes) still applies.
 
 ## 7. Outside Services
 
@@ -255,6 +272,7 @@ Secrets are set with `fly secrets set` and are never committed.
 |-----------------|-----|-------|
 | Supabase        | PostgreSQL **17** | region `ap-southeast-1` (Singapore). Prod on the Pro plan, for daily backups and because Free projects pause after a week without use. Staging on Free is fine |
 | Fly.io          | runs the server | region `sin` (Singapore); `fly.toml` per environment (`restock-api-staging`, `restock-api`); at least 1 machine always on in prod; health check on `GET /v1/health` |
+| SMS             | none in v1 | phone login codes go to the server log (`SMS_SENDER=log`); pick an SMS or Telegram Gateway sender before a public release |
 | Resend          | email | a domain the project owns, with SPF and DKIM set; one sender per environment |
 | Sentry          | errors | projects `restock-mobile` and `restock-api`; tokens, codes, passwords and emails are scrubbed before sending |
 | Google Cloud    | Google sign-in | OAuth client IDs: one Web client (the server's audience and the app's `serverClientId`) and one Android client per flavor with its SHA-1 (debug, upload and Play signing keys) |
@@ -320,9 +338,11 @@ Not built in v1's first phase. When it starts:
 -   **Fonts:** the owner will supply the Khmer and Latin font files and
     their licences. Until then the app uses the system font.
 -   **Email domain:** the domain Resend sends from.
--   **App ID:** the Android `applicationId` (for example
-    `com.<owner>.restock`). It can't change after the first Play upload.
 -   **Supabase minor version:** confirm prod's PostgreSQL 17 minor and
     set the Docker tag in §8 to match.
 -   **Accounts to open:** Google Play developer, Fly.io, Supabase (x2),
     Resend, Sentry, Google Cloud project.
+-   **workmanager and Built-in Kotlin:** `workmanager_android` still
+    applies the Kotlin Gradle Plugin. Flutter 3.50.3 only warns, but a
+    later Flutter will refuse to build it. Check for a fixed
+    `workmanager` release before upgrading Flutter.

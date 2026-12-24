@@ -31,16 +31,20 @@
 | Column            | Type        | Notes                                     |
 |-------------------|-------------|-------------------------------------------|
 | id                | uuid PK     |                                           |
-| email             | text        | unique, stored lowercase                  |
+| email             | text        | unique, stored lowercase; null for phone-only accounts |
 | email_verified_at | timestamptz | null until the email code is confirmed    |
 | password_hash     | text        | null for Google-only accounts             |
 | google_sub        | text        | unique, null if not linked to Google      |
-| phone             | text        | optional, not used to log in              |
+| phone             | text        | unique, E.164 (e.g. `+85512345678`); used for phone login; null if not set |
+| phone_verified_at | timestamptz | null until a phone code is confirmed      |
 | created_at        | timestamptz |                                           |
 | updated_at        | timestamptz |                                           |
 | deleted_at        | timestamptz | set by Delete account; locks the account  |
 | tokens_valid_after | timestamptz | set on password reset and Google link; older access tokens are refused |
 
+-   CHECK: `email` or `phone` is not null.
+-   A phone-only account has no password and no email, so it has no
+    Forgot password; it logs in with a new phone code.
 -   Erase date = `deleted_at` + 30 days.
 -   Logging back in to a deleted account does not restore it. The app
     shows **Restore account**, **Erase now** and **Log out** (keep
@@ -88,13 +92,13 @@ One row per logged-in device.
 
 ### 2.3 auth_codes
 
-Email verification and Forgot password codes.
+Email verification, Forgot password, phone login and delete-confirmation codes.
 
 | Column     | Type        | Notes                                   |
 |------------|-------------|-----------------------------------------|
 | id         | uuid PK     |                                         |
 | account_id | uuid FK     |                                         |
-| purpose    | text        | `verify_email`, `reset_password` or `confirm_delete` |
+| purpose    | text        | `verify_email`, `reset_password`, `phone_login` or `confirm_delete` |
 | code_hash  | text        | HMAC of the 6-digit code with a server key |
 | attempts   | int         | max 5, then the code is dead            |
 | expires_at | timestamptz | 15 minutes after creation               |
@@ -114,7 +118,14 @@ Email verification and Forgot password codes.
 | created_at | timestamptz |                                                    |
 | updated_at | timestamptz |                                                    |
 | deleted_at | timestamptz | set by Delete business; erased 30 days later       |
+| push_locked_until | timestamptz | push lease; null or in the past = no push running |
 
+-   **Push lease:** a push takes the lease with
+    `UPDATE businesses SET push_locked_until = now() + interval '60 seconds'
+    WHERE … AND (push_locked_until IS NULL OR push_locked_until < now())`
+    and clears it when the push ends. If no row is updated, another push
+    is running and the request answers `429 rate_limited`. A crashed
+    push frees the lease after 60 seconds.
 -   An account can have at most 3 businesses (checked by the server). A
     deleted business still counts until it is erased.
 -   **Erase now:** instead of waiting 30 days, the owner can erase a
@@ -208,7 +219,7 @@ server's real state. Re-stamping does not raise `version`.
 | name            | text        | required                                               |
 | unit            | text        | required; a preset key (`pcs`, `kg`, `g`, `L`, `ml`, `box`, `pack`, `bottle`, `can`, `bag`) or the custom text typed |
 | category_id     | uuid FK     | null = no category                                     |
-| sku             | text        | optional                                               |
+| barcode         | text        | optional; scanned or typed                             |
 | currency        | text        | null, `USD` or `KHR`; required if a price is set       |
 | cost_price      | bigint      | optional; cents or whole riel                          |
 | sell_price      | bigint      | optional; cents or whole riel                          |
@@ -300,6 +311,25 @@ operation is never applied twice.
 
 -   A resent operation gets the stored result back.
 
+### 2.11 rate_limits
+
+Counters for every rate limit in `api.md` (auth, push, pull, delete
+summaries). Kept in PostgreSQL so limits hold across several server
+machines and restarts.
+
+| Column     | Type        | Notes                                                   |
+|------------|-------------|---------------------------------------------------------|
+| key        | text PK     | limit name + subject, for example `login_fail:email:<email>` or `push:business:<id>` |
+| hits       | int         | requests counted in the current window                  |
+| reset_at   | timestamptz | end of the current window                               |
+
+-   Counted atomically in one statement:
+    `INSERT … ON CONFLICT (key) DO UPDATE SET hits = CASE WHEN rate_limits.reset_at < now() THEN 1 ELSE rate_limits.hits + 1 END, reset_at = …
+    RETURNING hits, reset_at`.
+-   `Retry-After` is `reset_at` minus now, in whole seconds.
+-   Rows whose `reset_at` has passed are deleted by a cleanup job.
+-   Not tied to an account, so erase does not touch it.
+
 ## 3. Phone (Drift / SQLite)
 
 ### 3.1 Files
@@ -348,7 +378,7 @@ operation is never applied twice.
     `business_id`. Entries expire by the same rule as the server (2.9).
 -   **search_text** (phone only, never synced): products, categories and
     stock movements have a hidden column holding their searchable text
-    (product name and SKU, category name, movement note), lower-cased
+    (product name and barcode, category name, movement note), lower-cased
     and Unicode-normalised (NFC). Search finds rows whose `search_text`
     contains what was typed, normalised the same way. This works for
     Khmer, which has no spaces between words.
@@ -363,7 +393,7 @@ operation is never applied twice.
     -   `sync_queue(record_type, record_id)`,
         `sync_queue(status, next_attempt_at, created_at)`;
     -   `conflict_log(status)`.
--   Reports, In/out by period: the Adjust column is the sum of each
+-   Reports, In/out by period (later version, not in v1): the Adjust column is the sum of each
     count's difference (counted minus what the app showed just before
     it), found by replaying the ordered movements when the report opens.
     It is not stored.

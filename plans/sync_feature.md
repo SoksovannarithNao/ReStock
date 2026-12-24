@@ -220,8 +220,9 @@ the owner.
     restored, or dismissed).
 -   Conflict log entries are downloaded through the same change download
     as other data.
--   Settings shows a badge with the number of unseen entries, such as
-    "2 overwritten edits".
+-   The **More** tab shows a badge when there are unseen entries, and
+    the conflict log in Settings shows how many, such as "2 overwritten
+    edits".
 -   Each entry offers **Restore** and **Dismiss**. Restore sends an
     ordinary update operation that sets the replaced value again.
 -   A status change (seen, restored, dismissed) is queued and uploaded
