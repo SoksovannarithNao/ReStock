@@ -685,6 +685,16 @@ Background #F7F7F7. Same as 13 Edit Product, except:
 
 The "Current stock" label, and the Unit label, value, arrow and border, are at 35% opacity (disabled). Everything below the note moves down 16.
 
+### [11b Add Product — no low stock alert yet (new product)](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=188-4838)
+
+The same as 11, except:
+
+| Part | Size | x, y | Radius | Fill | Border | Padding | Gap | Text |
+|---|---|---|---|---|---|---|---|---|
+| Low Stock Limit | 328 x 125 | 0, 145 |  | #E6E6E6 | 1.5 #8C8C8C | 16/16/16/16 | 8 |  |
+| › › › 5 |  |  |  |  |  |  |  | 16 Regular #666666 |
+| › Hint | 293 x 32 | 18, 76 |  |  |  |  |  | 12 Regular #666666 |
+
 ## 3 · Stock In / Out (bottom sheet)
 
 ### [14a Stock in / out — choose produc](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=44-389)
@@ -742,6 +752,41 @@ Background #F7F7F7
 | › Note | 328 x 52 | 16, 441 | 12 | #FFFFFF | 1 #D1D1D1 | 0/0/0/16 |  |  |
 | › › Placeholder | 310 x 19 | 17, 17 |  |  |  |  |  | 15 Regular #666666 |
 | › Primary Button (C) | 328 x 53 | 16, 505 | 12 | #333333 |  | 16/16/16/16 |  |  |
+
+### [14c Stock in / out — Adjust (count the shelf)](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=188-4348)
+
+The same as 14b, with no Quick Add, except:
+
+| Part | Size | x, y | Radius | Fill | Border | Padding | Gap | Text |
+|---|---|---|---|---|---|---|---|---|
+| Preview | 328 x 19 | 16, 294 |  |  |  |  |  | 15 Semi Bold #666666 |
+| Date Row | 328 x 52 | 16, 325 |  |  |  |  |  |  |
+| Quick Reasons | 328 x 40 | 16, 389 |  |  |  | 0 | 8 |  |
+| › Chip, selected | 40 tall |  | 999 | #262626 |  | 0/16/0/16 |  | 12 Semi Bold #FFFFFF |
+| › Chip | 40 tall |  | 999 | #FFFFFF | 1 #BFBFBF | 0/16/0/16 |  | 12 Semi Bold #262626 |
+| Note, filled in | 328 x 52 | 16, 441 |  |  |  |  |  | 15 Regular #1A1A1A |
+
+### [14d Stock in / out — Out is more than the stock](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=188-4502)
+
+The same as 14b, with no Preview, except:
+
+| Part | Size | x, y | Radius | Fill | Border | Padding | Gap | Text |
+|---|---|---|---|---|---|---|---|---|
+| Field Error (C) | 328 x 16 | 16, 346 |  |  |  | 0 | 8 | 12 Semi Bold #1A1A1A |
+| Date Row | 328 x 52 | 16, 374 |  |  |  |  |  |  |
+| Note | 328 x 52 | 16, 438 |  |  |  |  |  |  |
+| Primary Button (C), 35% opacity | 328 x 53 | 16, 502 |  |  |  |  |  |  |
+
+### [14e Stock in / out — typing the amount (Android's own keyboard)](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=188-4655)
+
+The same as 14b, moved up above the keyboard, except:
+
+| Part | Size | x, y | Radius | Fill | Border | Padding | Gap | Text |
+|---|---|---|---|---|---|---|---|---|
+| Bottom Sheet | 360 x 664 | 0, 136 |  |  |  |  |  |  |
+| › Value being typed | 75 x 57 | 127, 0 |  |  |  | 0 | 4 | 44 Bold #1A1A1A |
+| › › Cursor | 2 x 44 | 73, 7 |  | #262626 |  |  |  |  |
+| Keyboard (Android's own, do not build) | 360 x 260 | 0, 540 |  |  |  |  |  |  |
 
 ## 4 · Tabs: Products, History, More
 
@@ -1230,7 +1275,7 @@ Background #F7F7F7
 | › Back | 48 x 48 | 8, 8 |  |  |  | 0 |  |  |
 | › › icon/chevron-left | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | › Title | 280 x 29 | 64, 18 |  |  |  |  |  | 22 Bold #1F1F1F |
-| Content | 360 x 923 | 0, 114 |  |  |  | 8/16/32/16 | 16 |  |
+| Content | 360 x 955 | 0, 114 |  |  |  | 8/16/32/16 | 16 |  |
 | › Status Card | 328 x 179 | 16, 8 | 16 | #FFFFFF | 1 #D9D9D9 | 16/16/16/16 | 4 |  |
 | › › Status | 294 x 29 | 17, 17 |  |  |  |  |  | 22 Bold #1A1A1A |
 | › › Last Sync | 294 x 19 | 17, 50 |  |  |  |  |  | 15 Regular #666666 |
@@ -1240,25 +1285,25 @@ Background #F7F7F7
 | › › Title | 290 x 23 | 0, 0 |  |  |  |  |  | 18 Bold #1A1A1A |
 | › › Count | 38 x 17 | 290, 3 |  |  |  |  |  | 13 Semi Bold #262626 |
 | › Conflict Hint | 328 x 48 | 16, 242 |  |  |  |  |  | 12 Regular #666666 |
-| › Entry: Cooking oil 1L · Selling pr | 328 x 139 | 16, 306 | 16 | #FFFFFF | 1 #D9D9D9 | 16/16/8/16 | 4 |  |
+| › Entry: Cooking oil 1L · Prices | 328 x 171 | 16, 306 | 16 | #FFFFFF | 1 #D9D9D9 | 16/16/8/16 | 4 |  |
 | › › Title | 294 x 17 | 17, 17 |  |  |  |  |  | 13 Semi Bold #1A1A1A |
-| › › Line | 294 x 16 | 17, 38 |  |  |  |  |  | 12 Regular #666666 |
-| › › Line | 294 x 16 | 17, 58 |  |  |  |  |  | 12 Regular #666666 |
-| › › Actions | 294 x 52 | 17, 78 |  |  |  | 4/0/0/0 | 8 |  |
-| › Entry: Rice 25kg · deleted, edit held back | 328 x 207 | 16, 461 | 16 | #FFFFFF | 1 #D9D9D9 | 16/16/8/16 | 4 |  |
+| › › Line | 294 x 32 | 17, 38 |  |  |  |  |  | 12 Regular #666666 |
+| › › Line | 294 x 32 | 17, 74 |  |  |  |  |  | 12 Regular #666666 |
+| › › Actions | 294 x 52 | 17, 110 |  |  |  | 4/0/0/0 | 8 |  |
+| › Entry: Rice 25kg · deleted, edit held back | 328 x 207 | 16, 493 | 16 | #FFFFFF | 1 #D9D9D9 | 16/16/8/16 | 4 |  |
 | › › Title | 294 x 17 | 17, 17 |  |  |  |  |  | 13 Semi Bold #1A1A1A |
 | › › Line | 294 x 48 | 17, 38 |  |  |  |  |  | 12 Regular #666666 |
 | › › Actions (stacked) | 294 x 108 | 17, 90 |  |  |  | 4/0/0/0 | 8 |  |
 | › › › Restore with this edit | 294 x 48 | 0, 4 | 12 |  | 1.5 #262626 |  |  | 16 Semi Bold #1A1A1A |
 | › › › Keep deleted | 294 x 48 | 0, 60 | 12 |  |  |  |  | 16 Semi Bold #1A1A1A |
-| › Entry: Soy sauce 500ml · delete held back | 328 x 207 | 16, 684 | 16 | #FFFFFF | 1 #D9D9D9 | 16/16/8/16 | 4 |  |
+| › Entry: Soy sauce 500ml · delete held back | 328 x 207 | 16, 716 | 16 | #FFFFFF | 1 #D9D9D9 | 16/16/8/16 | 4 |  |
 | › › Title | 294 x 17 | 17, 17 |  |  |  |  |  | 13 Semi Bold #1A1A1A |
 | › › Line | 294 x 48 | 17, 38 |  |  |  |  |  | 12 Regular #666666 |
 | › › Actions (stacked) | 294 x 108 | 17, 90 |  |  |  | 4/0/0/0 | 8 |  |
 | › › › Keep | 294 x 48 | 0, 4 | 12 |  | 1.5 #262626 |  |  | 16 Semi Bold #1A1A1A |
 | › › › Delete anyway | 294 x 48 | 0, 60 | 12 |  |  |  |  | 16 Semi Bold #1A1A1A |
 
-M4 was measured again on 2026-12-25. [M4b](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=145-2435) is the same screen scrolled to the end, with the same sizes.
+M4 was measured again on 2026-12-26. [M4b](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=145-2435) is the same screen scrolled to the end, with the same sizes.
 
 ### [P5 Switch business (sheet)](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=82-1897)
 
@@ -1301,6 +1346,27 @@ Background #F7F7F7
 | › Kind Hint | 328 x 32 | 16, 239 |  |  |  |  |  | 12 Regular #666666 |
 | Footer | 360 x 94 | 0, 706 |  | #FFFFFF | top 1 #D1D1D1 | 12/16/28/16 |  |  |
 | › Primary Button (C) | 328 x 53 | 16, 13 | 12 | #333333 |  | 16/16/16/16 |  |  |
+
+### [M4c Sync — syncing](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=188-4000)
+
+The same as M4, except:
+
+| Part | Size | x, y | Radius | Fill | Border | Padding | Gap | Text |
+|---|---|---|---|---|---|---|---|---|
+| › Primary Button / Loading (C) | 294 x 53 | 17, 109 |  | #333333 |  | 0 | 8 | 16 Semi Bold #FFFFFF |
+
+### [M4d Sync — changes waiting](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=188-4049), [M4e Sync — failed](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=188-4094), [M4f Sync — sign in to sync (login expired)](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=188-4139)
+
+The same sizes as M4. Only the words change.
+
+### [M5b New business — first login (no Back)](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=188-4184)
+
+The same as M5, with no Back and no Sync Icon, except:
+
+| Part | Size | x, y | Radius | Fill | Border | Padding | Gap | Text |
+|---|---|---|---|---|---|---|---|---|
+| Top Bar | 360 x 64 | 0, 50 |  |  |  | 8/16/8/16 | 8 |  |
+| › Title | 328 x 29 | 16, 18 |  |  |  |  |  | 22 Bold #1F1F1F |
 
 ## 4e · Delete business / account
 
@@ -1453,6 +1519,32 @@ Background #F7F7F7
 | › Erase now Button | 328 x 48 | 16, 286 | 12 |  | 1.5 #262626 | 0/16/0/16 |  |  |
 | Scrim | 360 x 800 | 0, 0 |  | #000000 45% |  |  |  |  |
 | Dialog (C) | 312 x 218 | 24, 291 | 20 | #FFFFFF |  | 24/24/24/24 | 12 |  |
+
+### [X3b Confirm it's you — Google account (sheet)](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=188-4221)
+
+The same as X3, with no Password and no Continue, except:
+
+| Part | Size | x, y | Radius | Fill | Border | Padding | Gap | Text |
+|---|---|---|---|---|---|---|---|---|
+| Bottom Sheet | 360 x 286 | 0, 514 |  |  |  | 12/16/32/16 | 12 |  |
+| › Google Button | 328 x 56 | 16, 138 |  | #FFFFFF | #999999 | 16/16/16/16 | 12 | 16 Semi Bold #262626 |
+| › Email me a code instead Button | 328 x 48 | 16, 206 |  |  |  | 0/16/0/16 |  | 16 Semi Bold |
+
+### [X6b Your businesses — all deleted (full page)](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=188-4289)
+
+Background #F7F7F7
+
+| Part | Size | x, y | Radius | Fill | Border | Padding | Gap | Text |
+|---|---|---|---|---|---|---|---|---|
+| Top Bar | 360 x 64 | 0, 50 |  |  |  | 8/16/8/16 | 8 |  |
+| › Title | 328 x 29 | 16, 18 |  |  |  |  |  | 22 Bold #1F1F1F |
+| Content | 360 wide | 0, 114 |  |  |  | 8/16/110/16 | 16 |  |
+| › Businesses | 328 x 114 | 16, 8 | 12 | #FFFFFF | 1 #D1D1D1 | 0/12/0/12 | 0 |  |
+| › › Option Row (C) | 302 x 56 | 13, 1 |  |  | bottom 1 #E6E6E6 | 0/4/0/4 | 12 | 15 and 12 Regular #666666 |
+| › Hint | 328 x 48 | 16, 138 |  |  |  |  |  | 12 Regular #666666 |
+| › Add business Button | 328 x 48 | 16, 202 | 12 |  | 1.5 #262626 | 0 |  | 16 Semi Bold #1A1A1A |
+| › Log Out Button | 328 x 56 | 16, 266 | 12 |  | 1.5 #262626 | 16/16/16/16 | 8 | 16 Semi Bold #1A1A1A |
+| › Log Out Note | 328 x 32 | 16, 338 |  |  |  |  |  | 12 Regular #666666 |
 
 ## 4f · Archive products
 

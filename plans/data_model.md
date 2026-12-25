@@ -186,15 +186,19 @@ phone's synced data. The phone adds its own count of unsynced changes.
 and when:
 
 ```json
-{ "name": { "at": "2026-12-17T04:00:00Z", "op_id": "…", "device_id": "…" },
-  "price": { "at": "…", "op_id": "…", "device_id": "…" },
-  "deleted_at": { "at": "…", "op_id": "…", "device_id": "…" } }
+{ "name": { "at": "2026-12-17T04:00:00Z", "op_id": "…", "device_id": "…", "version": 4 },
+  "price": { "at": "…", "op_id": "…", "device_id": "…", "version": 2 },
+  "deleted_at": { "at": "…", "op_id": "…", "device_id": "…", "version": 5 } }
 ```
 
--   `at` is the effective edit time (device time, never later than 5
-    minutes after the server's receive time).
+-   `at` is the effective edit time (`sync_feature.md` §7, "Server rules
+    for each changed field").
 -   `op_id` is used for the tie-break (higher op ID wins) and
     `device_id` for the conflict log.
+-   `version` is the record's version after that change. With
+    `device_id` it shows whether another phone changed the product since
+    a delete's base version (`sync_feature.md` §7, "Delete versus
+    edit").
 
 ### 2.5b Re-stamping
 
@@ -237,7 +241,7 @@ server's real state. Re-stamping does not raise `version`.
 | currency        | text        | null, `USD` or `KHR`; required if a price is set       |
 | cost_price      | bigint      | optional; cents or whole riel                          |
 | sell_price      | bigint      | optional; cents or whole riel                          |
-| low_stock_level | bigint      | optional; thousandths                                  |
+| low_stock_level | bigint      | optional; thousandths; null = no alert (the app saves null, never 0) |
 | archived        | boolean     | default false                                          |
 | version         | int         | raised by the server on every change                   |
 | field_edited_at | jsonb       | see 2.5a; `currency`, `cost_price` and `sell_price` share one key, `price` |
@@ -269,8 +273,13 @@ Immutable: rows are only inserted, never updated or deleted.
 | received_at | timestamptz | when the server received it                          |
 
 -   The app does not allow future dates. The server never rejects a
-    movement for its date: if `occurred_at` is more than 5 minutes after
-    the receive time, it is clamped to receive time + 5 minutes.
+    movement for its date, because a phone with a wrong clock would lose
+    it. It corrects the date instead:
+    -   more than 5 minutes after the receive time: receive time + 5
+        minutes;
+    -   before 2020-01-01: the receive time.
+
+    The phone gets the corrected date at its next download.
 -   If the server rejects a movement as invalid data, the phone removes
     that local row, recalculates `stock_qty` and shows the error.
 
@@ -293,8 +302,8 @@ Immutable: rows are only inserted, never updated or deleted.
 | status             | text        | `unseen` → `seen` → `restored` or `dismissed`; only moves forward |
 | created_at         | timestamptz | start of the 90-day expiry (see below)             |
 
--   `stale_delete`: a delete was not applied because the product changed
-    since that phone last saw it. The entry offers **Delete anyway** or
+-   `stale_delete`: a delete was not applied because another phone changed the product
+    since the deleting phone last saw it. The entry offers **Delete anyway** or
     **Keep**.
 -   Expiry: `overwrite` entries are deleted 90 days after `created_at`.
     `delete_vs_edit` and `stale_delete` entries are deleted 90 days after
@@ -376,11 +385,14 @@ machines and restarts.
 |------------|---------------------------------------------------------------|
 | device     | device_id (made once per install)                             |
 | account    | account_id, email, phone, erase_at (null unless the account is deleted; see below) |
-| businesses | id, name, kind, time_zone, deleted_at                         |
+| businesses | id, name, kind, time_zone, created_at, deleted_at             |
 | devices    | device_id, name; copied from the server, so names show offline |
 | settings   | language (`km`, `en`, or null = first launch not done), active_business_id, theme (`light` or `dark`), last_currency (`USD` or `KHR`), swipe_tip_visits, swipe_tip_done; all on this phone only |
 | auth       | auth_state (`ok` or `sign_in_needed`); login is per account   |
 
+-   When `active_business_id` is empty (a new login) or its business was
+    deleted or erased, the app opens the oldest business that is not
+    deleted: the lowest `created_at`, then the lowest `id`.
 -   `erase_at` comes from the login result, or from the refusal with the
     reason `account_deleted` (`api.md` §3). While it is set, the app opens
     on "Your account is deleted", also after a restart and offline.
@@ -411,6 +423,10 @@ machines and restarts.
     column. Search finds rows whose `search_text`
     contains what was typed, normalised the same way. This works for
     Khmer, which has no spaces between words.
+-   **No foreign keys between these tables on the phone.** A movement,
+    conflict entry or product can be downloaded before the product or
+    category it points at, because a later edit gives that record a
+    higher change number.
 -   A row shows the words "not synced" when the sync queue holds an unsent
     operation for it.
 -   Indexes:
@@ -420,7 +436,7 @@ machines and restarts.
         History, Home and Reports;
     -   `products(deleted_at, archived)`, `products(category_id)`;
     -   `sync_queue(record_type, record_id)`,
-        `sync_queue(status, next_attempt_at, created_at)`;
+        `sync_queue(status, next_attempt_at, seq)`;
     -   `conflict_log(status)`.
 -   Reports, In/out by period (later version, not in v1): the Adjust column is the sum of each
     count's difference (counted minus what the app showed just before
@@ -436,23 +452,29 @@ machines and restarts.
 
 | Column          | Type    | Notes                                                    |
 |-----------------|---------|----------------------------------------------------------|
-| op_id           | TEXT PK | UUIDv7                                                   |
+| seq             | INTEGER PK | counts up by itself (`AUTOINCREMENT`); the upload order |
+| op_id           | TEXT    | UUIDv7, unique                                           |
 | business_id     | TEXT    |                                                          |
 | record_type     | TEXT    | `category`, `product`, `stock_movement`, `conflict_log`  |
 | record_id       | TEXT    |                                                          |
 | op_type         | TEXT    | `create`, `update`, `delete`, `undelete`                 |
 | status          | TEXT    | `pending`, `sending`, `synced`, `conflict_logged`, `failed` |
-| base_version    | INTEGER | the record version the phone had                         |
+| base_version    | INTEGER | the record version the phone had; null for create, 0 when the server has not sent one yet |
 | payload         | TEXT    | JSON: full record for create; `{field: {from, to}}` for update |
 | edited_at       | INTEGER | device edit time                                         |
 | device_id       | TEXT    |                                                          |
-| created_at      | INTEGER | upload order                                             |
+| created_at      | INTEGER | when it was queued; never used for the order             |
 | attempts        | INTEGER | for retry delays                                         |
 | next_attempt_at | INTEGER |                                                          |
 | last_error      | TEXT    | shown when `failed`                                      |
 | acked_at        | INTEGER | when the server acknowledged it                          |
 
--   Rows are uploaded in `created_at` order.
+-   Rows are uploaded in `seq` order, never by time: two rows can be
+    saved in the same millisecond, and the phone's clock can move back. A
+    product's create is queued before its "Starting stock" movement.
+-   A row waiting for its retry time also holds back later rows for the
+    same record, and rows that point at that record (a movement waits
+    for its product's create). Other rows go on.
 -   An unsent create is edited in place, or removed with its unsent
     movements when the product is deleted, only while its status is
     `pending`. If it is `sending`, a new update or delete operation is
@@ -472,9 +494,11 @@ One row per business DB.
 | cursor_id          | TEXT    | change feed cursor: record ID                 |
 | initial_target_seq | INTEGER | server change number at start of initial sync |
 | initial_total      | INTEGER | for the progress display                      |
-| initial_done       | INTEGER | 0 or 1; set when `cursor_seq >= initial_target_seq` |
+| initial_done       | INTEGER | 0 or 1; set when `cursor_seq > initial_target_seq`, or a page answers `has_more: false` |
 | last_sync_at       | INTEGER | shown in Settings                             |
 
+-   `cursor_seq` equal to the target is not enough: one change number can
+    cover several rows, and the rest may be on the next page.
 -   `initial_total` is approximate (records can be re-stamped during
     initial sync).
 

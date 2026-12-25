@@ -26,12 +26,17 @@
     tester types it in. A real SMS (or Telegram) sender is added before
     a public release.
 -   After the first login, if the account has no business yet, the owner
-    must add one before using the app.
+    must add one before using the app. If its only businesses are
+    deleted ones, it gets the "Your businesses" page instead (see
+    "Deleting a business or the account").
 -   Adding a business requires its **name**. The kind of business is
     optional: **Cafe**, **Small shop**, **Small mart**, or **Small
     storage**, or left empty.
 -   In v1, one account can have up to 3 businesses. The owner switches
     between them in **More**.
+-   After a login on a phone with no saved choice, the oldest business
+    that is not deleted opens. The same business opens when the current
+    one is deleted.
 -   Each business has its own local database on the phone. Switching is
     instant, works offline, and never loses unsynced changes.
 -   When the owner logs out and any business has unsynced changes, a
@@ -73,6 +78,9 @@
     30-day restore.
 -   A deleted business still counts toward the limit of 3 until it is
     erased.
+-   When every business left is a deleted one, the app shows **Your
+    businesses** as a full page. There the owner can restore or erase
+    each one, add a business (if fewer than 3 are used) or log out.
 -   When the data is erased, it is removed from the server and from every
     phone signed in to that account.
 
@@ -82,6 +90,7 @@
 -   On first launch, the app asks the owner to choose Khmer or English.
 -   Settings (in **More**) has a button to switch the language at any
     time.
+-   Emails from ReStock are in the language chosen in the app.
 -   Product names and other text the owner types stay as typed; they are
     not translated.
 
@@ -128,6 +137,10 @@ the middle. There is no sidebar.
     stock is **blocked**: the app shows "Only 12 left" under the
     quantity and the save button stays off. Dates in the future are not
     allowed.
+-   An entry dated before the product's latest count does not change the
+    stock (see the reset point below), so an **Out** with such a date is
+    not blocked. The panel always shows the stock as it will really be
+    after saving.
 -   Stock can still end up below 0 after sync, for example when two
     phones each sold the last item while offline. The server accepts
     both (movements are never rejected or changed), so the number stays
@@ -184,6 +197,8 @@ the middle. There is no sidebar.
 -   Can be filtered by type (In, Out, Adjust) and by date range.
 -   A **History | Reports** switch at the top opens Reports in the same
     tab.
+-   Until the first sync ends, the stock before and after each entry is
+    hidden here and on the entry's own page.
 
 ### Reports
 
@@ -235,7 +250,8 @@ product and how many the owner has right now.
     becomes 12 box). If the product has stock, a pop-up says so before
     the change is saved. The unit can't be changed until the phone's
     first sync has finished.
--   Quantities can have decimals, such as 2.5 kg.
+-   Quantities can have decimals, such as 2.5 kg, at most 3. On the
+    Stock in / out panel the owner can tap the number and type it.
 -   Each product can have a cost price and a sell price. Both are
     optional.
 -   When adding a product, the owner picks its currency: USD or riel.
@@ -250,6 +266,9 @@ product and how many the owner has right now.
     When its stock is above 0 and at or below that level, it counts as
     **Running low** on Home and in Products. At 0 or below it is **Out
     of stock** instead. A product without a level is never Running low.
+-   A new product starts with **no** low-stock level. The app only
+    suggests one, 5, shown in grey. It is saved only if the owner turns
+    it on.
 -   The owner can **archive** a product they no longer sell. An
     archived product keeps its data and movement history, and can be
     unarchived. It is hidden from the All, Running low and Out of stock

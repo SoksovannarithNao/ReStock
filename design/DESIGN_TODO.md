@@ -53,14 +53,15 @@ package (`pdf` and `printing` are the candidates; test Khmer product names first
 
 ## Still left
 
-All version 1 screens are drawn. What is left needs the owner:
+The version 1 screens found missing in the check of 2026-12-25 are drawn: 11b, 14c–14e, M4c–M4f, M5b,
+X3b, X6b. What is left needs the owner:
 
 1. **Look:** colours, final logo and the final font (must support Khmer).
 2. **Check the Khmer** in `KHMER_TEXT.txt`: a draft of all the app text, written by Claude, now with the
    team (2026-12-24). Do not put
    it in the app until the owner has checked it.
 3. **After any Workspace change:** refresh the **Demo** pages before presenting (last refreshed
-   2026-12-24, before the 2026-12-25 changes to 02c (new), M4, 10d, 12b, 13b, 15f–15h, P4, P4b, D6, R1, 16, 17, 18, D4 and the hidden scan buttons; their icons and Google logo are up to date; Demo · Screens is clickable, start at "App launch").
+   2026-12-24, before the 2026-12-25 and 2026-12-26 changes to 02c (new), 11b, 14c–14e, M4c–M4f, M5b, X3b, X6b (all new), M4, M4b, 10d, 12b, 13b, 15f–15h, P4, P4b, D6, R1, 16, 17, 18, D4 and the hidden scan buttons; their icons and Google logo are up to date; Demo · Screens is clickable, start at "App launch").
 
 ## Known small issues
 
