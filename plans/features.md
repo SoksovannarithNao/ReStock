@@ -36,21 +36,28 @@
     instant, works offline, and never loses unsynced changes.
 -   When the owner logs out and any business has unsynced changes, a
     warning shows how many, with **Sync now** and **Log out anyway**.
-    Logging out clears all local data from the phone.
+    Logging out clears all shop and account data from the phone. The
+    language and theme stay.
+-   When the login has expired, the owner signs in again from the Sync
+    screen. The same account carries on and uploads what was waiting. A
+    different account is treated like logging out: a warning first if
+    there are unsynced changes, then the old data is cleared.
 
 ### Deleting a business or the account
 
 -   **More** has **Delete business** (one business) and **Delete
     account** (the account and all its businesses).
--   Before deleting, the app lists exactly what will be destroyed (for
-    example the business names and how many products and movements each
-    has) and warns that the data will be erased for good. The owner
+-   Before deleting, the app lists what will be destroyed (for one
+    business: how many products, movements and categories; for the
+    account: each business with its products and movements) and warns that the data will be erased for good. The owner
     types DELETE to confirm.
 -   If the owner has not logged in within the last 5 minutes, Delete
     account and every **Erase now** first ask them to prove it is them
-    again: their password, Google sign-in, or a code emailed to them.
+    again: their password, Google sign-in, or a code sent to their email
+    (to their phone if the account has no email).
 -   After Delete account or any **Erase now**, the owner gets a
-    confirmation email saying what was deleted or erased.
+    confirmation email saying what was deleted or erased, if the account
+    has an email.
 -   While an account is deleted, every phone keeps its data, including
     unsynced changes, locked read-only. **Restore account** unlocks it
     and uploads the unsynced changes.
@@ -60,8 +67,8 @@
     deleted account does not restore it; the app shows **Restore
     account**, **Erase now** and **Log out**, with the erase date.
 -   **Erase now** erases at once instead of waiting 30 days. It is
-    offered on the Delete account screen, and for a business on the
-    Delete business screen or later from **More**. A pop-up first asks
+    offered only after deleting: for an account on the "Your account is
+    deleted" screen, for a business from **More**. A pop-up first asks
     "Are you sure?" and explains that the data is gone for good, with no
     30-day restore.
 -   A deleted business still counts toward the limit of 3 until it is
@@ -94,11 +101,13 @@ the middle. There is no sidebar.
 ### Home
 
 -   One **Restock needed** card with two counts: **Out of stock** (0 or
-    below) and **Running low**. Tapping it opens Products filtered to
-    Running low.
+    below) and **Running low**. A product is in one group only: at 0 or
+    below it is Out of stock, never also Running low. Tapping the card
+    opens Products filtered to Running low.
 -   **Stock In**, **Stock Out** and **Adjust stock count** buttons. Each
     lets the owner pick any product and enter a quantity and an optional
     note.
+-   The number of products.
 -   The number of stock-in and stock-out entries in the last 7 days
     (for example "In: 4 · Out: 12"), not just today, because the owner
     may not update the app every day.
@@ -106,8 +115,11 @@ the middle. There is no sidebar.
 
 ### Products
 
--   Shows the product list. Each row shows the product name and its
-    quantity with its unit; negative quantities are shown in red.
+-   Shows the product list. Each row shows the product name, category,
+    price and its quantity with its unit; negative quantities are shown
+    in red.
+-   The list can be sorted by name (A to Z or Z to A), lowest stock
+    first, or recently updated.
 -   The list can be filtered by: **All**, **Running low**, **Out of
     stock** (0 or below), each category, and **Archived**.
 -   Stock is recorded from Home or from Product detail.
@@ -128,8 +140,8 @@ the middle. There is no sidebar.
     **Archive**/**Unarchive** and **Edit**. Delete asks for
     confirmation. A one-time tip explains the swipe.
 -   Movements are a permanent history log: a movement can never be
-    edited or deleted. A mistake is fixed by recording a new movement or
-    an Adjust count.
+    edited or deleted. There is no Undo in
+    History: a mistake is fixed by a new movement or an Adjust count.
 -   Each movement's date and time default to now. The owner can change
     them, for example to enter yesterday's paper notes. History and
     Reports use that date.
@@ -155,8 +167,8 @@ the middle. There is no sidebar.
 -   On **Edit**, the current stock can be changed (v1). Saving a new
     number records an **Adjust** count with the note "Count edited"; it
     never changes an existing movement.
--   Shows the product's full movement history, with the time of each
-    movement.
+-   Shows the product's last 3 movements, with the time of each. **See
+    all** opens History with only this product.
 
 ### Search
 
@@ -166,32 +178,36 @@ the middle. There is no sidebar.
 
 ### History
 
--   Lists all stock movements across all products.
+-   Lists all stock movements across all products, by day, newest first.
+    Each day shows how many entries it has ("In 4 · Out 12"), not added-up
+    quantities, because products have different units.
+-   Can be filtered by type (In, Out, Adjust) and by date range.
 -   A **History | Reports** switch at the top opens Reports in the same
     tab.
 
 ### Reports
 
-v1 has one report, the **Stock report**: a PDF list of every product and
-how many the owner has right now.
+v1 has one report, the **Stock report**: a list in the app of every
+product and how many the owner has right now.
 
--   The owner can keep all categories or pick one, then taps **Create
-    PDF**.
--   The PDF shows the shop name, the date and time, and for each product
-    its name, category, current stock and unit. Quantities only: no
-    prices and no totals.
+-   The owner can keep all categories or pick one.
+-   It shows the date and time, and for each product its name, category,
+    current stock and unit, sorted by name. Quantities only: no prices
+    and no totals.
 -   Negative stock is shown as it is. Archived and deleted products are
     left out.
--   A preview opens with **Print** (the phone's print screen) and
-    **Share** (the phone's share menu).
 -   It is made on the phone from local data, so it works offline.
--   Khmer and English product names must both print correctly.
+-   Until the first sync ends, the stock numbers are hidden here too.
+-   Creating a PDF to print or share is version 1.1
+    (`version_1_1.md`).
 
 ### More
 
 -   Settings: language, theme (light or dark, saved on this phone only),
     manual sync, last sync time, and the conflict log.
 -   Help & feedback, Terms of use and Privacy policy.
+-   **Shop details:** change the business name and kind. Saving needs
+    internet.
 -   Manage categories. Deleting a category that products use shows a
     warning with the number of products; after confirming, those
     products have no category.
@@ -201,8 +217,8 @@ how many the owner has right now.
 ## 5. Products and Quantities
 
 -   Required fields: **name** and **unit**.
--   Optional fields: one category, barcode (scanned or
-    typed), cost price, sell
+-   Optional fields: one category, barcode (typed;
+    scanning is version 1.1), cost price, sell
     price with its currency, and low-stock level.
 -   **Add product** has an optional **Starting quantity**. If it is
     filled in, saving creates the product and records an **In**
@@ -215,6 +231,10 @@ how many the owner has right now.
 -   Each product has a unit. The owner picks from a preset list shown in
     Khmer and English (pcs, kg, g, L, ml, box, pack, bottle, can, bag) or
     types a custom unit.
+-   Changing a product's unit never converts its stock number (12 pcs
+    becomes 12 box). If the product has stock, a pop-up says so before
+    the change is saved. The unit can't be changed until the phone's
+    first sync has finished.
 -   Quantities can have decimals, such as 2.5 kg.
 -   Each product can have a cost price and a sell price. Both are
     optional.
@@ -227,9 +247,9 @@ how many the owner has right now.
     together (by the newest-edit rule in `sync_feature.md`), so a price
     is never paired with the wrong currency.
 -   Each product can have an optional low-stock level, such as 10 cans.
-    When its stock is at or below that level, it appears in the
-    Home's low-stock list. A product without a level never appears
-    there.
+    When its stock is above 0 and at or below that level, it counts as
+    **Running low** on Home and in Products. At 0 or below it is **Out
+    of stock** instead. A product without a level is never Running low.
 -   The owner can **archive** a product they no longer sell. An
     archived product keeps its data and movement history, and can be
     unarchived. It is hidden from the All, Running low and Out of stock
@@ -248,14 +268,23 @@ how many the owner has right now.
 
 ## 6. Sync Status Display
 
--   Every screen shows a sync icon in the top bar: up to date, syncing,
-    pending (with the number of unsynced changes), failed, or sign in to
-    sync. Tapping it opens the sync settings.
+-   Every signed-in screen shows a sync icon, except the empty Home of a
+    new owner, the Sync screen itself and Account deleted. It is
+    in the top bar and shows: up to date, syncing, pending (with the
+    number of unsynced changes), failed, or sign in to sync. Tapping it
+    opens the sync settings.
 -   The **More** tab shows a badge when there are unseen conflicts.
 -   Each product or movement that has not synced yet shows the
     words "not synced".
 
 ## 7. Not in v1
+
+In version 1.1 (`version_1_1.md`):
+
+-   Barcode scanning.
+-   PDF export of the Stock report, with Print and Share.
+
+Later, not planned yet:
 
 -   Product photos.
 -   In / out by period report: for a date range, the total In, Out and
@@ -273,14 +302,8 @@ how many the owner has right now.
 
 ## 9. v1 Is Done When
 
-Every feature in this document works end to end. Small bugs (layout,
-wording, slow screens) can ship and be fixed later. These must never
-happen:
-
-1.  Data is lost, including unsynced changes.
-2.  A stock number is wrong after sync.
-3.  The app crashes during a normal task.
-4.  Sync gets stuck and never recovers.
+The full list of functions, the check for each one, and the finish line
+are in `version_1.md`. Do not keep a second list here.
 
 ------------------------------------------------------------------------
 

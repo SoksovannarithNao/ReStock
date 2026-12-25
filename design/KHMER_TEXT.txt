@@ -7,6 +7,7 @@ How to check:
 - Right: leave "Correct:" empty.
 - Wrong: write the right Khmer after "Correct:".
 - Keep the words in { } as they are. The app puts a number or a name there.
+- [VERSION 1.1] lines are for later. Check them last.
 - DELETE, PDF, Wi-Fi, Google and ReStock stay in English.
 
 CHECK THESE WORDS FIRST. They are used many times, so fixing one here
@@ -147,7 +148,7 @@ BUTTONS USED IN MANY PLACES
    យកចេញពីបណ្ណសារ
    Correct:
 
-23. Print
+23. Print  [VERSION 1.1]
    បោះពុម្ព
    Correct:
 
@@ -593,11 +594,11 @@ ADD AND EDIT PRODUCT (11, 13)
    បាកូដ
    Correct:
 
-127. Type or scan
+127. Type or scan  [VERSION 1.1]
    វាយបញ្ចូល ឬស្កេន
    Correct:
 
-128. Scan the code on the package, or type it in.
+128. Scan the code on the package, or type it in.  [VERSION 1.1]
    ស្កេនកូដលើកញ្ចប់ ឬវាយបញ្ចូល។
    Correct:
 
@@ -732,7 +733,7 @@ STOCK IN, OUT AND ADJUST (14A, 14B)
    កែចំនួន · ជ្រើសទំនិញ
    Correct:
 
-158. Search or scan
+158. Search or scan  [VERSION 1.1]
    ស្វែងរក ឬស្កេន
    Correct:
 
@@ -1007,17 +1008,9 @@ HISTORY (16, 17)
    ទូរស័ព្ទនេះ
    Correct:
 
-223. Undo this change
-   មិនធ្វើការផ្លាស់ប្តូរនេះវិញ
-   Correct:
-
-224. Adds an opposite change ({n}) so History stays complete.
-   បន្ថែមការផ្លាស់ប្តូរផ្ទុយ ({n}) ដើម្បីឱ្យប្រវត្តិនៅពេញលេញ។
-   Correct:
-
 
 ============================================================
-REPORTS (R1, R2 AND THE PDF)
+REPORTS (R1; R1b, R2 AND THE PDF ARE VERSION 1.1)
 ============================================================
 
 225. Reports
@@ -1028,7 +1021,7 @@ REPORTS (R1, R2 AND THE PDF)
    របាយការណ៍ស្តុក
    Correct:
 
-227. A PDF list of every product and how many you have right now.
+227. A PDF list of every product and how many you have right now.  [VERSION 1.1]
    បញ្ជី PDF នៃទំនិញទាំងអស់ និងចំនួនដែលអ្នកមានឥឡូវនេះ។
    Correct:
 
@@ -1036,7 +1029,7 @@ REPORTS (R1, R2 AND THE PDF)
    ស្តុកគិតត្រឹម
    Correct:
 
-229. Create PDF
+229. Create PDF  [VERSION 1.1]
    បង្កើត PDF
    Correct:
 
@@ -1048,15 +1041,15 @@ REPORTS (R1, R2 AND THE PDF)
    សូមបន្ថែមទំនិញជាមុនសិន។
    Correct:
 
-232. Scroll to see all {n} pages
+232. Scroll to see all {n} pages  [VERSION 1.1]
    អូសដើម្បីមើលទាំង {n} ទំព័រ
    Correct:
 
-233. Page {n} of {total}
+233. Page {n} of {total}  [VERSION 1.1]
    ទំព័រ {n} នៃ {total}
    Correct:
 
-234. Made with ReStock
+234. Made with ReStock  [VERSION 1.1]
    បង្កើតដោយ ReStock
    Correct:
 
@@ -1129,8 +1122,8 @@ MORE (18)
    ចេញពីគណនី
    Correct:
 
-251. Logging out removes this shop's data from the phone. If changes haven't synced yet, you'll be asked to sync first.
-   ការចេញពីគណនីនឹងលុបទិន្នន័យហាងនេះចេញពីទូរស័ព្ទ។ បើមានការផ្លាស់ប្តូរមិនទាន់ធ្វើសមកាលកម្ម យើងនឹងសុំឱ្យអ្នកធ្វើសមកាលកម្មជាមុន។
+251. Logging out removes every shop's data from the phone. If changes haven't synced yet, you'll be asked to sync first.
+   ការចេញពីគណនីនឹងលុបទិន្នន័យហាងទាំងអស់ចេញពីទូរស័ព្ទ។ បើមានការផ្លាស់ប្តូរមិនទាន់ធ្វើសមកាលកម្ម យើងនឹងសុំឱ្យអ្នកធ្វើសមកាលកម្មជាមុន។
    Correct:
 
 252. Delete business
@@ -1143,7 +1136,7 @@ MORE (18)
 
 
 ============================================================
-POP-UPS (D1 TO D5)
+POP-UPS (D1, D2, D4, D5)
 ============================================================
 
 254. Delete {product}?
@@ -1170,24 +1163,12 @@ POP-UPS (D1 TO D5)
    បោះបង់
    Correct:
 
-260. Undo this change?
-   មិនធ្វើការផ្លាស់ប្តូរនេះវិញ?
-   Correct:
-
-261. This adds a Stock out of {n} for {product}. Stock goes from {n} to {n}.
-   វានឹងបន្ថែមការចេញស្តុក {n} សម្រាប់ {product}។ ស្តុកនឹងប្តូរពី {n} ទៅ {n}។
-   Correct:
-
-262. This adds a Stock in of {n} for {product}. Stock goes from {n} to {n}.
-   វានឹងបន្ថែមការចូលស្តុក {n} សម្រាប់ {product}។ ស្តុកនឹងប្តូរពី {n} ទៅ {n}។
-   Correct:
-
 263. {n} changes not synced
    ការផ្លាស់ប្តូរ {n} មិនទាន់ធ្វើសមកាលកម្ម
    Correct:
 
-264. Logging out removes this shop's data from the phone. Sync first, or these changes will be lost for good.
-   ការចេញពីគណនីនឹងលុបទិន្នន័យហាងនេះចេញពីទូរស័ព្ទ។ សូមធ្វើសមកាលកម្មជាមុន បើមិនដូច្នេះទេ ការផ្លាស់ប្តូរទាំងនេះនឹងបាត់ជារៀងរហូត។
+264. Logging out removes every shop's data from the phone. Sync first, or these changes will be lost for good.
+   ការចេញពីគណនីនឹងលុបទិន្នន័យហាងទាំងអស់ចេញពីទូរស័ព្ទ។ សូមធ្វើសមកាលកម្មជាមុន បើមិនដូច្នេះទេ ការផ្លាស់ប្តូរទាំងនេះនឹងបាត់ជារៀងរហូត។
    Correct:
 
 265. Sync now
@@ -1332,8 +1313,8 @@ SYNC (M4)
    ថ្មី {n}
    Correct:
 
-298. When two phones changed the same thing, the newest edit was kept. You can put the other value back.
-   ពេលទូរស័ព្ទពីរកែរឿងដូចគ្នា ការកែថ្មីបំផុតត្រូវបានរក្សាទុក។ អ្នកអាចយកតម្លៃមួយទៀតមកវិញ។
+298. When two phones changed the same thing, the newest edit was kept, and you can put the other value back. If one phone deleted the product, you choose.
+   ពេលទូរស័ព្ទពីរកែរឿងដូចគ្នា ការកែថ្មីបំផុតត្រូវបានរក្សាទុក ហើយអ្នកអាចយកតម្លៃមួយទៀតមកវិញ។ បើទូរស័ព្ទមួយបានលុបទំនិញនោះ អ្នកជាអ្នកសម្រេច។
    Correct:
 
 299. Kept: {value} — {phone}, {time}
@@ -1352,16 +1333,36 @@ SYNC (M4)
    យក {value} មកវិញ
    Correct:
 
-303. {product} · deleted on another phone
-   {product} · បានលុបនៅលើទូរស័ព្ទផ្សេង
+303. {product} · deleted on {phone}
+   {product} · បានលុបនៅលើ {phone}
    Correct:
 
-304. It was changed on this phone after it was deleted, so it was not removed. Waiting for you.
-   វាត្រូវបានកែនៅលើទូរស័ព្ទនេះបន្ទាប់ពីបានលុប ដូច្នេះវាមិនត្រូវបានដកចេញទេ។ កំពុងរង់ចាំការសម្រេចរបស់អ្នក។
+304. It was also edited on {phone}, {time}. That edit was not saved: {field}: {old} → {new}.
+   វាក៏ត្រូវបានកែនៅលើ {phone}, {time} ដែរ។ ការកែនោះមិនត្រូវបានរក្សាទុកទេ៖ {field}៖ {old} → {new}។
    Correct:
 
 305. Delete anyway
    នៅតែលុប
+   Correct:
+
+305a. Restore with this edit
+   ស្តារវិញជាមួយការកែនេះ
+   Correct:
+
+305b. Keep deleted
+   ទុកឱ្យនៅលុប
+   Correct:
+
+305c. {product} · not deleted yet
+   {product} · មិនទាន់លុប
+   Correct:
+
+305d. {phone} tried to delete it, but it had been changed on another phone. Check it before you delete it.
+   {phone} បានព្យាយាមលុបវា ប៉ុន្តែវាត្រូវបានកែនៅលើទូរស័ព្ទមួយទៀត។ សូមពិនិត្យវាមុនពេលលុប។
+   Correct:
+
+305e. another phone
+   ទូរស័ព្ទមួយទៀត
    Correct:
 
 
@@ -1496,46 +1497,46 @@ DELETE BUSINESS OR ACCOUNT (X1 TO X5)
 
 
 ============================================================
-SCANNER (S1 TO S3)
+SCANNER (S1 TO S3), VERSION 1.1
 ============================================================
 
-336. Scan barcode
+336. Scan barcode  [VERSION 1.1]
    ស្កេនបាកូដ
    Correct:
 
-337. Point the camera at the barcode
+337. Point the camera at the barcode  [VERSION 1.1]
    តម្រង់កាមេរ៉ាទៅបាកូដ
    Correct:
 
-338. Type it instead
+338. Type it instead  [VERSION 1.1]
    វាយបញ្ចូលជំនួស
    Correct:
 
-339. No product found
+339. No product found  [VERSION 1.1]
    រកមិនឃើញទំនិញ
    Correct:
 
-340. No product has the barcode {code}.
+340. No product has the barcode {code}.  [VERSION 1.1]
    គ្មានទំនិញណាមានបាកូដ {code} ទេ។
    Correct:
 
-341. The barcode is filled in for you.
+341. The barcode is filled in for you.  [VERSION 1.1]
    បាកូដត្រូវបានបំពេញឱ្យអ្នករួចហើយ។
    Correct:
 
-342. Scan again
+342. Scan again  [VERSION 1.1]
    ស្កេនម្តងទៀត
    Correct:
 
-343. Camera is off
+343. Camera is off  [VERSION 1.1]
    កាមេរ៉ាបិទ
    Correct:
 
-344. Allow camera access in your phone settings to scan barcodes. You can also type the barcode.
+344. Allow camera access in your phone settings to scan barcodes. You can also type the barcode.  [VERSION 1.1]
    សូមអនុញ្ញាតឱ្យប្រើកាមេរ៉ាក្នុងការកំណត់ទូរស័ព្ទ ដើម្បីស្កេនបាកូដ។ អ្នកក៏អាចវាយបាកូដបញ្ចូលបានដែរ។
    Correct:
 
-345. Open settings
+345. Open settings  [VERSION 1.1]
    បើកការកំណត់
    Correct:
 
@@ -1638,10 +1639,6 @@ SHORT MESSAGES AFTER AN ACTION
    បានលុបទំនិញ
    Correct:
 
-367. Change undone
-   បានត្រឡប់ការផ្លាស់ប្តូរវិញ
-   Correct:
-
 368. Category saved
    បានរក្សាទុកប្រភេទ
    Correct:
@@ -1656,4 +1653,184 @@ SHORT MESSAGES AFTER AN ACTION
 
 371. Password updated
    បានប្តូរពាក្យសម្ងាត់
+   Correct:
+
+============================================================
+FIRST SYNC ON PRODUCTS (15f, 15g, 15h)
+============================================================
+
+372. Getting your products
+   កំពុងទាញយកទំនិញរបស់អ្នក
+   Correct:
+
+373. {n} items so far
+   បានទំនិញ {n} មកដល់ពេលនេះ
+   Correct:
+
+374. You can look around now. Stock numbers show when this is done.
+   អ្នកអាចមើលកម្មវិធីបានឥឡូវនេះ។ ចំនួនស្តុកនឹងបង្ហាញពេលទាញយករួច។
+   Correct:
+
+375. Download paused
+   ការទាញយកបានផ្អាក
+   Correct:
+
+376. No internet. It carries on by itself when you are back online.
+   គ្មានអ៊ីនធឺណិត។ វានឹងបន្តដោយស្វ័យប្រវត្តិ ពេលមានអ៊ីនធឺណិតវិញ។
+   Correct:
+
+377. All your products are here
+   ទំនិញទាំងអស់របស់អ្នកនៅទីនេះហើយ
+   Correct:
+
+378. You can record stock when your products have finished downloading.
+   អ្នកអាចកត់ត្រាស្តុកបាន ពេលទាញយកទំនិញរួចរាល់។
+   Correct:
+
+378a. You can change the count and unit when your products have finished downloading.
+   អ្នកអាចប្តូរចំនួនស្តុក និងឯកតាបាន ពេលទាញយកទំនិញរួចរាល់។
+   Correct:
+
+============================================================
+UNIT PICKER (P4, P4b)
+============================================================
+
+379. Type your own unit
+   វាយឯកតាផ្ទាល់ខ្លួន
+   Correct:
+
+380. Your own unit
+   ឯកតាផ្ទាល់ខ្លួន
+   Correct:
+
+381. e.g. tray
+   ឧ. ថាស
+   Correct:
+
+382. Up to 30 characters. It shows exactly as you type it, in Khmer and in English.
+   យ៉ាងច្រើន ៣០ តួអក្សរ។ វាបង្ហាញដូចដែលអ្នកវាយ ទាំងភាសាខ្មែរ និងអង់គ្លេស។
+   Correct:
+
+383. Use this unit
+   ប្រើឯកតានេះ
+   Correct:
+
+============================================================
+CHANGE UNIT POP-UP (D6)
+============================================================
+
+384. Change unit to {unit}?
+   ប្តូរឯកតាទៅជា {unit}?
+   Correct:
+
+385. The stock number stays the same, so {qty} {old unit} becomes {qty} {new unit}. Count again if needed.
+   ចំនួនស្តុកនៅដដែល ដូច្នេះ {qty} {old unit} ក្លាយជា {qty} {new unit}។ សូមរាប់ម្តងទៀតបើចាំបាច់។
+   Correct:
+
+386. Change unit
+   ប្តូរឯកតា
+   Correct:
+
+============================================================
+BARCODE AND STOCK REPORT IN VERSION 1 (11, 13, R1)
+============================================================
+
+387. Type the barcode
+   វាយបញ្ចូលបាកូដ
+   Correct:
+
+388. Type the number on the package.
+   វាយបញ្ចូលលេខនៅលើកញ្ចប់។
+   Correct:
+
+389. Every product and how many you have right now.
+   ទំនិញទាំងអស់ និងចំនួនដែលអ្នកមានឥឡូវនេះ។
+   Correct:
+
+============================================================
+ADDED AFTER THE SECOND PLAN CHECK (16, 16d, 05, 06)
+============================================================
+
+390. Adjust {n}
+   កែចំនួន {n}
+   Correct:
+
+391. +{n} in
+   ចូល +{n}
+   Correct:
+
+392. −{n} out
+   ចេញ −{n}
+   Correct:
+
+393. {n} adjust
+   កែចំនួន {n}
+   Correct:
+
+394. Can't use this Google account
+   មិនអាចប្រើគណនី Google នេះបានទេ
+   Correct:
+
+395. This email is linked to a different Google account. Log in with that one.
+   អ៊ីមែលនេះភ្ជាប់ជាមួយគណនី Google ផ្សេង។ សូមចូលដោយប្រើគណនីនោះ។
+   Correct:
+
+396. This page is not ready yet.
+   ទំព័រនេះមិនទាន់រួចរាល់ទេ។
+   Correct:
+
+============================================================
+ADDED AFTER THE FINAL PLAN CHECK (02c, 17, 18, M4, M5, X2, X5)
+============================================================
+
+397. Synced
+   បានធ្វើសមកាលកម្ម
+   Correct:
+
+398. Not synced yet
+   មិនទាន់ធ្វើសមកាលកម្មទេ
+   Correct:
+
+399. {n} waiting
+   រង់ចាំ {n}
+   Correct:
+
+400. e.g. Tea Corner
+   ឧ. Tea Corner
+   Correct:
+
+401. This deletes your account and your business
+   វានឹងលុបគណនី និងអាជីវកម្មរបស់អ្នក
+   Correct:
+
+402. This deletes your account and all {n} businesses
+   វានឹងលុបគណនី និងអាជីវកម្មទាំង {n} របស់អ្នក
+   Correct:
+
+403. Your account, your business and all its data are erased for good, on every phone. There is no 30-day restore.
+   គណនី អាជីវកម្ម និងទិន្នន័យទាំងអស់របស់អ្នកនឹងត្រូវលុបជាអចិន្ត្រៃយ៍លើគ្រប់ទូរស័ព្ទ។ មិនអាចស្តារក្នុងរយៈពេល ៣០ ថ្ងៃបានទេ។
+   Correct:
+
+404. Your account, all {n} businesses and all their data are erased for good, on every phone. There is no 30-day restore.
+   គណនី អាជីវកម្មទាំង {n} និងទិន្នន័យទាំងអស់នឹងត្រូវលុបជាអចិន្ត្រៃយ៍លើគ្រប់ទូរស័ព្ទ។ មិនអាចស្តារក្នុងរយៈពេល ៣០ ថ្ងៃបានទេ។
+   Correct:
+
+405. Update needed
+   ត្រូវធ្វើបច្ចុប្បន្នភាពកម្មវិធី
+   Correct:
+
+406. This version of ReStock is too old. Install the newest version to continue. Your data on this phone is safe.
+   កំណែ ReStock នេះចាស់ពេកហើយ។ សូមដំឡើងកំណែថ្មីបំផុត ដើម្បីបន្ត។ ទិន្នន័យរបស់អ្នកក្នុងទូរស័ព្ទនេះនៅមានសុវត្ថិភាព។
+   Correct:
+
+407. Sign in
+   ចូលគណនី
+   Correct:
+
+408. This phone has data from another account. Logging in removes it, and these changes will be lost for good.
+   ទូរស័ព្ទនេះមានទិន្នន័យពីគណនីមួយទៀត។ ការចូលគណនីនឹងលុបទិន្នន័យនោះ ហើយការផ្លាស់ប្តូរទាំងនេះនឹងបាត់ជារៀងរហូត។
+   Correct:
+
+409. Log in anyway
+   នៅតែចូលគណនី
    Correct:

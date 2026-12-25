@@ -12,8 +12,8 @@
     ($1.25 = `125`), riel in whole riel (5,000 riel = `5000`). Riel must
     be a multiple of 100.
 -   **Times:** always stored as UTC instants (`timestamptz` in
-    PostgreSQL, Unix milliseconds `INTEGER` in SQLite). Reports and the
-    Dashboard split days using the business's `time_zone`.
+    PostgreSQL, Unix milliseconds `INTEGER` in SQLite). Reports and
+    Home split days using the business's `time_zone`.
 -   **Deletes:** a deleted product or category keeps its row, with
     `deleted_at` set, on the server and on phones (the tombstone).
     Undelete clears `deleted_at`.
@@ -50,8 +50,8 @@
     shows **Restore account**, **Erase now** and **Log out** (keep
     waiting), with the erase date. Until the owner picks Restore, the
     login can only do these three things; nothing syncs.
--   **Erase now** is also offered on the Delete account screen. Either
-    way, a pop-up first asks "Are you sure?" and explains that the
+-   **Erase now** is offered only on that screen, after deleting. A
+    pop-up first asks "Are you sure?" and explains that the
     account and all its businesses are gone for good, with no 30-day
     restore.
 
@@ -89,6 +89,20 @@ One row per logged-in device.
 -   On erase, the account's rows are kept with `account_id` cleared and
     `revoked_reason = account_erased`, so every phone learns to wipe.
     They are deleted after 90 days, when every token has expired.
+
+### 2.2a devices
+
+The name of each phone, shown on conflict cards and on Movement detail.
+
+| Column     | Type        | Notes                                         |
+|------------|-------------|-----------------------------------------------|
+| account_id | uuid FK     | primary key with `device_id`                  |
+| device_id  | uuid        | the phone's install ID                        |
+| name       | text        | the phone's own name, such as "Galaxy A15"; at most 100 characters |
+| updated_at | timestamptz |                                               |
+
+-   Saved or updated at every login. Kept after log out, so old changes
+    still show a name. Erased with the account.
 
 ### 2.3 auth_codes
 
@@ -129,7 +143,7 @@ Email verification, Forgot password, phone login and delete-confirmation codes.
 -   An account can have at most 3 businesses (checked by the server). A
     deleted business still counts until it is erased.
 -   **Erase now:** instead of waiting 30 days, the owner can erase a
-    deleted business at once, when deleting it or later from **More**.
+    deleted business at once from **More**, only after deleting it.
     A pop-up first asks "Are you sure?" and explains that the data is
     gone for good, with no 30-day restore. It frees the slot right away.
 -   The server checks `businesses.deleted_at` and `accounts.deleted_at`
@@ -147,8 +161,8 @@ delete the business's `applied_ops`, then its business tables, then the
 business (and, for an account, every business, its codes, then the
 account; its refresh tokens are kept as described in 2.2). All other foreign keys use `ON DELETE CASCADE`.
 
-The Delete business / Delete account screen gets its counts (products
-and movements per business) from the server, which includes every
+The Delete business / Delete account screen gets its counts (products,
+movements and categories per business) from the server, which includes every
 phone's synced data. The phone adds its own count of unsynced changes.
 
 ### 2.5 Columns shared by synced tables
@@ -219,7 +233,7 @@ server's real state. Re-stamping does not raise `version`.
 | name            | text        | required                                               |
 | unit            | text        | required; a preset key (`pcs`, `kg`, `g`, `L`, `ml`, `box`, `pack`, `bottle`, `can`, `bag`) or the custom text typed |
 | category_id     | uuid FK     | null = no category                                     |
-| barcode         | text        | optional; scanned or typed                             |
+| barcode         | text        | optional; typed (scanning is version 1.1)              |
 | currency        | text        | null, `USD` or `KHR`; required if a price is set       |
 | cost_price      | bigint      | optional; cents or whole riel                          |
 | sell_price      | bigint      | optional; cents or whole riel                          |
@@ -336,7 +350,16 @@ machines and restarts.
 
 -   `app.db`: one per install; account-level data.
 -   `business_<id>.db`: one per business. Switching business opens
-    another file. Log out deletes all of them.
+    another file.
+-   **Log out** deletes every `business_<id>.db`, and in `app.db` it
+    clears `account`, `businesses`, `devices` and `auth`. It keeps
+    `device` and `settings` (language, theme, swipe tip), so the app does
+    not ask for the language again; only `active_business_id` is cleared.
+-   **Logging in with another account** while `account` still holds the
+    old one clears the same data as a log out, before the new account is
+    saved. If the old data has unsent changes, the app asks first
+    (`RESTOCK_SCREEN_FLOW.md` §2g). The same `account_id` keeps
+    everything.
 -   When a business is deleted, each phone keeps its file and queue,
     locked read-only. Restore unlocks it and uploads the waiting
     changes; erase (Erase now or after 30 days) deletes the file.
@@ -352,10 +375,16 @@ machines and restarts.
 | Table      | Columns                                                       |
 |------------|---------------------------------------------------------------|
 | device     | device_id (made once per install)                             |
-| account    | account_id, email                                             |
+| account    | account_id, email, phone, erase_at (null unless the account is deleted; see below) |
 | businesses | id, name, kind, time_zone, deleted_at                         |
-| settings   | language (`km`, `en`, or null = first launch not done), active_business_id |
+| devices    | device_id, name; copied from the server, so names show offline |
+| settings   | language (`km`, `en`, or null = first launch not done), active_business_id, theme (`light` or `dark`), last_currency (`USD` or `KHR`), swipe_tip_visits, swipe_tip_done; all on this phone only |
 | auth       | auth_state (`ok` or `sign_in_needed`); login is per account   |
+
+-   `erase_at` comes from the login result, or from the refusal with the
+    reason `account_deleted` (`api.md` §3). While it is set, the app opens
+    on "Your account is deleted", also after a restart and offline.
+    Restore account clears it.
 
 ### 3.3 business_<id>.db
 
@@ -376,19 +405,19 @@ machines and restarts.
     `business_id` and `received_at`.
 -   **conflict_log:** same columns as the server, without
     `business_id`. Entries expire by the same rule as the server (2.9).
--   **search_text** (phone only, never synced): products, categories and
-    stock movements have a hidden column holding their searchable text
-    (product name and barcode, category name, movement note), lower-cased
-    and Unicode-normalised (NFC). Search finds rows whose `search_text`
+-   **search_text** (phone only, never synced): products have a hidden
+    column holding their name and barcode, lower-cased and
+    Unicode-normalised (NFC). History searches by product with the same
+    column. Search finds rows whose `search_text`
     contains what was typed, normalised the same way. This works for
     Khmer, which has no spaces between words.
--   A row shows the "not synced" dot when the sync queue holds an unsent
+-   A row shows the words "not synced" when the sync queue holds an unsent
     operation for it.
 -   Indexes:
     -   `stock_movements(product_id, occurred_at, (type = 'adjust'), id)`
         for stock recalculation and product history;
     -   `stock_movements(occurred_at, (type = 'adjust'), id)` for
-        History, the Dashboard and Reports;
+        History, Home and Reports;
     -   `products(deleted_at, archived)`, `products(category_id)`;
     -   `sync_queue(record_type, record_id)`,
         `sync_queue(status, next_attempt_at, created_at)`;
@@ -397,6 +426,9 @@ machines and restarts.
     count's difference (counted minus what the app showed just before
     it), found by replaying the ordered movements when the report opens.
     It is not stored.
+-   The stock before and after each movement ("12 → 36" in History and
+    Movement detail) is worked out the same way, from the ordered
+    movements. It is not stored.
 -   "Adjust after In/Out" is ordered by `(type = 'adjust')`, not by
     `type`, because `adjust` sorts first alphabetically.
 

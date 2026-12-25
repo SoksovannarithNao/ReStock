@@ -97,7 +97,8 @@ The Gradle, AGP, Kotlin and NDK values are the defaults that
 | riverpod_annotation     | ^4.0.8     | `@riverpod` providers |
 | freezed_annotation      | ^3.1.0     | immutable models and states |
 | json_annotation         | ^4.12.0    | JSON for API models |
-| go_router               | ^18.2.1    | navigation; `StatefulShellRoute` for the 5 tabs |
+| lucide_icons_flutter    | ^4.0.5     | every icon in the app (Lucide; checked 2026-12-25). Do not use `lucide_icons`: it is outdated |
+| go_router               | ^18.2.1    | navigation; `StatefulShellRoute` for the 4 tabs (+ Add opens a page) |
 | dio                     | ^5.11.1    | HTTP; interceptors for tokens, `X-App-Version`, `Retry-After` |
 | flutter_secure_storage  | ^11.2.0    | tokens in Keystore-backed storage, excluded from backups |
 | workmanager             | ^0.10.10   | background sync (Android runs it at most every 15 minutes) |
@@ -106,6 +107,8 @@ The Gradle, AGP, Kotlin and NDK values are the defaults that
 | uuid                    | ^4.7.0     | UUIDv7 for records, ops and `device_id` |
 | unorm_dart              | ^0.3.4     | NFC normalising for `search_text` |
 | package_info_plus       | ^10.2.2    | app version for `X-App-Version` |
+| device_info_plus        | ^13.3.0    | the phone's name (`name`, or `model` when empty) sent at login (checked 2026-12-25) |
+| url_launcher            | ^6.3.3     | opens Terms, Privacy policy and the email app (checked 2026-12-25) |
 | sentry_flutter          | ^10.9.0    | crash and error reports |
 
 Do not add `sqlite3_flutter_libs` directly: it is marked end-of-life.
@@ -246,6 +249,7 @@ grace token.
 | `SENTRY_DSN`             | |
 | `TRUST_PROXY`            | Fly's proxy; the client IP comes from `Fly-Client-IP`, never from a header the client controls |
 | `LOG_LEVEL`              | `info` in production |
+| `PORT`                   | port the server listens on; `3000` when not set |
 
 Secrets are set with `fly secrets set` and are never committed.
 `server/.env.example` lists the names with no values.
@@ -287,6 +291,14 @@ Secrets are set with `fly secrets set` and are never committed.
 | staging  | Fly `restock-api-staging` | Supabase staging project (Free) | `staging` |
 | prod     | Fly `restock-api`   | Supabase prod project (Pro)       | `prod` |
 
+**A real phone with the local server:** the `dev` app may only use
+`10.0.2.2` and `localhost` without HTTPS. Connect the phone by USB, run
+`adb reverse tcp:3000 tcp:3000` (once for each phone) and set
+`API_BASE_URL` in `mobile/config/dev.json` to `http://localhost:3000`
+while testing. To go offline, use airplane mode and also run
+`adb reverse --remove tcp:3000`, because the cable still works in
+airplane mode.
+
 The local and test PostgreSQL image has the same minor version as
 Supabase prod (check with `select version();`). Change the tag here
 when Supabase upgrades.
@@ -304,7 +316,7 @@ when Supabase upgrades.
     conflict handling, search normalising) with Drift in memory, and
     widget tests. `integration_test` on an Android emulator against a
     local server for login, offline edits and sync.
--   The four "must never happen" cases in `features.md` §9 each have
+-   The four "never happen" cases in `version_1.md` 12-3 each have
     tests.
 
 ### 9.2 GitHub Actions
@@ -335,8 +347,13 @@ Not built in v1's first phase. When it starts:
 
 ## 11. Open Items
 
+-   **Version 1.1 packages:** the barcode scanner and the PDF, print and
+    share packages are not chosen. Not needed for version 1
+    (`version_1_1.md`).
 -   **Fonts:** the owner will supply the Khmer and Latin font files and
     their licences. Until then the app uses the system font.
+-   **Terms and Privacy pages:** the owner supplies the text and a public
+    web address before a public release.
 -   **Email domain:** the domain Resend sends from.
 -   **Supabase minor version:** confirm prod's PostgreSQL 17 minor and
     set the Docker tag in §8 to match.
