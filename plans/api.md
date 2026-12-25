@@ -8,6 +8,10 @@
     the server answers `426` with code `update_required`. The app shows
     **Update needed** (screen 02c) and keeps all local data and its sync
     queue.
+-   Every request also sends the language chosen in the app, as
+    `Accept-Language: km` or `Accept-Language: en`. The server writes
+    every email it sends for that request in that language. If the header
+    is missing or is another language, it uses Khmer.
 -   Times are UTC, written as ISO 8601 with milliseconds
     (`2026-12-17T04:00:00.000Z`). Quantities are whole thousandths,
     prices whole cents or riel, IDs lowercase UUIDv7 (see
@@ -29,7 +33,8 @@ Every failed request returns:
 ```
 
 -   `code` is stable. The app shows its own Khmer or English text for
-    each code. `message` is English, for logs only.
+    each code (`RESTOCK_SCREEN_FLOW.md` §2b). `message` is English, for
+    logs only.
 
 | HTTP | Codes                                                                 |
 |------|-----------------------------------------------------------------------|
@@ -245,7 +250,7 @@ server refuses every other endpoint with `account_deleted`.
 
 | Method + path                              | Body                                 | Result |
 |--------------------------------------------|--------------------------------------|--------|
-| `GET /v1/businesses`                       |                                      | Every business not yet erased: `id`, `name`, `kind`, `time_zone`, `deleted_at`, `erase_at` |
+| `GET /v1/businesses`                       |                                      | Every business not yet erased: `id`, `name`, `kind`, `time_zone`, `created_at`, `deleted_at`, `erase_at` |
 | `POST /v1/businesses`                      | `id`, `name`, `kind?`, `time_zone?`  | The business, or `409 business_limit` |
 | `PATCH /v1/businesses/{id}`                | `name?`, `kind?`                     | The updated business |
 | `GET /v1/businesses/{id}/delete-summary`   |                                      | Product, movement and category counts |
@@ -285,7 +290,9 @@ per business (counters in `rate_limits`, `data_model.md` §2.11). Only
 one push runs at a time per business: a push that finds the business's
 push lease taken (`push_locked_until`, `data_model.md` §2.4) answers
 `429 rate_limited` with `Retry-After`, and the phone retries the same
-batch later.
+batch later. The pull limit must leave room for the normal check: every
+30 seconds, for up to 3 businesses, from several phones
+(`sync_feature.md` §5).
 
 ### Push
 
@@ -324,10 +331,14 @@ Response `200`:
     `product_id`, `conflict_id`) fails the composite foreign key; it is
     answered `rejected invalid_input`, never a `500`.
 -   `base_version` must be null on create, set on every other op, and
-    never above the server's `version`.
--   `edited_at` and `occurred_at` must be between 2020-01-01 and the
-    receive time + 1 day, or the op is rejected (the +5 minute clamp
-    still applies inside that range).
+    never above the server's `version`. It is 0 when the phone has no
+    version from the server yet, and always 0 for `conflict_log`, which
+    has no version.
+-   An op is never rejected because `edited_at` or `occurred_at` is too
+    early or too late: a phone with a wrong clock would lose its data.
+    More than 5 minutes after the receive time becomes receive time + 5
+    minutes; before 2020-01-01 becomes the receive time. Only text that
+    is not a valid date-time is rejected.
 -   **Undelete** is accepted only if `record_id` is the conflict's
     product and the conflict is an unanswered `delete_vs_edit`. The
     conflict is marked `restored` in the same transaction. The fields
@@ -362,7 +373,8 @@ Response `200`:
     built from a fixed list of columns, so server-only columns
     (`business_id`, `field_edited_at`) never leave the server.
 -   `server_seq` is the business's current change number. At the start
-    of initial sync the phone saves it as `initial_target_seq`.
+    of initial sync the phone saves it as `initial_target_seq`. When
+    initial sync is done: `data_model.md` §3.5.
 -   `total` (approximate number of records) is returned only on the
     first page (no cursor), for the progress display.
 -   The phone saves the page and `next` in one local transaction.

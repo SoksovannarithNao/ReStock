@@ -29,7 +29,10 @@
     total number of changes so progress can be shown.
 -   At the start of initial synchronization, the server also returns its
     current change number (the target). Initial synchronization is
-    complete when the device's cursor reaches that target.
+    complete when the device has saved every row up to and including that
+    number: its cursor has passed the target, or the server says there
+    are no more pages. Reaching the target is not enough, because one
+    change number can cover several rows.
 -   Products become visible as they are successfully downloaded and
     saved locally.
 -   The Products page displays synchronization progress as a percentage
@@ -69,7 +72,9 @@
 -   Deleting a product that has not yet been uploaded removes its
     pending create operation and any pending stock movements for that
     product.
--   Queued operations are uploaded in the order they were created.
+-   Queued operations are uploaded in the order they were created. The
+    order comes from a counter, not from the phone's clock
+    (`data_model.md` §3.4).
 -   Changes made after an operation has entered the upload process are
     recorded as a subsequent operation.
 -   Upload retries must not create duplicate records. The server uses
@@ -88,6 +93,16 @@
     available.
 -   The application checks for server-side changes and downloads them.
 -   The application also checks for pending changes when opened.
+-   While the app is open and online, it checks the server every 30
+    seconds. It also checks at once when the app is started or brought
+    back to the front.
+    -   A check uploads waiting changes and downloads new ones, for
+        every business that is not deleted.
+    -   Only one sync runs at a time. After a failure, the longer retry
+        delays (section 6) replace the 30 seconds.
+    -   A check that finds nothing new does not show **Syncing**, so the
+        Sync Icon does not blink every 30 seconds.
+    -   There are no checks while the login has expired.
 
 ### Downloading server changes
 
@@ -188,11 +203,9 @@ the owner.
     -   If it is older, keep the server value and log the incoming value
         as replaced.
     -   If the times are equal, the higher operation ID wins.
-    -   If a device's edit time is more than 5 minutes ahead of the
-        server's receive time, the server's receive time is used
-        instead.
 4.  The effective edit time is the device's `edited_at`, but never later
-    than 5 minutes after the server's receive time. The server stores
+    than 5 minutes after the server's receive time. If `edited_at` is
+    before 2020-01-01, the receive time is used. The server stores
     the effective edit time of each field's current value on the
     product.
 5.  When an incoming change loses, the server re-stamps the product with
@@ -210,10 +223,15 @@ the owner.
     tombstone is never cleared by an ordinary update.
 -   A held or rejected operation is acknowledged as "conflict logged",
     not as failed, so it is not retried.
--   A delete of a product that has changed since that device last saw it
-    (its base version is behind) is not applied. The product stays
+-   A delete of a product that **another device** has changed since the
+    deleting device last saw it is not applied. The product stays
     visible with a warning until the owner chooses **Delete anyway** or
     **Keep**.
+    -   The server checks `field_edited_at` (`data_model.md` §2.5a): the
+        delete is held back only if a field has a `version` above the
+        delete's base version and a different `device_id`.
+    -   The device's own earlier edits never hold back its delete, for
+        example an edit and then a delete made offline.
 -   Stock movements are always accepted, even for a deleted product.
 
 ### Conflict log
@@ -229,6 +247,10 @@ the owner.
     edits".
 -   An overwrite entry offers **Restore** and **Dismiss**. Restore sends
     an ordinary update operation that sets the replaced value again.
+    -   For prices, Restore puts back the cost price, the selling price
+        and the currency together. The entry shows both prices, each in
+        its own currency, for the kept and the replaced side, also when
+        only one of them changed.
 -   The two delete entries have no Dismiss, only their own buttons (see
     above). **Restore with this edit** saves the status restored. **Keep
     deleted**, **Keep** and **Delete anyway** save dismissed; Delete
@@ -240,7 +262,7 @@ the owner.
 -   Conflict log entries are kept for 90 days. Delete-versus-edit and
     stale-delete entries are removed only after the owner has answered
     them; unanswered ones stay until the owner picks.
--   A delete that is not applied because the product changed (see
+-   A delete that is not applied because another device changed the product (see
     above) is logged as a stale-delete entry, which offers **Delete
     anyway** or **Keep**.
 -   Category conflicts are not logged: the newest edit wins, and a

@@ -35,7 +35,8 @@
 ## 4. Synchronization Triggers
 
 -   While the application is open, synchronization starts as soon as an
-    internet connection becomes available.
+    internet connection becomes available. It then checks every 30
+    seconds, and at once when the app is opened (`sync_feature.md` §5).
 -   While the application is closed, background synchronization uses the
     `workmanager` package and runs when the device is online. Android
     runs it at most every 15 minutes; iOS runs it only when the operating

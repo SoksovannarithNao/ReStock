@@ -26,7 +26,9 @@ screen, `GET /v1/health`, CI). No screen is built.
     now and connect it in the step that builds the other part. Until
     then, tapping it does nothing.
 5.  The owner commits. Never commit or push.
-6.  A step's **Small points** are known gaps. Settle them in that step,
+6.  If a step needs a screen or state that is not in Figma, stop and ask
+    the owner. Never make up the look.
+7.  A step's **Small points** are known gaps. Settle them in that step,
     and write the answer into the file that holds the rule. Where it says
     "ask the owner", ask before building that part.
 
@@ -105,6 +107,8 @@ Version 1 is not finished until all but the last row are done.
 -   **Small points:** answer `code_expired` only when the code typed is
     the right one. Any other wrong code answers `code_wrong`, so nobody can
     learn that an email has an account. Write this in `api.md` §3.
+    The words of the emails are not written yet. Write them in Khmer and
+    English, and show the owner before using them.
 -   **Done when:** `version_1.md` 2-1 to 2-4 are ticked.
 
 ### 3. Server: businesses and sync
@@ -117,7 +121,7 @@ Version 1 is not finished until all but the last row are done.
 
 ### 4. App: login and first business
 
--   **Screens:** 01, 02, 02b, 02c, 03--09, E1--E3, E5--E8, S5, M5, X4.
+-   **Screens:** 01, 02, 02b, 02c, 03--09, E1--E3, E5--E8, S5, M5, M5b, X4.
 -   **Rules:** `features.md` §2, §3; Flow §2, §2b, §2g (M5), §2h (X4),
     §2k (S5), §3, §5; `api.md` §1--5; `data_model.md` §3.1, §3.2.
 -   **Ask the owner first:** when this step starts, tell the owner that
@@ -133,7 +137,9 @@ Version 1 is not finished until all but the last row are done.
     Google login works.
 -   **Small points:** E2 shows "{n} tries left", but the server sends no
     number. Suggested: the app counts the wrong tries itself, from 5, and
-    starts again with each new code.
+    starts again with each new code. The other error messages (Flow §2b,
+    "Other errors") are a draft until the owner has checked them. An account whose businesses are all
+    deleted opens X6b, which is built in step 11.
 -   **Done when:** `version_1.md` 4-1 to 4-7 and 4-9 are ticked (4-8 in
     step 6).
 
@@ -164,16 +170,16 @@ Version 1 is not finished until all but the last row are done.
 
 ### 7. App: add, view and edit a product
 
--   **Screens:** 11, 12, 12b, 13, 13b, P4, P4b, D2, D6. Not S1--S3 (version
+-   **Screens:** 11, 11b, 12, 12b, 13, 13b, P4, P4b, D2, D6. Not S1--S3 (version
     1.1).
 -   **Rules:** `features.md` §4, §5; Flow §2d, §2f, §2l, §5.
 -   **Done when:** `version_1.md` 7-1 to 7-10 and 5-3 are ticked.
 
 ### 8. App: record stock, History
 
--   **Screens:** 14a, 14b, 16, 16b--16d, 17, P3.
+-   **Screens:** 14a, 14b, 14c--14e, 16, 16b--16d, 17, P3.
 -   **Rules:** `features.md` §4, §5; `sync_feature.md` §7; Flow §2c, §2e,
-    §2f, §5.
+    §2f, §2l (History), §5.
 -   **Done when:** `version_1.md` 8-1 to 8-5 are ticked.
 
 ### 9. App: stock report
@@ -184,7 +190,7 @@ Version 1 is not finished until all but the last row are done.
 
 ### 10. App: More, Sync screen and conflicts
 
--   **Screens:** 18, M1--M4, M4b, D4, D5, P5, S4.
+-   **Screens:** 18, M1--M4, M4b--M4f, D4, D5, P5, S4.
 -   **Rules:** `features.md` §2, §4 "More", §6; `api.md` §3 (log out,
     refresh), §5; `data_model.md` §3.1; `sync_feature.md` §6--8; Flow §2,
     §2d, §2g, §2k, §3, §5.
@@ -196,17 +202,17 @@ Version 1 is not finished until all but the last row are done.
 
 ### 11. App: archive, swipe and delete
 
--   **Screens:** A1--A7, A8a--A8c, D1, X1--X3, X5--X8.
+-   **Screens:** A1--A7, A8a--A8c, D1, X1--X3, X3b, X5--X8, X6b.
 -   **Rules:** `features.md` §2, §5; `api.md` §3--5; `data_model.md` §2.4,
     §3.1; Flow §2 (Enter Code), §2d, §2h, §2i.
 -   **Small points:**
-    1.  X3 has no text for a wrong password, and the server answers
+    1.  X3 is not drawn with a wrong password, and the server answers
         `reauth_required` for a wrong password and for a wrong code.
         Suggested: `login_failed` and `code_wrong`, shown under the field
-        as in E1 and E2.
-    2.  Log out on X4 with unsynced changes: the D4 warning offers Sync
-        now, which cannot work there. Suggested: only Cancel and Log out
-        anyway. Ask the owner.
+        as in E1 and E2. The words for a wrong password are in Flow §2b.
+    2.  Log out on X4 or X6b with unsynced changes: the D4 warning offers
+        Sync now, which cannot work there. Suggested: only Cancel and Log
+        out anyway. Ask the owner.
 -   **Done when:** `version_1.md` 11-1 to 11-6 are ticked.
 
 ### 12. Full check before release

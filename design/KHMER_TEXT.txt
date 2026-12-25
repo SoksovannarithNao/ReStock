@@ -1834,3 +1834,79 @@ ADDED AFTER THE FINAL PLAN CHECK (02c, 17, 18, M4, M5, X2, X5)
 409. Log in anyway
    នៅតែចូលគណនី
    Correct:
+
+============================================================
+ADDED WITH THE NEW SCREENS (11b, M4f, X3b)
+============================================================
+
+410. No alert yet. 5 is a suggestion: tap − or + to turn it on.
+   មិនទាន់មានការជូនដំណឹងទេ។ 5 គ្រាន់តែជាការណែនាំ៖ ចុច − ឬ + ដើម្បីបើក។
+   Correct:
+
+411. Your login has expired. Your changes are saved on this phone and sync after you sign in.
+   ការចូលគណនីរបស់អ្នកបានផុតកំណត់។ ការផ្លាស់ប្តូររបស់អ្នកបានរក្សាទុកលើទូរស័ព្ទនេះ ហើយនឹងធ្វើសមកាលកម្មក្រោយពេលអ្នកចូលគណនី។
+   Correct:
+
+412. You last logged in more than 5 minutes ago. Log in with Google to continue.
+   អ្នកបានចូលគណនីចុងក្រោយលើសពី 5 នាទីមុន។ ចូលតាម Google ដើម្បីបន្ត។
+   Correct:
+
+============================================================
+PRICE CONFLICT CARD (M4) AND OTHER ERRORS
+============================================================
+
+413. Prices
+   តម្លៃ
+   Correct:
+
+414. cost {cost}, selling {selling}
+   តម្លៃដើម {cost} តម្លៃលក់ {selling}
+   Correct:
+
+415. none
+   គ្មាន
+   Correct:
+
+416. Restore old prices
+   យកតម្លៃចាស់មកវិញ
+   Correct:
+
+417. This phone number is not right. Check it and try again.
+   លេខទូរស័ព្ទនេះមិនត្រឹមត្រូវ។ សូមពិនិត្យ ហើយព្យាយាមម្តងទៀត។
+   Correct:
+
+418. This email is not right. Check it and try again.
+   អ៊ីមែលនេះមិនត្រឹមត្រូវ។ សូមពិនិត្យ ហើយព្យាយាមម្តងទៀត។
+   Correct:
+
+419. Wrong password. Try again.
+   ពាក្យសម្ងាត់មិនត្រឹមត្រូវ។ ព្យាយាមម្តងទៀត។
+   Correct:
+
+420. Something went wrong
+   មានបញ្ហាកើតឡើង
+   Correct:
+
+421. ReStock could not finish this. Wait a minute, then try again.
+   ReStock មិនអាចធ្វើការនេះបានទេ។ សូមរង់ចាំមួយនាទី ហើយព្យាយាមម្តងទៀត។
+   Correct:
+
+422. Check your Wi-Fi or mobile data, then try again.
+   សូមពិនិត្យ Wi-Fi ឬអ៊ីនធឺណិតទូរស័ព្ទ ហើយព្យាយាមម្តងទៀត។
+   Correct:
+
+423. Too many tries. Try again in {time}.
+   ព្យាយាមច្រើនដងពេក។ សូមព្យាយាមម្តងទៀតក្នុង {time}។
+   Correct:
+
+424. Phone login is not working right now. Use email instead.
+   ឥឡូវនេះមិនអាចចូលដោយលេខទូរស័ព្ទបានទេ។ សូមប្រើអ៊ីមែលជំនួស។
+   Correct:
+
+425. You already have 3 businesses. A deleted one counts until it is erased.
+   អ្នកមានអាជីវកម្ម ៣ រួចហើយ។ អាជីវកម្មដែលបានលុបនៅតែរាប់បញ្ចូល រហូតដល់លុបជាអចិន្ត្រៃយ៍។
+   Correct:
+
+426. This business was deleted or erased on another phone.
+   អាជីវកម្មនេះត្រូវបានលុបនៅលើទូរស័ព្ទផ្សេង។
+   Correct:

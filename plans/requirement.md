@@ -99,7 +99,7 @@ The Gradle, AGP, Kotlin and NDK values are the defaults that
 | json_annotation         | ^4.12.0    | JSON for API models |
 | lucide_icons_flutter    | ^4.0.5     | every icon in the app (Lucide; checked 2026-12-25). Do not use `lucide_icons`: it is outdated |
 | go_router               | ^18.2.1    | navigation; `StatefulShellRoute` for the 4 tabs (+ Add opens a page) |
-| dio                     | ^5.11.1    | HTTP; interceptors for tokens, `X-App-Version`, `Retry-After` |
+| dio                     | ^5.11.1    | HTTP; interceptors for tokens, `X-App-Version`, `Accept-Language`, `Retry-After` |
 | flutter_secure_storage  | ^11.2.0    | tokens in Keystore-backed storage, excluded from backups |
 | workmanager             | ^0.10.10   | background sync (Android runs it at most every 15 minutes) |
 | connectivity_plus       | ^7.3.2     | start sync when the phone comes online |

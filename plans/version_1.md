@@ -75,7 +75,7 @@ A function is done only when its own check **and** all of these are true:
 
 -   [ ] **2-1 Auth and account endpoints.** Every endpoint in `api.md` §3
     and §4 has a test on a real PostgreSQL, for success and for each
-    error code. *Test*
+    error code. Emails are in the language the app sends. *Test*
 -   [ ] **2-2 Private accounts.** Register, login, forgot password and
     resend code never reveal whether an email has an account. *Test*
 -   [ ] **2-3 Codes and limits.** A code dies after 15 minutes or 5 wrong
@@ -90,13 +90,15 @@ A function is done only when its own check **and** all of these are true:
     fourth business is refused, also when two requests arrive at once.
     *Test*
 -   [ ] **3-2 Upload.** Sending the same operation twice changes the data
-    once. *Test*
+    once. A date that is too early or too late is corrected, never
+    rejected. *Test*
 -   [ ] **3-3 Download.** Pages of changes never skip or repeat a row,
     also when one save changed several rows. *Test*
 -   [ ] **3-4 Two phones.** Two phones that edit at the same time end with
     the same data, and the replaced value is in the conflict log. *Test*
 -   [ ] **3-5 Delete against edit.** Both cases are held for the owner and
-    nothing is lost. *Test*
+    nothing is lost. An edit and then a delete from the same phone is
+    simply deleted, with no conflict. *Test*
 -   [ ] **3-6 Separate accounts.** One account can never read or change
     another account's business. *Test*
 -   [ ] **3-7 Erasing after 30 days.** Deleted data is erased on time,
@@ -115,9 +117,9 @@ A function is done only when its own check **and** all of these are true:
 -   [ ] **4-5 Forgot password.** The emailed code lets the owner set a new
     password, then log in with it. *Test*
 -   [ ] **4-6 Login errors.** E1--E3 and E5--E8 can each be reached and
-    show the right words. *Test*
--   [ ] **4-7 First business.** An account with no business must add one;
-    only the name is required. *Test*
+    show the right words. So can the other errors in Flow §2b. *Test*
+-   [ ] **4-7 First business.** An account with no business, not even a
+    deleted one, must add one; only the name is required. *Test*
 -   [ ] **4-8 Stay logged in.** After a restart, also offline, the app
     opens on Home. *Test*
 -   [ ] **4-9 Update needed.** When the server says the app is too old,
@@ -126,11 +128,14 @@ A function is done only when its own check **and** all of these are true:
 ### 5. Local data and sync
 
 -   [ ] **5-1 Offline first.** A change made offline survives closing the
-    app and restarting the phone, then uploads once. *Test*
+    app and restarting the phone, then uploads once. The upload order
+    stays right when the phone's clock moves back. *Test*
 -   [ ] **5-2 First sync.** It runs in the background, shows progress, and
-    continues after the connection drops. *Test*
+    continues after the connection drops. It does not end while rows of
+    the last change number are still missing. *Test*
 -   [ ] **5-3 Automatic sync.** Changes upload and download by themselves
-    while the app is open, and when it is closed. *Look*
+    while the app is open, and when it is closed. With two phones open, a
+    change on one shows on the other within about 30 seconds. *Look*
 -   [ ] **5-4 Retry.** A failed upload tries again with longer waits and
     never blocks the ones after it for good. Invalid data is reported,
     not retried forever. *Test*
@@ -172,7 +177,8 @@ A function is done only when its own check **and** all of these are true:
     decimals) or riel (steps of 100), chosen per product. *Test*
 -   [ ] **7-4 Barcode.** Optional and typed by hand. *Test*
 -   [ ] **7-5 Low stock level.** Above 0 and at or below the level, the
-    product shows as Running low. At 0 it shows only as Out of stock.
+    product shows as Running low. At 0 it shows only as Out of stock. A
+    new product has no level unless the owner turns on the suggested 5.
     *Test*
 -   [ ] **7-6 Product detail.** Shows all details, stock status, Total cost
     and the last 3 movements. *Test*
@@ -188,14 +194,17 @@ A function is done only when its own check **and** all of these are true:
 ### 8. Record stock and History
 
 -   [ ] **8-1 Stock In, Stock Out, Adjust.** Can be recorded from Home and
-    from Product detail, with an optional note. *Test*
+    from Product detail, with an optional note. The quantity can be
+    typed, with up to 3 decimals. *Test*
 -   [ ] **8-2 Limits.** An Out larger than the stock is blocked with "Only
-    {n} left". In and Out must be above 0. Future dates cannot be
-    picked. *Test*
+    {n} left", unless it is dated before the latest count. In and Out
+    must be above 0. Future dates cannot be picked. *Test*
 -   [ ] **8-3 Right stock number.** Stock = the latest count + entries
-    dated after it, also when an older entry arrives late. *Test*
+    dated after it, also when an older entry arrives late. The number
+    shown before saving is the same as after saving, for any date. *Test*
 -   [ ] **8-4 History.** Lists every movement by day, with search by
-    product, type and date filters. *Test*
+    product, type and date filters. During the first sync it hides the
+    stock before and after. *Test*
 -   [ ] **8-5 Movement detail.** Shows one entry in full. Entries are
     never edited, deleted or undone. *Test*
 
@@ -215,11 +224,13 @@ A function is done only when its own check **and** all of these are true:
     history. *Test*
 -   [ ] **10-3 Several businesses.** Up to 3. Adding one needs
     internet. Switching works offline and
-    keeps unsynced changes. *Test*
+    keeps unsynced changes. After login on a new phone, the oldest one
+    opens. *Test*
 -   [ ] **10-4 Sync screen.** Shows the state and last sync time; Sync now
     works. *Test*
 -   [ ] **10-5 Conflicts.** Each of the three types shows its own card and
-    both buttons do what they say. *Test*
+    both buttons do what they say. A price card shows both prices, and
+    Restore puts both back with their currency. *Test*
 -   [ ] **10-6 Settings.** Language, and light or dark theme on this
     phone. *Look*
 -   [ ] **10-7 Help.** The five questions open; Email us opens the email
@@ -236,7 +247,9 @@ A function is done only when its own check **and** all of these are true:
 -   [ ] **11-3 Delete product.** Always asks first; its history stays.
     *Test*
 -   [ ] **11-4 Delete business or account (needs internet).** Lists what
-    will be lost and needs DELETE typed. *Test*
+    will be lost and needs DELETE typed. After deleting the only
+    business, the owner can still restore it, erase it, add another or
+    log out, also after a restart. *Test*
 -   [ ] **11-5 Restore (needs internet).** Works for 30 days and brings
     back everything, including changes that had not synced. *Test*
 -   [ ] **11-6 Erase now (needs internet).** Asks who you are if the login
