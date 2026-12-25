@@ -1,14 +1,14 @@
 # ReStock --- Design file
 
 Every padding, margin, radius, border, colour and text style used in the
-Figma wireframe. Measured from Figma on 2026-12-24.
+Figma wireframe. Measured from Figma on 2026-12-24, updated 2026-12-25.
 
 -   **How to use it:** put these values in one theme file in the app and
     use them by name. Do not type raw numbers or colours in screens.
 -   **Exact size of every part of every screen:** `DESIGN_SCREENS.md`.
     Open it only for the screen you are building.
 -   **If a value here differs from Figma,** Figma wins. Update this file.
--   **Greyscale for now.** Colours, icons, logo and font will change when
+-   **Greyscale for now.** Colours, logo and font will change when
     the UI designer is done. Sizes, spacing and layout should stay.
 -   All sizes are in dp, text in sp. Screen size in Figma: 360 x 800.
 
@@ -31,9 +31,9 @@ Figma wireframe. Measured from Figma on 2026-12-24.
 | `borderChip` | #BFBFBF | Chips and small outlined buttons |
 | `borderStrong` | #262626 | Outlined buttons, status tags, error and focus borders |
 | `divider` | #E6E6E6 | Lines between rows (#E0E0E0 in History rows: use this one) |
-| `iconInactive` | #BFBFBF | Inactive menu icons |
+| `iconInactive` | #666666 | Inactive menu icons |
 | `scrim` | #000000 at 45% | Behind sheets and pop-ups |
-| `scannerBackground` | #292929 | Scanner screens |
+| `scannerBackground` | #292929 | Scanner screens (version 1.1) |
 
 Do not rely on colour alone: keep the words ("Out of stock", "Running
 low") and the + and − signs.
@@ -64,7 +64,7 @@ Font: Inter (temporary). Khmer: Noto Sans Khmer (temporary). Line height
 | `caption` | 12 | Regular | Hints, meta lines |
 | `menu` | 12 | Medium | Inactive menu label |
 
-Smallest text in the app: 12. The 9 and 14 sizes on R2 are the PDF page
+Smallest text in the app: 12. The 9 and 14 sizes on R2 (version 1.1) are the PDF page
 drawn small, not app text.
 
 ## 3. Spacing
@@ -126,7 +126,6 @@ Padding is inside the border: a card with a border of 1 and padding of
 | `radiusCard` | 12 | Cards, buttons, search bar, toast, banner, type switch |
 | `radiusInput` | 10 | Inputs, code boxes, movement cards |
 | `radiusTag` | 8 | IN / OUT / ADJ tags |
-| `radiusIcon` | 6 | Menu icon placeholders |
 | circle | half the size | + button (52), − and + on the stock sheet (56) |
 
 The selected half of the 48 tall switch (In / Out / Adjust, History /
@@ -262,16 +261,16 @@ bottom / left.
 |---|---|---|---|---|---|---|---|
 | Theme Switch | 86 x 36 | 999 | #E6E6E6 |  | 2/2/2/2 | 2 |  |
 | › Option Light | 40 x 32 | 999 | #FFFFFF |  | 0 |  |  |
-| › › icon/light | 16 x 16 |  |  |  |  |  |  |
+| › › icon/sun | 16 x 16 |  |  |  |  |  |  |
 | › Option Dark | 40 x 32 | 999 |  |  | 0 |  |  |
-| › › icon/dark | 16 x 16 |  |  |  |  |  |  |
+| › › icon/moon | 16 x 16 |  |  |  |  |  |  |
 
 ### 6. Offline Note
 
 | Part | Size | Radius | Fill | Border | Padding | Gap | Text |
 |---|---|---|---|---|---|---|---|
 | Offline Note | 312 x 56 | 12 | #EBEBEB |  | 12/16/12/16 | 12 |  |
-| › Info | 16 x 16 |  | #8C8C8C |  |  |  |  |
+| › icon/info | 16 x 16 |  | line #666666 |  |  |  |  |
 | › Text | 252 x 32 |  |  |  |  |  | 12 Regular, #666666 |
 
 ### 7. Movement Row
@@ -289,7 +288,7 @@ bottom / left.
 | Part | Size | Radius | Fill | Border | Padding | Gap | Text |
 |---|---|---|---|---|---|---|---|
 | Nav Item | 32 x 51 |  |  |  | 4/0/4/0 | 4 |  |
-| › Icon | 24 x 24 | 6 | #BFBFBF |  |  |  |  |
+| › Icon | 24 x 24 |  | line #666666 |  |  |  |  |
 | › Label | 32 x 15 |  |  |  |  |  | 12 Medium, #666666 |
 
 ### 9. Code Sent To
@@ -311,7 +310,7 @@ bottom / left.
 | Part | Size | Radius | Fill | Border | Padding | Gap | Text |
 |---|---|---|---|---|---|---|---|
 | Field Error | 312 x 16 |  |  |  | 0 | 8 |  |
-| › icon/warning | 16 x 16 |  |  |  |  |  |  |
+| › icon/triangle-alert | 16 x 16 |  |  |  |  |  |  |
 | › Message | 288 x 16 |  |  |  |  |  | 12 Semi Bold, #1A1A1A |
 
 ### 11. Alert Banner
@@ -468,9 +467,47 @@ The purple border and white fill around **Code Sent To**, and the white box arou
 | Part | Size | Radius | Fill | Border | Padding | Gap | Text |
 |---|---|---|---|---|---|---|---|
 | Bottom menu | 360 x 110 |  | #FFFFFF | top 1 #D1D1D1 | 12/8/26/8 | 0 |  |
-| › Item (5, equal width) | 69 x 51 |  |  |  | 4/0/4/0 | 4 | 12 Medium, #666666 |
+| › Item (5, equal width) | 69 x 51 |  | icon #666666 |  | 4/0/4/0 | 4 | 12 Medium, #666666 |
 | › Active item | 69 x 51 |  | icon #333333 |  | 4/0/4/0 | 4 | 12 Bold, #1A1A1A |
 | › + button | 52 x 52 | 26 | #333333 |  | 0 | 4 | "Add" 12 Semi Bold, #333333 |
+
+## Icons
+
+Every icon is from **Lucide** (https://lucide.dev/icons), in Figma and in
+the app. The only exception is Google's own logo on the sign-in button. If
+Lucide has no icon that fits, ask the owner. In Figma each icon layer is
+named `icon/` + the Lucide name. Line width is Lucide's default (2 on a
+24 icon, scaled with the size).
+
+| Where | Lucide icon |
+|-------|-------------|
+| Menu: Home, Products, History, More | `house`, `package`, `history`, `ellipsis` |
+| + button in the menu; − and + | `plus`; `minus`, `plus` |
+| Back; close or clear; opens a page; dropdown | `chevron-left`; `x`; `chevron-right`; `chevron-down` |
+| Search | `search` |
+| Version 1.1: scan barcode; scanner light; print; share | `scan-barcode`; `flashlight`; `printer`; `share-2` |
+| Sort; date | `arrow-down-up`; `calendar` |
+| Stock In; Stock Out; Adjust | `download`; `upload`; `sliders-horizontal` |
+| Edit; archive; unarchive; delete | `pencil`; `archive`; `archive-restore`; `trash-2` |
+| Sync Icon: synced, syncing, pending, failed, signed out | `cloud-check`, `refresh-cw`, `cloud-upload`, `cloud-alert`, `cloud-off` |
+| Field error; no internet banner; offline note | `triangle-alert`; `wifi-off`; `info` |
+| Empty states: products, search, history | `package`, `search`, `clock` |
+| Theme: light, dark | `sun`, `moon` |
+| Show password; log out; button waiting | `eye`; `log-out`; `loader-circle` |
+| Swipe tip | `arrow-left` |
+
+### Google logo
+
+-   File: `design/assets/google_logo_3x.png` (54 x 54), from Google's own
+    [sign-in library](https://github.com/google/GoogleSignIn-iOS). Copy it
+    into the app's assets when building login.
+-   Shown at 20 x 20. Never recolour, stretch or redraw it, and never
+    show it in grey. It stays on a white button.
+-   Allowed words: "Continue with Google", "Sign up with Google", "Sign in
+    with Google", also translated.
+-   Google's rules: https://developers.google.com/identity/branding-guidelines.
+    They also ask for a set border colour, font and dark version. Check the
+    button against them when the final colours are chosen.
 
 ## 11. Small differences in Figma
 

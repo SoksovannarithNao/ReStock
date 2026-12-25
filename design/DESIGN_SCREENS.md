@@ -1,6 +1,6 @@
 # ReStock --- Size of every screen part
 
-Measured from Figma on 2026-12-24. Read `DESIGN.md` first; open this file only for
+Measured from Figma on 2026-12-24, checked again on 2026-12-25. Read `DESIGN.md` first; open this file only for
 the screen you are building. If a value differs from Figma, Figma wins.
 
 -   **›** means the part is inside the one above it.
@@ -10,6 +10,7 @@ the screen you are building. If a value differs from Figma, Figma wins.
 -   Heights change with the text. Hidden layers, the status bar, the bottom menu and the
     screen behind a sheet are left out.
 -   Lists are cut after three rows of the same kind.
+-   Screens marked **Version 1.1** are not built in version 1.
 
 
 ## 1 · Launch & Login
@@ -58,12 +59,25 @@ Background #F7F7F7, padding 0/0/34/0
 | › › Title | 312 x 29 | 0, 43 |  |  |  |  |  | 22 Bold #1A1A1A |
 | › Language Khmer | 312 x 80 | 24, 200 | 12 | #FFFFFF | 1.5 #1A1A1A | 0/20/0/20 | 12 |  |
 | › › Text | 237 x 44 | 22, 18 |  |  |  | 0 | 2 |  |
-| › › icon/chevron | 20 x 20 | 271, 30 |  |  |  |  |  |  |
+| › › icon/chevron-right | 20 x 20 | 271, 30 |  |  |  |  |  |  |
 | › Language English | 312 x 80 | 24, 296 | 12 | #FFFFFF | 1.5 #1A1A1A | 0/20/0/20 | 12 |  |
 | › › Text | 237 x 24 | 22, 28 |  |  |  | 0 |  |  |
-| › › icon/chevron | 20 x 20 | 271, 30 |  |  |  |  |  |  |
+| › › icon/chevron-right | 20 x 20 | 271, 30 |  |  |  |  |  |  |
 | › Hint (Khmer) | 312 x 18 | 24, 392 |  |  |  |  |  | 13 Regular #666666 |
 | › Hint | 312 x 15 | 24, 426 |  |  |  |  |  | 12 Regular #666666 |
+
+### [02c Update needed](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=181-3545)
+
+Background #F7F7F7, padding 0/0/34/0
+
+| Part | Size | x, y | Radius | Fill | Border | Padding | Gap | Text |
+|---|---|---|---|---|---|---|---|---|
+| Top Bar | 360 x 44 | 0, 50 |  |  |  | 4/16/4/16 |  |  |
+| Body | 360 x 672 | 0, 94 |  |  |  | 24/24/16/24 | 16 |  |
+| › Logo (C) | 72 x 72 | 24, 24 | 20 | #404040 |  | 0 |  |  |
+| › Heading | 312 x 99 | 24, 112 |  |  |  | 0 | 8 |  |
+| › › Title | 312 x 34 | 0, 0 |  |  |  |  |  | 26 Bold #1A1A1A |
+| › › Subtitle | 312 x 57 | 0, 42 |  |  |  |  |  | 15 Regular #666666 |
 
 ### [03 Login — Phone](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=12-58)
 
@@ -96,7 +110,7 @@ Background #F7F7F7, padding 0/0/34/0
 |---|---|---|---|---|---|---|---|---|
 | Top Bar | 360 x 56 | 0, 49 |  |  |  | 4/16/4/16 | push apart |  |
 | › Back | 48 x 48 | 16, 4 |  |  |  | 0 |  |  |
-| › › icon/back | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/chevron-left | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | › Top Controls | 188 x 36 | 156, 10 |  |  |  | 0 | 8 |  |
 | › › Theme Switch (C) | 86 x 36 | 0, 0 | 999 | #E6E6E6 |  | 2/2/2/2 | 2 |  |
 | › › Language Switch (C) | 94 x 36 | 94, 0 | 999 | #E6E6E6 |  | 2/2/2/2 | 2 |  |
@@ -146,7 +160,7 @@ Background #F7F7F7, padding 0/0/34/0
 | › › Text | 13 x 16 | 150, 0 |  |  |  |  |  | 13 Medium #666666 |
 | › › Line | 138 x 1 | 175, 8 |  | #CCCCCC |  |  |  |  |
 | › Google Button | 312 x 56 | 24, 536 | 12 | #FFFFFF | 1.5 #999999 | 16/16/16/16 | 12 |  |
-| › › Google icon (placeholder) | 20 x 20 | 56, 18 |  | #BFBFBF |  |  |  |  |
+| › › Google logo | 20 x 20 | 56, 18 |  | image |  |  |  |  |
 | › › Label | 168 x 21 | 88, 18 |  |  |  |  |  | 16 Semi Bold #262626 |
 | › Use Phone | 312 x 48 | 24, 608 |  |  |  | 0 |  |  |
 | › › Link | 182 x 18 | 65, 15 |  |  |  |  |  | 14 Semi Bold #595959 |
@@ -163,7 +177,7 @@ Background #F7F7F7, padding 0/0/34/0
 |---|---|---|---|---|---|---|---|---|
 | Top Bar | 360 x 56 | 0, 49 |  |  |  | 4/16/4/16 | push apart |  |
 | › Back | 48 x 48 | 16, 4 |  |  |  | 0 |  |  |
-| › › icon/back | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/chevron-left | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | › Top Controls | 188 x 36 | 156, 10 |  |  |  | 0 | 8 |  |
 | › › Theme Switch (C) | 86 x 36 | 0, 0 | 999 | #E6E6E6 |  | 2/2/2/2 | 2 |  |
 | › › Language Switch (C) | 94 x 36 | 94, 0 | 999 | #E6E6E6 |  | 2/2/2/2 | 2 |  |
@@ -184,7 +198,7 @@ Background #F7F7F7, padding 0/0/34/0
 | › › Text | 12 x 16 | 150, 0 |  |  |  |  |  | 12 Regular #666666 |
 | › › Line | 138 x 1 | 174, 8 |  | #CCCCCC |  |  |  |  |
 | › Google Button | 312 x 56 | 24, 399 | 12 | #FFFFFF | 1.5 #999999 | 16/16/16/16 | 12 |  |
-| › › Google icon (placeholder) | 20 x 20 | 63, 18 |  | #BFBFBF |  |  |  |  |
+| › › Google logo | 20 x 20 | 63, 18 |  | image |  |  |  |  |
 | › › Label | 155 x 21 | 95, 18 |  |  |  |  |  | 16 Semi Bold #262626 |
 | › Terms | 312 x 32 | 24, 471 |  |  |  |  |  | mixed  |
 | Log In Link | 360 x 48 | 0, 620 |  |  |  | 0/0/12/0 | 4 |  |
@@ -200,7 +214,7 @@ Background #F7F7F7, padding 0/0/34/0
 |---|---|---|---|---|---|---|---|---|
 | Top Bar | 360 x 56 | 0, 49 |  |  |  | 4/16/4/16 | push apart |  |
 | › Back | 48 x 48 | 16, 4 |  |  |  | 0 |  |  |
-| › › icon/back | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/chevron-left | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | › Top Controls | 188 x 36 | 156, 10 |  |  |  | 0 | 8 |  |
 | › › Theme Switch (C) | 86 x 36 | 0, 0 | 999 | #E6E6E6 |  | 2/2/2/2 | 2 |  |
 | › › Language Switch (C) | 94 x 36 | 94, 0 | 999 | #E6E6E6 |  | 2/2/2/2 | 2 |  |
@@ -224,7 +238,7 @@ Background #F7F7F7, padding 0/0/34/0
 |---|---|---|---|---|---|---|---|---|
 | Top Bar | 360 x 56 | 0, 49 |  |  |  | 4/16/4/16 | push apart |  |
 | › Back | 48 x 48 | 16, 4 |  |  |  | 0 |  |  |
-| › › icon/back | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/chevron-left | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | › Top Controls | 188 x 36 | 156, 10 |  |  |  | 0 | 8 |  |
 | › › Theme Switch (C) | 86 x 36 | 0, 0 | 999 | #E6E6E6 |  | 2/2/2/2 | 2 |  |
 | › › Language Switch (C) | 94 x 36 | 94, 0 | 999 | #E6E6E6 |  | 2/2/2/2 | 2 |  |
@@ -254,7 +268,7 @@ Background #F7F7F7, padding 0/0/34/0
 |---|---|---|---|---|---|---|---|---|
 | Top Bar | 360 x 56 | 0, 49 |  |  |  | 4/16/4/16 | push apart |  |
 | › Back | 48 x 48 | 16, 4 |  |  |  | 0 |  |  |
-| › › icon/back | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/chevron-left | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | › Top Controls | 188 x 36 | 156, 10 |  |  |  | 0 | 8 |  |
 | › › Theme Switch (C) | 86 x 36 | 0, 0 | 999 | #E6E6E6 |  | 2/2/2/2 | 2 |  |
 | › › Language Switch (C) | 94 x 36 | 94, 0 | 999 | #E6E6E6 |  | 2/2/2/2 | 2 |  |
@@ -418,19 +432,17 @@ Background #F7F7F7
 | › Search | 328 x 52 | 16, 70 | 12 | #FFFFFF | 1 #D1D1D1 | 0/2/0/16 | 12 |  |
 | › › icon/search | 20 x 20 | 17, 16 |  |  |  |  |  |  |
 | › › Placeholder | 203 x 17 | 49, 18 |  |  |  |  |  | 14 Regular #666666 |
-| › › Divider | 1 x 24 | 264, 14 |  | #D9D9D9 |  |  |  |  |
-| › › Scan Button | 48 x 48 | 277, 2 |  |  |  | 0 |  |  |
 | › Summary | 328 x 73 | 16, 136 |  |  |  | 0 | 12 |  |
 | › › Products Card | 158 x 73 | 0, 0 | 12 | #FFFFFF | 1 #D1D1D1 | 12/16/12/16 | 2 |  |
 | › › Last 7 Days Card | 158 x 73 | 170, 0 | 12 | #FFFFFF | 1 #D1D1D1 | 12/16/12/16 | 2 |  |
 | › Low Stock Card (whole card taps) | 328 x 83 | 16, 223 | 12 | #E0E0E0 | 1.5 #8C8C8C | 16/16/16/16 | 12 |  |
 | › › Text | 261 x 48 | 18, 18 |  |  |  | 0 | 8 |  |
-| › › icon/chevron | 20 x 20 | 291, 32 |  |  |  |  |  |  |
+| › › icon/chevron-right | 20 x 20 | 291, 32 |  |  |  |  |  |  |
 | › Quick Actions | 328 x 61 | 16, 320 |  |  |  | 0 | 12 |  |
 | › › Stock In Button | 158 x 61 | 0, 0 | 12 | #FFFFFF | 1.5 #595959 | 12/12/12/12 | 12 |  |
 | › › Stock Out Button | 158 x 61 | 170, 0 | 12 | #FFFFFF | 1.5 #595959 | 12/12/12/12 | 12 |  |
 | › Adjust Link | 328 x 48 | 16, 395 |  |  |  | 0 | 8 |  |
-| › › icon/adjust | 20 x 20 | 0, 14 |  |  |  |  |  |  |
+| › › icon/sliders-horizontal | 20 x 20 | 0, 14 |  |  |  |  |  |  |
 | › › Label | 128 x 18 | 28, 15 |  |  |  |  |  | 14 Semi Bold #262626 |
 | › › Hint | 86 x 16 | 164, 16 |  |  |  |  |  | 12 Regular #666666 |
 | › Recent Header | 328 x 19 | 16, 457 |  |  |  | 0 | push apart |  |
@@ -477,19 +489,17 @@ Background #F7F7F7
 | › Search | 328 x 52 | 16, 182 | 12 | #FFFFFF | 1 #D1D1D1 | 0/2/0/16 | 12 |  |
 | › › icon/search | 20 x 20 | 17, 16 |  |  |  |  |  |  |
 | › › Placeholder | 203 x 17 | 49, 18 |  |  |  |  |  | 14 Regular #666666 |
-| › › Divider | 1 x 24 | 264, 14 |  | #D9D9D9 |  |  |  |  |
-| › › Scan Button | 48 x 48 | 277, 2 |  |  |  | 0 |  |  |
 | › Summary | 328 x 73 | 16, 248 |  |  |  | 0 | 12 |  |
 | › › Products Card | 158 x 73 | 0, 0 | 12 | #FFFFFF | 1 #D1D1D1 | 12/16/12/16 | 2 |  |
 | › › Last 7 Days Card | 158 x 73 | 170, 0 | 12 | #FFFFFF | 1 #D1D1D1 | 12/16/12/16 | 2 |  |
 | › Low Stock Card (whole card taps) | 328 x 83 | 16, 335 | 12 | #E0E0E0 | 1.5 #8C8C8C | 16/16/16/16 | 12 |  |
 | › › Text | 261 x 48 | 18, 18 |  |  |  | 0 | 8 |  |
-| › › icon/chevron | 20 x 20 | 291, 32 |  |  |  |  |  |  |
+| › › icon/chevron-right | 20 x 20 | 291, 32 |  |  |  |  |  |  |
 | › Quick Actions | 328 x 61 | 16, 432 |  |  |  | 0 | 12 |  |
 | › › Stock In Button | 158 x 61 | 0, 0 | 12 | #FFFFFF | 1.5 #595959 | 12/12/12/12 | 12 |  |
 | › › Stock Out Button | 158 x 61 | 170, 0 | 12 | #FFFFFF | 1.5 #595959 | 12/12/12/12 | 12 |  |
 | › Adjust Link | 328 x 48 | 16, 507 |  |  |  | 0 | 8 |  |
-| › › icon/adjust | 20 x 20 | 0, 14 |  |  |  |  |  |  |
+| › › icon/sliders-horizontal | 20 x 20 | 0, 14 |  |  |  |  |  |  |
 | › › Label | 128 x 18 | 28, 15 |  |  |  |  |  | 14 Semi Bold #262626 |
 | › › Hint | 86 x 16 | 164, 16 |  |  |  |  |  | 12 Regular #666666 |
 | › Recent Header | 328 x 19 | 16, 569 |  |  |  | 0 | push apart |  |
@@ -506,7 +516,7 @@ Background #F7F7F7
 
 | Part | Size | x, y | Radius | Fill | Border | Padding | Gap | Text |
 |---|---|---|---|---|---|---|---|---|
-| Content | 360 x 800 | 0, 50 |  |  |  | 8/16/126/16 | 14 |  |
+| Content | 360 x 846 | 0, 50 |  |  |  | 8/16/126/16 | 14 |  |
 | › Header | 328 x 48 | 16, 8 |  |  |  | 0 | 12 |  |
 | › › Greeting | 158 x 47 | 0, 1 |  |  |  | 0 | 2 |  |
 | › › Sync Status | 98 x 33 | 170, 8 | 999 | #FFFFFF | 1 #D1D1D1 | 8/12/8/12 | 8 |  |
@@ -514,8 +524,6 @@ Background #F7F7F7
 | › Search | 328 x 52 | 16, 70 | 12 | #FFFFFF | 1 #D1D1D1 | 0/2/0/16 | 12 |  |
 | › › icon/search | 20 x 20 | 17, 16 |  |  |  |  |  |  |
 | › › Placeholder | 203 x 17 | 49, 18 |  |  |  |  |  | 14 Regular #666666 |
-| › › Divider | 1 x 24 | 264, 14 |  | #D9D9D9 |  |  |  |  |
-| › › Scan Button | 48 x 48 | 277, 2 |  |  |  | 0 |  |  |
 | › Summary | 328 x 73 | 16, 136 |  |  |  | 0 | 12 |  |
 | › › Skeleton card | 158 x 73 | 0, 0 | 12 | #E6E6E6 |  |  |  |  |
 | › › Skeleton card | 158 x 73 | 170, 0 | 12 | #E6E6E6 |  |  |  |  |
@@ -524,16 +532,19 @@ Background #F7F7F7
 | › › Stock In Button | 158 x 61 | 0, 0 | 12 | #FFFFFF | 1.5 #595959 | 12/12/12/12 | 12 |  |
 | › › Stock Out Button | 158 x 61 | 170, 0 | 12 | #FFFFFF | 1.5 #595959 | 12/12/12/12 | 12 |  |
 | › Adjust Link | 328 x 48 | 16, 395 |  |  |  | 0 | 8 |  |
-| › › icon/adjust | 20 x 20 | 0, 14 |  |  |  |  |  |  |
+| › › icon/sliders-horizontal | 20 x 20 | 0, 14 |  |  |  |  |  |  |
 | › › Label | 128 x 18 | 28, 15 |  |  |  |  |  | 14 Semi Bold #262626 |
 | › › Hint | 86 x 16 | 164, 16 |  |  |  |  |  | 12 Regular #666666 |
-| › Recent Header | 328 x 19 | 16, 457 |  |  |  | 0 | push apart |  |
+| › Stock buttons note | 328 x 32 | 16, 457 |  |  |  |  |  | 12 Regular #666666 |
+| › Recent Header | 328 x 19 | 16, 503 |  |  |  | 0 | push apart |  |
 | › › Title | 151 x 19 | 0, 0 |  |  |  |  |  | 16 Bold #1F1F1F |
 | › › See All Link | 64 x 48 | 264, -14 |  |  |  | 0 |  |  |
-| › Movement List | 328 x 184 | 16, 490 |  |  |  | 0 | 8 |  |
+| › Movement List | 328 x 184 | 16, 536 |  |  |  | 0 | 8 |  |
 | › › Skeleton row | 328 x 56 | 0, 0 | 10 | #FFFFFF | 1 #E6E6E6 | 12/12/12/12 | 12 |  |
 | › › Skeleton row | 328 x 56 | 0, 64 | 10 | #FFFFFF | 1 #E6E6E6 | 12/12/12/12 | 12 |  |
 | › › Skeleton row | 328 x 56 | 0, 128 | 10 | #FFFFFF | 1 #E6E6E6 | 12/12/12/12 | 12 |  |
+
+Stock In, Stock Out and Adjust Link are at 35% opacity (disabled).
 
 ### [11 Add Product](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=7-55)
 
@@ -543,10 +554,10 @@ Background #F7F7F7
 |---|---|---|---|---|---|---|---|---|
 | Top Bar | 360 x 64 | 0, 50 |  |  |  | 8/16/8/8 | 8 |  |
 | › Back | 48 x 48 | 8, 8 |  |  |  | 0 |  |  |
-| › › icon/back | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/chevron-left | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | › Title | 224 x 29 | 64, 18 |  |  |  |  |  | 22 Bold #1F1F1F |
 | › Sync Icon (C) | 48 x 48 | 296, 8 |  |  |  |  |  |  |
-| Form | 360 x 928 | 0, 114 |  |  |  | 12/16/110/16 | 16 |  |
+| Form | 360 x 927 | 0, 114 |  |  |  | 12/16/110/16 | 16 |  |
 | › Section: Basic info | 328 x 200 | 16, 12 |  |  |  | 0 | 12 |  |
 | › › Section Title | 72 x 19 | 0, 0 |  |  |  |  |  | 15 Bold #1A1A1A |
 | › › Form Field (C) | 328 x 78 | 0, 31 |  |  |  | 0 | 8 |  |
@@ -559,6 +570,9 @@ Background #F7F7F7
 | › › Price Header | 328 x 36 | 0, 0 |  |  |  | 0 | push apart |  |
 | › › Prices | 328 x 78 | 0, 48 |  |  |  | 0 | 12 |  |
 | › › Price Hint | 328 x 32 | 0, 138 |  |  |  |  |  | 12 Regular #666666 |
+| › Section: Barcode (optional) | 328 x 133 | 16, 684 |  |  |  | 0 | 12 |  |
+| › › Section Title | 137 x 19 | 0, 0 |  |  |  |  |  | 15 Bold #1A1A1A |
+| › › Form Field (C) | 328 x 102 | 0, 31 |  |  |  | 0 | 8 |  |
 | Footer | 360 x 94 | 0, 706 |  | #FFFFFF | top 1 #D1D1D1 | 12/16/28/16 |  |  |
 | › Primary Button (C) | 328 x 53 | 16, 13 | 12 | #333333 |  | 16/16/16/16 |  |  |
 
@@ -570,7 +584,7 @@ Background #F7F7F7
 |---|---|---|---|---|---|---|---|---|
 | Top Bar | 360 x 48 | 0, 49 |  |  |  | 0/8/0/8 | 4 |  |
 | › Back | 48 x 48 | 8, 0 |  |  |  | 0 |  |  |
-| › › icon/back | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/chevron-left | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | › Title | 148 x 29 | 60, 10 |  |  |  |  |  | 22 Bold #1A1A1A |
 | › Sync Icon (C) | 48 x 48 | 212, 0 |  |  |  |  |  |  |
 | › Edit (48dp tap area) | 88 x 48 | 264, 0 |  |  |  | 0 |  |  |
@@ -597,11 +611,27 @@ Background #F7F7F7
 | › › History Row (C) | 294 x 61 | 17, 125 |  |  | 0 #E0E0E0 | 12/0/12/0 | 12 |  |
 | Footer | 360 x 93 | 0, 707 |  | #FFFFFF | top 1 #D1D1D1 | 12/16/24/16 | 12 |  |
 | › Stock in Button | 160 x 56 | 16, 13 | 12 | #FFFFFF | 1.5 #595959 | 16/16/16/16 | 8 |  |
-| › › icon | 20 x 20 | 34, 18 |  |  |  |  |  |  |
+| › › icon/download | 20 x 20 | 34, 18 |  |  |  |  |  |  |
 | › › Label | 63 x 21 | 62, 18 |  |  |  |  |  | 16 Semi Bold #1A1A1A |
 | › Stock out Button | 157 x 53 | 188, 13 | 12 | #333333 |  | 16/16/16/16 | 8 |  |
-| › › icon | 20 x 20 | 27, 17 |  |  |  |  |  |  |
+| › › icon/upload | 20 x 20 | 27, 17 |  |  |  |  |  |  |
 | › › Label | 74 x 21 | 55, 16 |  |  |  |  |  | 16 Semi Bold #FFFFFF |
+
+### [12b Product Detail — first sync](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=153-9461)
+
+Background #F7F7F7. Same as 12 Product Detail, except:
+
+| Part | Size | x, y | Radius | Fill | Border | Padding | Gap | Text |
+|---|---|---|---|---|---|---|---|---|
+| Body | 360 x 851 | 0, 97 |  |  |  | 8/16/109/16 | 16 |  |
+| › Stock Card | 328 x 122 | 16, 90 | 16 | #FFFFFF | 1.5 #595959 | 16/16/16/16 | 8 |  |
+| › › Stock block (instead of the number) | 96 x 32 |  | 6 | #E6E6E6 |  |  |  |  |
+| › Stock buttons note | 328 x 32 | 16, 228 |  |  |  |  |  | 12 Regular #666666 |
+| › Details (no Total cost row) | 328 x 202 | 16, 276 | 16 | #FFFFFF | 1 #D1D1D1 | 4/16/4/16 | 0 |  |
+| › History Header | 328 x 48 | 16, 494 |  |  |  | 0 | push apart |  |
+| › History List (3 skeleton rows, as in 10d) | 328 x 184 | 16, 558 |  |  |  | 0 | 8 |  |
+
+No status badge. Stock in and Stock out are at 35% opacity (disabled).
 
 ### [13 Edit Product](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=42-333)
 
@@ -611,10 +641,10 @@ Background #F7F7F7
 |---|---|---|---|---|---|---|---|---|
 | Top Bar | 360 x 64 | 0, 50 |  |  |  | 8/16/8/8 | 8 |  |
 | › Back | 48 x 48 | 8, 8 |  |  |  | 0 |  |  |
-| › › icon/back | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/chevron-left | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | › Title | 224 x 29 | 64, 18 |  |  |  |  |  | 22 Bold #1F1F1F |
 | › Sync Icon (C) | 48 x 48 | 296, 8 |  |  |  |  |  |  |
-| Form | 360 x 1141 | 0, 114 |  |  |  | 12/16/110/16 | 16 |  |
+| Form | 360 x 1140 | 0, 114 |  |  |  | 12/16/110/16 | 16 |  |
 | › Section: Basic info | 328 x 200 | 16, 12 |  |  |  | 0 | 12 |  |
 | › › Section Title | 72 x 19 | 0, 0 |  |  |  |  |  | 15 Bold #1A1A1A |
 | › › Form Field (C) | 328 x 78 | 0, 31 |  |  |  | 0 | 8 |  |
@@ -628,16 +658,32 @@ Background #F7F7F7
 | › › Price Header | 328 x 36 | 0, 0 |  |  |  | 0 | push apart |  |
 | › › Prices | 328 x 78 | 0, 48 |  |  |  | 0 | 12 |  |
 | › › Price Hint | 328 x 32 | 0, 138 |  |  |  |  |  | 12 Regular #666666 |
-| › Archive Product | 328 x 56 | 16, 839 | 12 |  | 1.5 #262626 | 16/0/16/0 | 8 |  |
+| › Section: Barcode (optional) | 328 x 133 | 16, 689 |  |  |  | 0 | 12 |  |
+| › › Section Title | 137 x 19 | 0, 0 |  |  |  |  |  | 15 Bold #1A1A1A |
+| › › Form Field (C) | 328 x 102 | 0, 31 |  |  |  | 0 | 8 |  |
+| › Archive Product | 328 x 56 | 16, 838 | 12 |  | 1.5 #262626 | 16/0/16/0 | 8 |  |
 | › › icon/archive | 20 x 20 | 88, 18 |  |  |  |  |  |  |
 | › › Label | 124 x 21 | 116, 18 |  |  |  |  |  | 16 Semi Bold #1A1A1A |
-| › Archive Note | 328 x 16 | 16, 911 |  |  |  |  |  | 12 Regular #666666 |
-| › Delete Product | 328 x 56 | 16, 943 | 12 |  | 1.5 #262626 | 16/0/16/0 | 8 |  |
-| › › icon/delete | 20 x 20 | 92, 18 |  |  |  |  |  |  |
+| › Archive Note | 328 x 16 | 16, 910 |  |  |  |  |  | 12 Regular #666666 |
+| › Delete Product | 328 x 56 | 16, 942 | 12 |  | 1.5 #262626 | 16/0/16/0 | 8 |  |
+| › › icon/trash-2 | 20 x 20 | 92, 18 |  |  |  |  |  |  |
 | › › Label | 116 x 21 | 120, 18 |  |  |  |  |  | 16 Semi Bold #1A1A1A |
-| › Delete Note | 328 x 16 | 16, 1015 |  |  |  |  |  | 12 Regular #666666 |
+| › Delete Note | 328 x 16 | 16, 1014 |  |  |  |  |  | 12 Regular #666666 |
 | Footer | 360 x 94 | 0, 706 |  | #FFFFFF | top 1 #D1D1D1 | 12/16/28/16 |  |  |
 | › Primary Button (C) | 328 x 53 | 16, 13 | 12 | #333333 |  | 16/16/16/16 |  |  |
+
+### [13b Edit Product — first sync](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=153-9562)
+
+Background #F7F7F7. Same as 13 Edit Product, except:
+
+| Part | Size | x, y | Radius | Fill | Border | Padding | Gap | Text |
+|---|---|---|---|---|---|---|---|---|
+| Form | 360 x 1156 | 0, 114 |  |  |  | 12/16/110/16 | 16 |  |
+| › › › Current stock input | 158 x 53 | 0, 25 | 10 | #FFFFFF | border at 35% |  |  |  |
+| › › › › Stock block (instead of the number) | 47 x 19 | 17, 17 | 6 | #E6E6E6 |  |  |  |  |
+| › › Stock Note | 328 x 32 | 0, 122 |  |  |  |  |  | 12 Regular #666666 |
+
+The "Current stock" label, and the Unit label, value, arrow and border, are at 35% opacity (disabled). Everything below the note moves down 16.
 
 ## 3 · Stock In / Out (bottom sheet)
 
@@ -657,7 +703,6 @@ Background #F7F7F7
 | › Search | 328 x 52 | 16, 92 | 12 | #FFFFFF | 1 #D1D1D1 | 0/2/0/16 | 12 |  |
 | › › icon/search | 20 x 20 | 17, 16 |  |  |  |  |  |  |
 | › › Placeholder | 216 x 19 | 49, 17 |  |  |  |  |  | 15 Regular #666666 |
-| › › Scan Button | 48 x 48 | 277, 2 |  |  |  | 0 |  |  |
 | › Group Label | 45 x 17 | 16, 160 |  |  |  |  |  | 13 Semi Bold #666666 |
 | › Product List | 328 x 276 | 16, 193 |  |  |  | 0 | 0 |  |
 | › › Product Pick Row (C) | 328 x 69 | 0, 0 |  |  | bottom 1 #E6E6E6 | 12/4/12/4 | 12 |  |
@@ -714,8 +759,6 @@ Background #F7F7F7
 | › Search | 328 x 52 | 16, 72 | 12 | #FFFFFF | 1 #D1D1D1 | 0/2/0/16 | 12 |  |
 | › › icon/search | 20 x 20 | 17, 16 |  |  |  |  |  |  |
 | › › Placeholder | 203 x 17 | 49, 18 |  |  |  |  |  | 14 Regular #666666 |
-| › › Divider | 1 x 24 | 264, 14 |  | #D9D9D9 |  |  |  |  |
-| › › Scan Button | 48 x 48 | 277, 2 |  |  |  | 0 |  |  |
 | › Filter Chips | 328 x 40 | 16, 140 |  |  |  | 0 | 8 |  |
 | › › Chip All 248 | 73 x 40 | 0, 0 | 999 | #262626 |  | 0/16/0/16 |  |  |
 | › › Chip Running low 3 | 116 x 40 | 81, 0 | 999 | #FFFFFF | 1 #BFBFBF | 0/16/0/16 |  |  |
@@ -763,8 +806,6 @@ Background #F7F7F7
 | › Search | 328 x 52 | 16, 72 | 12 | #FFFFFF | 1 #D1D1D1 | 0/2/0/16 | 12 |  |
 | › › icon/search | 20 x 20 | 17, 16 |  |  |  |  |  |  |
 | › › Placeholder | 203 x 17 | 49, 18 |  |  |  |  |  | 14 Regular #666666 |
-| › › Divider | 1 x 24 | 264, 14 |  | #D9D9D9 |  |  |  |  |
-| › › Scan Button | 48 x 48 | 277, 2 |  |  |  | 0 |  |  |
 | › Filter Chips | 328 x 40 | 16, 140 |  |  |  | 0 | 8 |  |
 | › › Chip All 248 | 75 x 40 | 0, 0 | 999 | #FFFFFF | 1 #999999 | 0/16/0/16 |  |  |
 | › › Chip Running low 3 | 114 x 40 | 83, 0 | 999 | #262626 |  | 0/16/0/16 |  |  |
@@ -790,8 +831,6 @@ Background #F7F7F7
 | › Search | 328 x 52 | 16, 72 | 12 | #FFFFFF | 1 #D1D1D1 | 0/2/0/16 | 12 |  |
 | › › icon/search | 20 x 20 | 17, 16 |  |  |  |  |  |  |
 | › › Placeholder | 203 x 17 | 49, 18 |  |  |  |  |  | 14 Regular #666666 |
-| › › Divider | 1 x 24 | 264, 14 |  | #D9D9D9 |  |  |  |  |
-| › › Scan Button | 48 x 48 | 277, 2 |  |  |  | 0 |  |  |
 | › Filter Chips | 328 x 40 | 16, 140 |  |  |  | 0 | 8 |  |
 | › › Chip All 248 | 75 x 40 | 0, 0 | 999 | #FFFFFF | 1 #999999 | 0/16/0/16 |  |  |
 | › › Chip Running low 3 | 116 x 40 | 83, 0 | 999 | #FFFFFF | 1 #BFBFBF | 0/16/0/16 |  |  |
@@ -801,6 +840,39 @@ Background #F7F7F7
 | › Product List | 328 x 156 | 16, 196 |  |  |  | 0 | 8 |  |
 | › › Product List Row (C) | 328 x 74 | 0, 0 | 12 | #FFFFFF | 1 #D1D1D1 | 12/12/12/12 | 12 |  |
 | › › Product List Row (C) | 328 x 74 | 0, 82 | 12 | #FFFFFF | 1 #D1D1D1 | 12/12/12/12 | 12 |  |
+
+### [15f Products — first sync, downloading](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=147-2428)
+
+Background #F7F7F7. Same as 15 Products, with this card between the chips and the list.
+
+| Part | Size | x, y | Radius | Fill | Border | Padding | Gap | Text |
+|---|---|---|---|---|---|---|---|---|
+| Content | 360 x 1103 | 0, 50 |  |  |  | 8/16/126/16 | 16 |  |
+| › First sync card | 328 x 117 | 16, 196 | 12 | #FFFFFF | 1 #D1D1D1 | 16/16/16/16 | 12 |  |
+| › › Title row | 294 x 19 | 17, 17 |  |  |  | 0 | 8 | 15 Semi Bold, percentage 15 Bold, #1A1A1A |
+| › › Progress bar | 294 x 8 | 17, 48 | 999 | #E6E6E6, filled part #333333 |  |  |  |  |
+| › › Hint | 294 x 32 | 17, 68 |  |  |  |  |  | 12 Regular #666666 |
+| › Product List | 328 x 648 | 16, 329 |  |  |  | 0 | 8 |  |
+| › › Stock block (in each row) | hugs the quantity |  | 6 | #E6E6E6 |  |  |  | hidden |
+
+### [15g Products — first sync, paused](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=147-2557)
+
+Background #F7F7F7. Same as 15 Products, with this card between the chips and the list.
+
+| Part | Size | x, y | Radius | Fill | Border | Padding | Gap | Text |
+|---|---|---|---|---|---|---|---|---|
+| Content | 360 x 1163 | 0, 50 |  |  |  | 8/16/126/16 | 16 |  |
+| › First sync card | 328 x 177 | 16, 196 | 12 | #FFFFFF | 1 #D1D1D1 | 16/16/16/16 | 12 |  |
+| › › Title row | 294 x 19 | 17, 17 |  |  |  | 0 | 8 | 15 Semi Bold, percentage 15 Bold, #1A1A1A |
+| › › Progress bar | 294 x 8 | 17, 48 | 999 | #E6E6E6, filled part #333333 |  |  |  |  |
+| › › Hint | 294 x 32 | 17, 68 |  |  |  |  |  | 12 Regular #666666 |
+| › › Try again | 294 x 48 | 17, 112 | 12 |  | 1.5 #262626 |  |  | 16 Semi Bold #1A1A1A |
+| › Product List | 328 x 648 | 16, 389 |  |  |  | 0 | 8 |  |
+| › › Stock block (in each row) | hugs the quantity |  | 6 | #E6E6E6 |  |  |  | hidden |
+
+### [15h Products — first sync, done](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=147-2691)
+
+Same as 15 Products, plus Toast (C) 328 x 52 at 16, 622.
 
 ### [16 History](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=57-616)
 
@@ -819,8 +891,6 @@ Background #F7F7F7
 | › Search | 328 x 52 | 16, 136 | 12 | #FFFFFF | 1 #D1D1D1 | 0/2/0/16 | 12 |  |
 | › › icon/search | 20 x 20 | 17, 16 |  |  |  |  |  |  |
 | › › Placeholder | 203 x 17 | 49, 18 |  |  |  |  |  | 14 Regular #666666 |
-| › › Divider | 1 x 24 | 264, 14 |  | #D9D9D9 |  |  |  |  |
-| › › Scan Button | 48 x 48 | 277, 2 |  |  |  | 0 |  |  |
 | › Filter Chips | 328 x 40 | 16, 204 |  |  |  | 0 | 8 |  |
 | › › Chip All | 47 x 40 | 0, 0 | 999 | #262626 |  | 0/16/0/16 |  |  |
 | › › Chip In | 45 x 40 | 55, 0 | 999 | #FFFFFF | 1 #BFBFBF | 0/16/0/16 |  |  |
@@ -877,8 +947,6 @@ Background #F7F7F7
 | › Search | 328 x 52 | 16, 136 | 12 | #FFFFFF | 1 #D1D1D1 | 0/2/0/16 | 12 |  |
 | › › icon/search | 20 x 20 | 17, 16 |  |  |  |  |  |  |
 | › › Placeholder | 203 x 17 | 49, 18 |  |  |  |  |  | 14 Regular #666666 |
-| › › Divider | 1 x 24 | 264, 14 |  | #D9D9D9 |  |  |  |  |
-| › › Scan Button | 48 x 48 | 277, 2 |  |  |  | 0 |  |  |
 | › Filter Chips | 328 x 40 | 16, 204 |  |  |  | 0 | 8 |  |
 | › › Chip Product (tap ✕ to clear) | 129 x 40 | 0, 0 | 999 | #262626 |  | 0/16/0/16 |  |  |
 | › › Chip All | 49 x 40 | 137, 0 | 999 | #FFFFFF | 1 #999999 | 0/16/0/16 |  |  |
@@ -900,10 +968,10 @@ Background #F7F7F7
 |---|---|---|---|---|---|---|---|---|
 | Top Bar | 360 x 48 | 0, 49 |  |  |  | 0/8/0/8 | 4 |  |
 | › Back | 48 x 48 | 8, 0 |  |  |  | 0 |  |  |
-| › › icon/back | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/chevron-left | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | › Title | 240 x 29 | 60, 10 |  |  |  |  |  | 22 Bold #1A1A1A |
 | › Sync Icon (C) | 48 x 48 | 304, 0 |  |  |  |  |  |  |
-| Body | 360 x 686 | 0, 97 |  |  |  | 8/16/24/16 | 16 |  |
+| Body | 360 x 566 | 0, 97 |  |  |  | 8/16/24/16 | 16 |  |
 | › Summary | 328 x 158 | 16, 8 | 16 | #FFFFFF | 1.5 #595959 | 24/16/24/16 | 8 |  |
 | › › Type | 38 x 25 | 145, 26 | 8 | #EBEBEB |  | 4/12/4/12 |  |  |
 | › › Change | 143 x 47 | 93, 59 |  |  |  |  |  | 36 Bold #1A1A1A |
@@ -917,10 +985,6 @@ Background #F7F7F7
 | › › Row Note | 294 x 48 | 17, 101 |  |  | bottom 1 #E6E6E6 | 0 | push apart |  |
 | › › Row Recorded on | 294 x 48 | 17, 149 |  |  | bottom 1 #E6E6E6 | 0 | push apart |  |
 | › › Row Sync | 294 x 48 | 17, 197 |  |  |  | 0 | push apart |  |
-| › Undo Button | 328 x 56 | 16, 558 | 12 |  | 1.5 #262626 | 16/16/16/16 | 8 |  |
-| › › icon/undo | 20 x 20 | 82, 18 |  |  |  |  |  |  |
-| › › Label | 136 x 21 | 110, 18 |  |  |  |  |  | 16 Semi Bold #1A1A1A |
-| › Undo Note | 328 x 32 | 16, 630 |  |  |  |  |  | 12 Regular #666666 |
 
 ### [18 More (settings)](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=59-680)
 
@@ -945,10 +1009,16 @@ Background #F7F7F7
 | › Group: Data & sync | 328 x 83 | 16, 496 |  |  |  | 0 | 8 |  |
 | › › Group Title | 76 x 17 | 0, 0 |  |  |  |  |  | 13 Bold #666666 |
 | › › Card | 328 x 58 | 0, 25 | 16 | #FFFFFF | 1 #D1D1D1 | 0 | 0 |  |
+| › Group: Help & about | 328 x 251 | 16, 599 |  |  |  | 0 | 8 |  |
+| › › Group Title | 81 x 17 | 0, 0 |  |  |  |  |  | 13 Bold #666666 |
+| › › Card | 328 x 226 | 0, 25 | 16 | #FFFFFF | 1 #D1D1D1 | 0 | 0 |  |
 | › Log Out Button | 328 x 56 | 16, 870 | 12 |  | 1.5 #262626 | 16/16/16/16 | 8 |  |
 | › › icon/log-out | 20 x 20 | 121, 18 |  |  |  |  |  |  |
 | › › Label | 59 x 21 | 149, 18 |  |  |  |  |  | 16 Semi Bold #1A1A1A |
 | › Log Out Note | 328 x 32 | 16, 946 |  |  |  |  |  | 12 Regular #666666 |
+| › Group: Delete | 328 x 139 | 16, 998 |  |  |  | 0 | 8 |  |
+| › › Group Title | 42 x 17 | 0, 0 |  |  |  |  |  | 13 Bold #666666 |
+| › › Card | 328 x 114 | 0, 25 | 16 | #FFFFFF | 1 #D1D1D1 | 0 | 0 |  |
 
 ## 4b · Pop-ups (dialogs)
 
@@ -970,15 +1040,6 @@ Background #F7F7F7
 | Scrim | 360 x 800 | 0, 0 |  | #000000 45% |  |  |  |  |
 | Dialog (C) | 312 x 199 | 24, 301 | 20 | #FFFFFF |  | 24/24/24/24 | 12 |  |
 
-### [D3 Undo this change?](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=72-995)
-
-Background #F7F7F7
-
-| Part | Size | x, y | Radius | Fill | Border | Padding | Gap | Text |
-|---|---|---|---|---|---|---|---|---|
-| Scrim | 360 x 800 | 0, 0 |  | #000000 45% |  |  |  |  |
-| Dialog (C) | 312 x 218 | 24, 291 | 20 | #FFFFFF |  | 24/24/24/24 | 12 |  |
-
 ### [D4 Log out — unsynced changes](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=72-1052)
 
 Background #F7F7F7
@@ -987,6 +1048,15 @@ Background #F7F7F7
 |---|---|---|---|---|---|---|---|---|
 | Scrim | 360 x 800 | 0, 0 |  | #000000 45% |  |  |  |  |
 | Dialog / Stacked (C) | 312 x 330 | 24, 235 | 20 | #FFFFFF |  | 24/24/24/24 | 12 |  |
+
+### [D6 Change unit?](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=150-2790)
+
+Background #F7F7F7
+
+| Part | Size | x, y | Radius | Fill | Border | Padding | Gap | Text |
+|---|---|---|---|---|---|---|---|---|
+| Scrim | 360 x 800 | 0, 0 |  | #000000 45% |  |  |  |  |
+| Dialog (C) | 312 x 218 | 24, 291 | 20 | #FFFFFF |  | 24/24/24/24 | 12 |  |
 
 ## 4c · Pickers (bottom sheets)
 
@@ -1048,6 +1118,34 @@ Background #F7F7F7
 | › Hint | 234 x 16 | 16, 419 |  |  |  |  |  | 12 Regular #666666 |
 | › Apply (C) | 328 x 53 | 16, 443 | 12 | #333333 |  | 16/16/16/16 |  |  |
 
+### [P4 Unit (sheet)](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=149-2637)
+
+| Part | Size | x, y | Radius | Fill | Border | Padding | Gap | Text |
+|---|---|---|---|---|---|---|---|---|
+| Scrim | 360 x 800 | 0, 0 |  | #000000 45% |  |  |  |  |
+| Bottom Sheet | 360 x 728 | 0, 72 | 24/24/0/0 | #FFFFFF |  | 12/16/32/16 | 8 |  |
+| › Handle Row | 328 x 4 | 16, 12 |  |  |  | 0 |  |  |
+| › Header | 328 x 48 | 16, 24 |  |  |  | 0 | 0 |  |
+| › › Title | 280 x 29 | 0, 10 |  |  |  |  |  | 22 Bold #1A1A1A |
+| › › Close | 48 x 48 | 280, 0 |  |  |  | 0 |  |  |
+| › Unit list | 328 x 560 | 16, 80 |  |  |  | 0 | 0 |  |
+| › › Option (C), ten rows | 328 x 56 | 0, 0 |  |  |  | 0/4/0/4 | 12 |  |
+| › Own unit link | 142 x 48 | 16, 648 |  |  |  | 0 |  | 14 Semi Bold #404040 |
+
+### [P4b Your own unit (sheet)](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=149-2780)
+
+| Part | Size | x, y | Radius | Fill | Border | Padding | Gap | Text |
+|---|---|---|---|---|---|---|---|---|
+| Scrim | 360 x 800 | 0, 0 |  | #000000 45% |  |  |  |  |
+| Bottom Sheet | 360 x 307 | 0, 493 | 24/24/0/0 | #FFFFFF |  | 12/16/32/16 | 12 |  |
+| › Handle Row | 328 x 4 | 16, 12 |  |  |  | 0 |  |  |
+| › Header | 328 x 48 | 16, 28 |  |  |  | 0 | 0 |  |
+| › › Title | 280 x 29 | 0, 10 |  |  |  |  |  | 22 Bold #1A1A1A |
+| › › Close | 48 x 48 | 280, 0 |  |  |  | 0 |  |  |
+| › Form Field (C) | 328 x 78 | 16, 88 |  |  |  | 0 | 8 |  |
+| › Hint | 328 x 32 | 16, 178 |  |  |  |  |  | 12 Regular #666666 |
+| › Use this unit (C) | 328 x 53 | 16, 222 | 12 | #333333 |  | 16/16/16/16 |  |  |
+
 ## 4d · More screens (Shop, Categories, Sync)
 
 ### [M1 Shop details](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=80-1357)
@@ -1058,7 +1156,7 @@ Background #F7F7F7
 |---|---|---|---|---|---|---|---|---|
 | Top Bar | 360 x 64 | 0, 50 |  |  |  | 8/16/8/8 | 8 |  |
 | › Back | 48 x 48 | 8, 8 |  |  |  | 0 |  |  |
-| › › icon/back | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/chevron-left | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | › Title | 224 x 29 | 64, 18 |  |  |  |  |  | 22 Bold #1F1F1F |
 | › Sync Icon (C) | 48 x 48 | 296, 8 |  |  |  |  |  |  |
 | Content | 360 x 471 | 0, 114 |  |  |  | 8/16/110/16 | 16 |  |
@@ -1083,11 +1181,11 @@ Background #F7F7F7
 |---|---|---|---|---|---|---|---|---|
 | Top Bar | 360 x 64 | 0, 50 |  |  |  | 8/16/8/8 | 8 |  |
 | › Back | 48 x 48 | 8, 8 |  |  |  | 0 |  |  |
-| › › icon/back | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/chevron-left | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | › Title | 224 x 29 | 64, 18 |  |  |  |  |  | 22 Bold #1F1F1F |
 | › Sync Icon (C) | 48 x 48 | 296, 8 |  |  |  |  |  |  |
 | Content | 360 x 506 | 0, 114 |  |  |  | 8/16/32/16 | 16 |  |
-| › ＋ Add category Button | 328 x 48 | 16, 8 | 12 |  | 1.5 #262626 | 0/16/0/16 |  |  |
+| › Add category Button (icon/plus 20, gap 8) | 328 x 48 | 16, 8 | 12 |  | 1.5 #262626 | 0/16/0/16 |  |  |
 | › › Label | 120 x 21 | 104, 14 |  |  |  |  |  | 16 Semi Bold #1A1A1A |
 | › Category List | 328 x 354 | 16, 72 | 16 | #FFFFFF | 1 #D9D9D9 | 8/16/8/16 | 0 |  |
 | › › Row: Drinks (C) | 294 x 56 | 17, 9 |  |  | bottom 1 #E6E6E6 | 0/12/0/16 | 8 |  |
@@ -1130,9 +1228,9 @@ Background #F7F7F7
 |---|---|---|---|---|---|---|---|---|
 | Top Bar | 360 x 64 | 0, 50 |  |  |  | 8/16/8/8 | 8 |  |
 | › Back | 48 x 48 | 8, 8 |  |  |  | 0 |  |  |
-| › › icon/back | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/chevron-left | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | › Title | 280 x 29 | 64, 18 |  |  |  |  |  | 22 Bold #1F1F1F |
-| Content | 360 x 612 | 0, 114 |  |  |  | 8/16/32/16 | 16 |  |
+| Content | 360 x 923 | 0, 114 |  |  |  | 8/16/32/16 | 16 |  |
 | › Status Card | 328 x 179 | 16, 8 | 16 | #FFFFFF | 1 #D9D9D9 | 16/16/16/16 | 4 |  |
 | › › Status | 294 x 29 | 17, 17 |  |  |  |  |  | 22 Bold #1A1A1A |
 | › › Last Sync | 294 x 19 | 17, 50 |  |  |  |  |  | 15 Regular #666666 |
@@ -1141,16 +1239,26 @@ Background #F7F7F7
 | › Conflict Header | 328 x 23 | 16, 203 |  |  |  | 0 | 0 |  |
 | › › Title | 290 x 23 | 0, 0 |  |  |  |  |  | 18 Bold #1A1A1A |
 | › › Count | 38 x 17 | 290, 3 |  |  |  |  |  | 13 Semi Bold #262626 |
-| › Conflict Hint | 328 x 32 | 16, 242 |  |  |  |  |  | 12 Regular #666666 |
-| › Entry: Cooking oil 1L · Selling pr | 328 x 139 | 16, 290 | 16 | #FFFFFF | 1 #D9D9D9 | 16/16/8/16 | 4 |  |
+| › Conflict Hint | 328 x 48 | 16, 242 |  |  |  |  |  | 12 Regular #666666 |
+| › Entry: Cooking oil 1L · Selling pr | 328 x 139 | 16, 306 | 16 | #FFFFFF | 1 #D9D9D9 | 16/16/8/16 | 4 |  |
 | › › Title | 294 x 17 | 17, 17 |  |  |  |  |  | 13 Semi Bold #1A1A1A |
 | › › Line | 294 x 16 | 17, 38 |  |  |  |  |  | 12 Regular #666666 |
 | › › Line | 294 x 16 | 17, 58 |  |  |  |  |  | 12 Regular #666666 |
 | › › Actions | 294 x 52 | 17, 78 |  |  |  | 4/0/0/0 | 8 |  |
-| › Entry: Rice 25kg · deleted on anot | 328 x 135 | 16, 445 | 16 | #FFFFFF | 1 #D9D9D9 | 16/16/8/16 | 4 |  |
+| › Entry: Rice 25kg · deleted, edit held back | 328 x 207 | 16, 461 | 16 | #FFFFFF | 1 #D9D9D9 | 16/16/8/16 | 4 |  |
 | › › Title | 294 x 17 | 17, 17 |  |  |  |  |  | 13 Semi Bold #1A1A1A |
-| › › Line | 294 x 32 | 17, 38 |  |  |  |  |  | 12 Regular #666666 |
-| › › Actions | 294 x 52 | 17, 74 |  |  |  | 4/0/0/0 | 8 |  |
+| › › Line | 294 x 48 | 17, 38 |  |  |  |  |  | 12 Regular #666666 |
+| › › Actions (stacked) | 294 x 108 | 17, 90 |  |  |  | 4/0/0/0 | 8 |  |
+| › › › Restore with this edit | 294 x 48 | 0, 4 | 12 |  | 1.5 #262626 |  |  | 16 Semi Bold #1A1A1A |
+| › › › Keep deleted | 294 x 48 | 0, 60 | 12 |  |  |  |  | 16 Semi Bold #1A1A1A |
+| › Entry: Soy sauce 500ml · delete held back | 328 x 207 | 16, 684 | 16 | #FFFFFF | 1 #D9D9D9 | 16/16/8/16 | 4 |  |
+| › › Title | 294 x 17 | 17, 17 |  |  |  |  |  | 13 Semi Bold #1A1A1A |
+| › › Line | 294 x 48 | 17, 38 |  |  |  |  |  | 12 Regular #666666 |
+| › › Actions (stacked) | 294 x 108 | 17, 90 |  |  |  | 4/0/0/0 | 8 |  |
+| › › › Keep | 294 x 48 | 0, 4 | 12 |  | 1.5 #262626 |  |  | 16 Semi Bold #1A1A1A |
+| › › › Delete anyway | 294 x 48 | 0, 60 | 12 |  |  |  |  | 16 Semi Bold #1A1A1A |
+
+M4 was measured again on 2026-12-25. [M4b](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=145-2435) is the same screen scrolled to the end, with the same sizes.
 
 ### [P5 Switch business (sheet)](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=82-1897)
 
@@ -1179,7 +1287,7 @@ Background #F7F7F7
 |---|---|---|---|---|---|---|---|---|
 | Top Bar | 360 x 64 | 0, 50 |  |  |  | 8/16/8/8 | 8 |  |
 | › Back | 48 x 48 | 8, 8 |  |  |  | 0 |  |  |
-| › › icon/back | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/chevron-left | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | › Title | 224 x 29 | 64, 18 |  |  |  |  |  | 22 Bold #1F1F1F |
 | › Sync Icon (C) | 48 x 48 | 296, 8 |  |  |  |  |  |  |
 | Content | 360 x 381 | 0, 114 |  |  |  | 8/16/110/16 | 16 |  |
@@ -1204,7 +1312,7 @@ Background #F7F7F7
 |---|---|---|---|---|---|---|---|---|
 | Top Bar | 360 x 64 | 0, 50 |  |  |  | 8/16/8/8 | 8 |  |
 | › Back | 48 x 48 | 8, 8 |  |  |  | 0 |  |  |
-| › › icon/back | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/chevron-left | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | › Title | 224 x 29 | 64, 18 |  |  |  |  |  | 22 Bold #1F1F1F |
 | › Sync Icon (C) | 48 x 48 | 296, 8 |  |  |  |  |  |  |
 | Content | 360 x 598 | 0, 114 |  |  |  | 8/16/110/16 | 16 |  |
@@ -1228,7 +1336,7 @@ Background #F7F7F7
 |---|---|---|---|---|---|---|---|---|
 | Top Bar | 360 x 64 | 0, 50 |  |  |  | 8/16/8/8 | 8 |  |
 | › Back | 48 x 48 | 8, 8 |  |  |  | 0 |  |  |
-| › › icon/back | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/chevron-left | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | › Title | 224 x 29 | 64, 18 |  |  |  |  |  | 22 Bold #1F1F1F |
 | › Sync Icon (C) | 48 x 48 | 296, 8 |  |  |  |  |  |  |
 | Content | 360 x 641 | 0, 114 |  |  |  | 8/16/110/16 | 16 |  |
@@ -1356,25 +1464,25 @@ Background #F7F7F7
 |---|---|---|---|---|---|---|---|---|
 | Top Bar | 360 x 64 | 0, 50 |  |  |  | 8/16/8/8 | 8 |  |
 | › Back | 48 x 48 | 8, 8 |  |  |  | 0 |  |  |
-| › › icon/back | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/chevron-left | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | › Title | 224 x 29 | 64, 18 |  |  |  |  |  | 22 Bold #1F1F1F |
 | › Sync Icon (C) | 48 x 48 | 296, 8 |  |  |  |  |  |  |
-| Form | 360 x 650 | 0, 114 |  |  |  | 12/16/110/16 | 16 |  |
+| Form | 360 x 649 | 0, 114 |  |  |  | 12/16/110/16 | 16 |  |
 | › Section: Price | 328 x 170 | 16, 12 |  |  |  | 0 | 12 |  |
 | › › Price Header | 328 x 36 | 0, 0 |  |  |  | 0 | push apart |  |
 | › › Prices | 328 x 78 | 0, 48 |  |  |  | 0 | 12 |  |
 | › › Price Hint | 328 x 32 | 0, 138 |  |  |  |  |  | 12 Regular #666666 |
-| › Section: Barcode (optional) | 328 x 134 | 16, 198 |  |  |  | 0 | 12 |  |
+| › Section: Barcode (optional) | 328 x 133 | 16, 198 |  |  |  | 0 | 12 |  |
 | › › Section Title | 137 x 19 | 0, 0 |  |  |  |  |  | 15 Bold #1A1A1A |
 | › › Form Field (C) | 328 x 103 | 0, 31 |  |  |  | 0 | 8 |  |
-| › Archive Product | 328 x 56 | 16, 348 | 12 |  | 1.5 #262626 | 16/0/16/0 | 8 |  |
+| › Archive Product | 328 x 56 | 16, 347 | 12 |  | 1.5 #262626 | 16/0/16/0 | 8 |  |
 | › › icon/archive | 20 x 20 | 88, 18 |  |  |  |  |  |  |
 | › › Label | 124 x 21 | 116, 18 |  |  |  |  |  | 16 Semi Bold #1A1A1A |
-| › Archive Note | 328 x 16 | 16, 420 |  |  |  |  |  | 12 Regular #666666 |
-| › Delete Product | 328 x 56 | 16, 452 | 12 |  | 1.5 #262626 | 16/0/16/0 | 8 |  |
-| › › icon/delete | 20 x 20 | 92, 18 |  |  |  |  |  |  |
+| › Archive Note | 328 x 16 | 16, 419 |  |  |  |  |  | 12 Regular #666666 |
+| › Delete Product | 328 x 56 | 16, 451 | 12 |  | 1.5 #262626 | 16/0/16/0 | 8 |  |
+| › › icon/trash-2 | 20 x 20 | 92, 18 |  |  |  |  |  |  |
 | › › Label | 116 x 21 | 120, 18 |  |  |  |  |  | 16 Semi Bold #1A1A1A |
-| › Delete Note | 328 x 16 | 16, 524 |  |  |  |  |  | 12 Regular #666666 |
+| › Delete Note | 328 x 16 | 16, 523 |  |  |  |  |  | 12 Regular #666666 |
 | Footer | 360 x 94 | 0, 706 |  | #FFFFFF | top 1 #D1D1D1 | 12/16/28/16 |  |  |
 | › Primary Button (C) | 328 x 53 | 16, 13 | 12 | #333333 |  | 16/16/16/16 |  |  |
 
@@ -1411,7 +1519,7 @@ Background #F7F7F7
 |---|---|---|---|---|---|---|---|---|
 | Top Bar | 360 x 48 | 0, 49 |  |  |  | 0/8/0/8 | 4 |  |
 | › Back | 48 x 48 | 8, 0 |  |  |  | 0 |  |  |
-| › › icon/back | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/chevron-left | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | › Title | 148 x 29 | 60, 10 |  |  |  |  |  | 22 Bold #1A1A1A |
 | › Sync Icon (C) | 48 x 48 | 212, 0 |  |  |  |  |  |  |
 | › Edit (48dp tap area) | 88 x 48 | 264, 0 |  |  |  | 0 |  |  |
@@ -1466,8 +1574,6 @@ Background #F7F7F7
 | › Search | 328 x 52 | 16, 72 | 12 | #FFFFFF | 1 #D1D1D1 | 0/2/0/16 | 12 |  |
 | › › icon/search | 20 x 20 | 17, 16 |  |  |  |  |  |  |
 | › › Placeholder | 203 x 17 | 49, 18 |  |  |  |  |  | 14 Regular #666666 |
-| › › Divider | 1 x 24 | 264, 14 |  | #D9D9D9 |  |  |  |  |
-| › › Scan Button | 48 x 48 | 277, 2 |  |  |  | 0 |  |  |
 | › Filter Chips | 328 x 40 | 16, 140 |  |  |  | 0 | 8 |  |
 | › › Chip All 248 | 73 x 40 | 0, 0 | 999 | #262626 |  | 0/16/0/16 |  |  |
 | › › Chip Running low 3 | 116 x 40 | 81, 0 | 999 | #FFFFFF | 1 #BFBFBF | 0/16/0/16 |  |  |
@@ -1535,7 +1641,33 @@ Background #F7F7F7
 
 ## 4g · Reports
 
-### [R1 Reports — stock report](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=110-2048)
+### [R1 Reports — stock report](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=162-3600)
+
+Background #F7F7F7
+
+| Part | Size | x, y | Radius | Fill | Border | Padding | Gap | Text |
+|---|---|---|---|---|---|---|---|---|
+| Content | 360 x 1054 | 0, 50 |  |  |  | 8/16/126/16 | 16 |  |
+| › Header | 328 x 48 | 16, 8 |  |  |  | 0 | 0 |  |
+| › › Title | 280 x 45 | 0, 2 |  |  |  | 0 | 0 |  |
+| › › Sync Icon (C) | 48 x 48 | 280, 0 |  |  |  |  |  |  |
+| › History / Reports Switch | 328 x 48 | 16, 72 | 12 | #EBEBEB |  | 4/4/4/4 | 4 |  |
+| › › Option History | 158 x 40 | 4, 4 | 9 |  |  | 0 |  |  |
+| › › Option Reports | 158 x 40 | 166, 4 | 9 | #FFFFFF |  | 0 |  |  |
+| › Stock Report Card | 328 x 255 | 16, 136 | 12 | #FFFFFF | 1 #D1D1D1 | 16/0/8/0 | 4 |  |
+| › › Head | 326 x 49 | 1, 17 |  |  |  | 0/16/8/16 | 4 |  |
+| › › Row Category (C) | 326 x 56 | 1, 70 |  |  | bottom 1 #E6E6E6 | 0/12/0/16 | 8 |  |
+| › › Row Products (C) | 326 x 56 | 1, 130 |  |  | bottom 1 #E6E6E6 | 0/12/0/16 | 8 |  |
+| › › Row Stock as of (C) | 326 x 56 | 1, 190 |  |  |  | 0/12/0/16 | 8 |  |
+| › Note | 328 x 16 | 16, 407 |  |  |  |  |  | 12 Regular #666666 |
+| › Report List | 328 x 489 | 16, 439 | 12 | #FFFFFF | 1 #D1D1D1 | 0/16/0/16 | 0 |  |
+| › › Report Row | 294 x 61 | 17, 1 |  |  | bottom 1 #E6E6E6 | 12/0/12/0 | 12 |  |
+| › › › Product | 238 x 36 | 0, 12 |  |  |  | 0 | 4 | 14 Semi Bold #1A1A1A, then 12 Regular #666666 |
+| › › › Stock | 44 x 17 | 250, 22 |  |  |  |  |  | 14 Bold #1A1A1A |
+| › › Report Row | 294 x 61 | 17, 62 |  |  | bottom 1 #E6E6E6 | 12/0/12/0 | 12 |  |
+| › › Report Row | 294 x 61 | 17, 123 |  |  | bottom 1 #E6E6E6 | 12/0/12/0 | 12 |  |
+
+### [Version 1.1: R1b Reports — Create PDF](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=110-2048)
 
 Background #F7F7F7
 
@@ -1556,7 +1688,7 @@ Background #F7F7F7
 | › Primary Button (C) | 328 x 53 | 16, 423 | 12 | #333333 |  | 16/16/16/16 |  |  |
 | › Works offline. Archived  | 328 x 16 | 16, 492 |  |  |  |  |  | 12 Regular #666666 |
 
-### [R2 PDF preview — Print or Share](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=110-2202)
+### [Version 1.1: R2 PDF preview — Print or Share](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=110-2202)
 
 Background #F7F7F7
 
@@ -1564,7 +1696,7 @@ Background #F7F7F7
 |---|---|---|---|---|---|---|---|---|
 | Top Bar | 360 x 64 | 0, 50 |  |  |  | 8/16/8/8 | 8 |  |
 | › Back | 48 x 48 | 8, 8 |  |  |  | 0 |  |  |
-| › › icon/back | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/chevron-left | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | › Title | 224 x 29 | 64, 18 |  |  |  |  |  | 22 Bold #1F1F1F |
 | › Sync Icon (C) | 48 x 48 | 296, 8 |  |  |  |  |  |  |
 | Content | 360 x 614 | 0, 114 |  |  |  | 8/16/110/16 | 16 |  |
@@ -1581,13 +1713,13 @@ Background #F7F7F7
 | › Scroll to see all 7 page | 134 x 16 | 113, 488 |  |  |  |  |  | 12 Regular #666666 |
 | Footer | 360 x 93 | 0, 707 |  | #FFFFFF | top 1 #D1D1D1 | 12/16/24/16 | 12 |  |
 | › Print Button | 160 x 56 | 16, 13 | 12 | #FFFFFF | 1.5 #595959 | 16/16/16/16 | 8 |  |
-| › › icon/print | 20 x 20 | 47, 18 |  |  |  |  |  |  |
+| › › icon/printer | 20 x 20 | 47, 18 |  |  |  |  |  |  |
 | › › Label | 37 x 21 | 75, 18 |  |  |  |  |  | 16 Semi Bold #1A1A1A |
 | › Share Button | 157 x 53 | 188, 13 | 12 | #333333 |  | 16/16/16/16 | 8 |  |
-| › › icon/share | 20 x 20 | 42, 17 |  |  |  |  |  |  |
+| › › icon/share-2 | 20 x 20 | 42, 17 |  |  |  |  |  |  |
 | › › Label | 45 x 21 | 70, 16 |  |  |  |  |  | 16 Semi Bold #FFFFFF |
 
-### [R3 Share — Android's own menu (do ](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=110-2321)
+### [Never build: R3 Share — Android's own menu (do ](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=110-2321)
 
 Background #F7F7F7
 
@@ -1610,7 +1742,7 @@ Background #F7F7F7
 
 ## 4h · Scanner, Help and small states
 
-### [S1 Scan barcode](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=116-2332)
+### [Version 1.1: S1 Scan barcode](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=116-2332)
 
 Background #292929
 
@@ -1618,17 +1750,17 @@ Background #292929
 |---|---|---|---|---|---|---|---|---|
 | Top Bar | 360 x 64 | 0, 50 |  |  |  | 0/8/0/8 | 8 |  |
 | › Close | 48 x 48 | 8, 8 |  |  |  | 0 |  |  |
-| › › icon | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/x | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | › Title | 232 x 29 | 64, 18 |  |  |  |  |  | 22 Bold #FFFFFF |
 | › Light | 48 x 48 | 304, 8 |  |  |  | 0 |  |  |
-| › › icon | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/flashlight | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | Scan Area | 296 x 184 | 32, 264 | 16 | #4D4D4D | 3 #FFFFFF |  |  |  |
 | Scan Line | 264 x 2 | 48, 355 |  | #FFFFFF |  |  |  |  |
 | Hint | 328 x 19 | 16, 472 |  |  |  |  |  | 15 Regular #FFFFFF |
 | Type it instead Button | 328 x 48 | 16, 704 | 12 |  | 1.5 #FFFFFF | 0/16/0/16 |  |  |
 | › Label | 114 x 21 | 107, 14 |  |  |  |  |  | 16 Semi Bold #FFFFFF |
 
-### [S2 Scan — no product has this barc](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=116-2349)
+### [Version 1.1: S2 Scan — no product has this barc](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=116-2349)
 
 Background #292929
 
@@ -1636,10 +1768,10 @@ Background #292929
 |---|---|---|---|---|---|---|---|---|
 | Top Bar | 360 x 64 | 0, 50 |  |  |  | 0/8/0/8 | 8 |  |
 | › Close | 48 x 48 | 8, 8 |  |  |  | 0 |  |  |
-| › › icon | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/x | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | › Title | 232 x 29 | 64, 18 |  |  |  |  |  | 22 Bold #FFFFFF |
 | › Light | 48 x 48 | 304, 8 |  |  |  | 0 |  |  |
-| › › icon | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/flashlight | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | Scan Area | 296 x 184 | 32, 264 | 16 | #4D4D4D | 3 #FFFFFF |  |  |  |
 | Scan Line | 264 x 2 | 48, 355 |  | #FFFFFF |  |  |  |  |
 | Bottom Sheet | 360 x 312 | 0, 488 | 24/24/0/0 | #FFFFFF |  | 12/16/32/16 | 16 |  |
@@ -1654,7 +1786,7 @@ Background #292929
 | › Scan again Button | 328 x 48 | 16, 232 | 12 |  | 1.5 #262626 | 0/16/0/16 |  |  |
 | › › Label | 85 x 21 | 122, 14 |  |  |  |  |  | 16 Semi Bold #1A1A1A |
 
-### [S3 Scan — camera is off](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=116-2380)
+### [Version 1.1: S3 Scan — camera is off](https://www.figma.com/design/A16y49I937FJZKYMOMFZlD/ReStock-App-Design?node-id=116-2380)
 
 Background #F7F7F7
 
@@ -1662,7 +1794,7 @@ Background #F7F7F7
 |---|---|---|---|---|---|---|---|---|
 | Top Bar | 360 x 64 | 0, 50 |  |  |  | 8/16/8/8 | 8 |  |
 | › Back | 48 x 48 | 8, 8 |  |  |  | 0 |  |  |
-| › › icon/back | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/chevron-left | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | › Title | 224 x 29 | 64, 18 |  |  |  |  |  | 22 Bold #1F1F1F |
 | › Sync Icon (C) | 48 x 48 | 296, 8 |  |  |  |  |  |  |
 | Content | 360 x 499 | 0, 114 |  |  |  | 8/16/110/16 |  |  |
@@ -1676,7 +1808,7 @@ Background #F7F7F7
 |---|---|---|---|---|---|---|---|---|
 | Top Bar | 360 x 64 | 0, 50 |  |  |  | 8/16/8/8 | 8 |  |
 | › Back | 48 x 48 | 8, 8 |  |  |  | 0 |  |  |
-| › › icon/back | 24 x 24 | 12, 12 |  |  |  |  |  |  |
+| › › icon/chevron-left | 24 x 24 | 12, 12 |  |  |  |  |  |  |
 | › Title | 224 x 29 | 64, 18 |  |  |  |  |  | 22 Bold #1F1F1F |
 | › Sync Icon (C) | 48 x 48 | 296, 8 |  |  |  |  |  |  |
 | Content | 360 x 583 | 0, 114 |  |  |  | 8/16/110/16 | 16 |  |

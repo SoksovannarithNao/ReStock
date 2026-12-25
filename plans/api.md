@@ -6,7 +6,8 @@
 -   Every request sends the app version in the `X-App-Version` header
     (for example `1.4.0`). If it is below the server's minimum version,
     the server answers `426` with code `update_required`. The app shows
-    **Update needed** and keeps all local data and its sync queue.
+    **Update needed** (screen 02c) and keeps all local data and its sync
+    queue.
 -   Times are UTC, written as ISO 8601 with milliseconds
     (`2026-12-17T04:00:00.000Z`). Quantities are whole thousandths,
     prices whole cents or riel, IDs lowercase UUIDv7 (see
@@ -32,13 +33,14 @@ Every failed request returns:
 
 | HTTP | Codes                                                                 |
 |------|-----------------------------------------------------------------------|
-| 400  | `invalid_input`, `confirm_text_wrong`                                 |
+| 400  | `invalid_input`, `invalid_phone`, `confirm_text_wrong`                |
 | 401  | `reauth_required`, `token_missing`, `token_expired`, `token_invalid`, `token_revoked`, `login_failed`, `code_wrong`, `code_expired` |
 | 403  | `email_not_verified`, `account_deleted`, `business_deleted`, `not_allowed` |
 | 404  | `not_found`                                                           |
-| 409  | `business_limit`                                       |
+| 409  | `business_limit`, `google_mismatch`                                   |
 | 426  | `update_required`                                                     |
 | 429  | `rate_limited` (with `Retry-After` in seconds)                        |
+| 503  | `phone_login_unavailable`                                             |
 
 ## 2. Tokens
 
@@ -79,11 +81,12 @@ Login, Google login, phone login and email verification all return:
   "refresh_expires_at": "…",
   "account_token": "…",
   "account_token_expires_at": "…",
-  "account": { "id": "…", "email": "…", "deleted_at": null, "erase_at": null }
+  "account": { "id": "…", "email": "…", "phone": null, "deleted_at": null, "erase_at": null }
 }
 ```
 
-If `account.deleted_at` is set, the app shows **Restore account**,
+`email` is null for a phone-only account, `phone` for an account with no
+phone login. If `account.deleted_at` is set, the app shows **Restore account**,
 **Erase now** and **Log out**. Until the account is restored, the
 server refuses every other endpoint with `account_deleted`.
 
@@ -91,18 +94,22 @@ server refuses every other endpoint with `account_deleted`.
 
 | Method + path                    | Body                                     | Result |
 |----------------------------------|------------------------------------------|--------|
-| `POST /v1/auth/register`         | `email`, `password`, `phone?`, `device_id` | `202`; a 6-digit code is emailed. No tokens yet. |
-| `POST /v1/auth/verify-email`     | `email`, `code`, `device_id`             | Login result |
+| `POST /v1/auth/register`         | `email`, `password`, `device_id`         | `202`; a 6-digit code is emailed. No tokens yet. |
+| `POST /v1/auth/verify-email`     | `email`, `code`, `device_id`, `device_name?` | Login result |
 | `POST /v1/auth/resend-code`      | `email`, `purpose` (`verify_email` or `reset_password`) | `202` |
-| `POST /v1/auth/login`            | `email`, `password`, `device_id`         | Login result, or `403 email_not_verified` (a fresh code is sent) |
-| `POST /v1/auth/google`           | `id_token`, `device_id`                  | Login result |
+| `POST /v1/auth/login`            | `email`, `password`, `device_id`, `device_name?` | Login result, or `403 email_not_verified` (a fresh code is sent) |
+| `POST /v1/auth/google`           | `id_token`, `device_id`, `device_name?`  | Login result |
 | `POST /v1/auth/phone/send-code`  | `phone`, `device_id`                     | `202`; a 6-digit code is sent to the phone (v1: written to the server log, see below). `503 phone_login_unavailable` in prod |
-| `POST /v1/auth/phone/verify`     | `phone`, `code`, `device_id`             | Login result |
+| `POST /v1/auth/phone/verify`     | `phone`, `code`, `device_id`, `device_name?` | Login result |
 | `POST /v1/auth/forgot-password`  | `email`                                  | `202`; a 6-digit code is emailed |
+| `POST /v1/auth/check-reset-code` | `email`, `code`                          | `204` when the code is right, else `401 code_wrong` or `code_expired` |
 | `POST /v1/auth/reset-password`   | `email`, `code`, `new_password`, `device_id` | `204`; no tokens, the owner logs in with the new password |
 | `POST /v1/auth/refresh`          | `refresh_token`, `device_id`             | New `refresh_token` + `account_token` |
 | `POST /v1/auth/logout`           | `refresh_token`                          | `204`; revokes this device's token |
 
+-   **Phone name:** `device_name` is the phone's own name, such as
+    "Galaxy A15" (at most 100 characters). Each successful login saves it
+    in `devices` (`data_model.md` §2.2a).
 -   **Email verification:** no tokens are issued until the email is
     verified. Logging in with an unverified email sends a fresh code and
     the app shows the code screen.
@@ -129,6 +136,11 @@ server refuses every other endpoint with `account_deleted`.
     -   `code_hash` is an HMAC with a server key (a plain hash of 6
         digits can be reversed), compared in constant time.
     -   A correct reset code also marks the email verified.
+    -   **Check reset code** lets the app show a wrong code on the code
+        screen, before the owner types a new password. A wrong code
+        counts as a try. A right code does not count and is not used up:
+        `reset-password` checks the same code again and uses it. An
+        unknown email answers `code_wrong`, like any wrong code.
 -   **Phone login** (sign-up and login are the same step):
     -   `phone` is normalised to E.164 (Cambodia `+855` when no country
         code is typed). Invalid numbers answer `400 invalid_phone`.
@@ -157,7 +169,7 @@ server refuses every other endpoint with `account_deleted`.
         removed. Linking sets `email_verified_at`, kills open codes and
         sets `tokens_valid_after`.
     -   If the account is already linked to a different Google account,
-        the link is refused.
+        the link is refused with `409 google_mismatch`.
 -   **Rate limits** (no account lockout, so nobody can lock the real
     owner out):
     -   Emailed and phone codes: at most 1 per minute, 5 per hour and 10
@@ -183,11 +195,16 @@ server refuses every other endpoint with `account_deleted`.
         revokes that device's whole token chain
         (`revoked_reason = reuse_detected`) and is logged.
     -   A revoked token answers `401 token_revoked` with a `reason`:
-        -   `account_deleted`: the phone locks every business file and
-            its queue read-only and keeps them. It shows **Restore
+        -   `account_deleted`: the answer also carries `erase_at`, the
+            erase date, and the phone saves it in `app.db`
+            (`data_model.md` §3.2). The phone locks every business file
+            and its queue read-only and keeps them. It shows **Restore
             account**, **Erase now** and **Log out**. Restore unlocks
-            them and uploads the waiting changes.
-        -   `account_erased`: the phone deletes all local data.
+            them and uploads the waiting changes. This phone's login no
+            longer works, so Restore account and Erase now first open
+            the login screen.
+        -   `account_erased`: the phone clears the same data as a log
+            out (`data_model.md` §3.1).
         -   any other reason: the phone shows **Sign in to sync**.
     -   On erase, the account's `refresh_tokens` rows are kept with
         `account_id` cleared and `revoked_reason = account_erased`, so
@@ -199,23 +216,27 @@ server refuses every other endpoint with `account_deleted`.
 | Method + path                       | Body               | Result |
 |-------------------------------------|--------------------|--------|
 | `GET /v1/account`                   |                    | `id`, `email`, `phone`, `has_password`, `google_linked`, `deleted_at`, `erase_at` |
-| `GET /v1/account/delete-summary`    |                    | Each business with its product and movement counts |
-| `POST /v1/account/confirm-code`     |                    | `202`; emails a 6-digit `confirm_delete` code |
+| `GET /v1/account/devices`           |                    | `[{ device_id, name }]` for every phone that has logged in |
+| `GET /v1/account/delete-summary`    |                    | Each business with its product, movement and category counts |
+| `POST /v1/account/confirm-code`     |                    | `202`; sends a 6-digit `confirm_delete` code by email, or to the phone if the account has no email |
 | `POST /v1/account/delete`           | `confirm: "DELETE"`, `proof?` | `204`; locks the account and revokes every refresh token (`account_deleted`); phones lock their data read-only |
 | `POST /v1/account/restore`          |                    | `204` |
 | `POST /v1/account/erase`            | `confirm: "DELETE"`, `proof?` | `204`; erases at once (`data_model.md` §2.4 Erase) |
 
+-   The app downloads the phone names with the business list and keeps
+    them in `app.db`. A phone with no name is shown as "another phone".
 -   **Prove it's you:** Delete account and every Erase now (account or
     business) need a login from the last 5 minutes. Otherwise the app
     asks again for the password, Google sign-in, or a 6-digit code
-    emailed to the owner (purpose `confirm_delete`), and the request
+    sent to the owner (purpose `confirm_delete`), and the request
     carries that proof. Access tokens carry `auth_time` (the real
     login time; refresh does not change it). `proof` is one of
     `{ "password": … }`, `{ "google_id_token": … }` or
     `{ "code": … }`; without a recent login or a valid proof the
     server answers `401 reauth_required`.
 -   After Delete account or any Erase now, the owner gets a
-    confirmation email saying what was deleted or erased.
+    confirmation email saying what was deleted or erased, if the account
+    has an email.
 -   While the account is deleted, only `GET /v1/account`, confirm-code, restore, erase,
     `POST /v1/auth/refresh` and `POST /v1/auth/logout` work. Refresh
     gives no business passes.
@@ -226,7 +247,8 @@ server refuses every other endpoint with `account_deleted`.
 |--------------------------------------------|--------------------------------------|--------|
 | `GET /v1/businesses`                       |                                      | Every business not yet erased: `id`, `name`, `kind`, `time_zone`, `deleted_at`, `erase_at` |
 | `POST /v1/businesses`                      | `id`, `name`, `kind?`, `time_zone?`  | The business, or `409 business_limit` |
-| `GET /v1/businesses/{id}/delete-summary`   |                                      | Product and movement counts |
+| `PATCH /v1/businesses/{id}`                | `name?`, `kind?`                     | The updated business |
+| `GET /v1/businesses/{id}/delete-summary`   |                                      | Product, movement and category counts |
 | `POST /v1/businesses/{id}/delete`          | `confirm: "DELETE"`                  | `204` |
 | `POST /v1/businesses/{id}/restore`         |                                      | `204` |
 | `POST /v1/businesses/{id}/erase`           | `confirm: "DELETE"`, `proof?`        | `204` |
@@ -235,6 +257,12 @@ server refuses every other endpoint with `account_deleted`.
 -   `POST /v1/businesses` is safe to resend: the same `id` returns the
     existing business only if it belongs to the same account. Otherwise
     it answers `400 invalid_input` with no data.
+-   **Update business** changes the name, the kind or both; a field left
+    out stays as it is, and `kind: null` clears it. An empty body or an
+    empty name answers `400 invalid_input`; a deleted business answers
+    `403 business_deleted`. It needs internet and does not use the sync
+    queue: the last save wins. Other phones get the change from
+    `GET /v1/businesses`.
 -   Creating a business locks the account row, so two requests at once
     can't pass the limit of 3.
 -   A business missing from `GET /v1/businesses` has been erased; the

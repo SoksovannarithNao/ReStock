@@ -1,4 +1,4 @@
-# Stock Management App --- Feature Planning (v3)
+# ReStock --- Sync Feature Planning (v3)
 
 ## 1. Authentication
 
@@ -32,10 +32,14 @@
     complete when the device's cursor reaches that target.
 -   Products become visible as they are successfully downloaded and
     saved locally.
--   The Products page displays synchronization progress, such as the
-    number and percentage of products downloaded.
--   A product is counted as downloaded only after it has been saved
+-   The Products page displays synchronization progress as a percentage
+    of all records. The total is approximate, so the page never shows
+    "120 of 248 products".
+-   A record is counted as downloaded only after it has been saved
     successfully to the local database.
+-   Until initial synchronization is complete, stock numbers are hidden
+    and Stock In, Stock Out, Adjust and changing a product's unit are
+    disabled, because the stock movements may not all have arrived yet.
 -   The application indicates when synchronization is complete or has
     failed.
 
@@ -223,8 +227,12 @@ the owner.
 -   The **More** tab shows a badge when there are unseen entries, and
     the conflict log in Settings shows how many, such as "2 overwritten
     edits".
--   Each entry offers **Restore** and **Dismiss**. Restore sends an
-    ordinary update operation that sets the replaced value again.
+-   An overwrite entry offers **Restore** and **Dismiss**. Restore sends
+    an ordinary update operation that sets the replaced value again.
+-   The two delete entries have no Dismiss, only their own buttons (see
+    above). **Restore with this edit** saves the status restored. **Keep
+    deleted**, **Keep** and **Delete anyway** save dismissed; Delete
+    anyway also sends a new delete with the current version.
 -   A status change (seen, restored, dismissed) is queued and uploaded
     like any other update. Status only moves forward (unseen, then seen,
     then restored or dismissed), so the server keeps the furthest

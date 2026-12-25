@@ -1,10 +1,12 @@
-# Stock Management App --- Technical Stack
+# ReStock --- Technical Stack
 
 ## 1. Mobile Application
 
 -   The mobile application is built with Flutter.
 -   The local database is SQLite, accessed through Drift.
 -   State management uses Riverpod.
+-   All icons come from Lucide, through the `lucide_icons_flutter`
+    package. The only exception is Google's logo on the sign-in button.
 
 ## 2. Backend
 
@@ -36,7 +38,7 @@
     internet connection becomes available.
 -   While the application is closed, background synchronization uses the
     `workmanager` package and runs when the device is online. Android
-    usually runs it within minutes; iOS runs it only when the operating
+    runs it at most every 15 minutes; iOS runs it only when the operating
     system allows.
 
 ## 5. Shared Data Format
