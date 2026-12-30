@@ -41,7 +41,7 @@ Every failed request returns:
 | 400  | `invalid_input`, `invalid_phone`, `confirm_text_wrong`                |
 | 401  | `reauth_required`, `token_missing`, `token_expired`, `token_invalid`, `token_revoked`, `login_failed`, `code_wrong`, `code_expired` |
 | 403  | `email_not_verified`, `account_deleted`, `business_deleted`, `not_allowed` |
-| 404  | `not_found`                                                           |
+| 404  | `not_found`, `email_not_found`                                        |
 | 409  | `business_limit`, `google_mismatch`                                   |
 | 426  | `update_required`                                                     |
 | 429  | `rate_limited` (with `Retry-After` in seconds)                        |
@@ -106,7 +106,7 @@ server refuses every other endpoint with `account_deleted`.
 | `POST /v1/auth/google`           | `id_token`, `device_id`, `device_name?`  | Login result |
 | `POST /v1/auth/phone/send-code`  | `phone`, `device_id`                     | `202`; a 6-digit code is sent to the phone (v1: written to the server log, see below). `503 phone_login_unavailable` in prod |
 | `POST /v1/auth/phone/verify`     | `phone`, `code`, `device_id`, `device_name?` | Login result |
-| `POST /v1/auth/forgot-password`  | `email`                                  | `202`; a 6-digit code is emailed |
+| `POST /v1/auth/forgot-password`  | `email`                                  | `202`; a 6-digit code is emailed. `404 email_not_found` when no account uses the email |
 | `POST /v1/auth/check-reset-code` | `email`, `code`                          | `204` when the code is right, else `401 code_wrong` or `code_expired` |
 | `POST /v1/auth/reset-password`   | `email`, `code`, `new_password`, `device_id` | `204`; no tokens, the owner logs in with the new password |
 | `POST /v1/auth/refresh`          | `refresh_token`, `device_id`             | New `refresh_token` + `account_token` |
@@ -129,8 +129,12 @@ server refuses every other endpoint with `account_deleted`.
     with no password (Google only) all answer `401 login_failed`, with
     the same timing (a dummy password hash is run).
     `email_not_verified` is returned only after a correct password.
-    Forgot password and resend code always answer `202`, even for an
-    unknown email or a Google-only account.
+-   **Forgot password** answers `404 email_not_found` when no account uses
+    the email, so a typing mistake is seen at once (owner's decision,
+    2026-12-30). This does show whether an email uses ReStock, so each
+    unknown email counts as a failed try for the IP (rate limits below).
+    A Google-only account still answers `202`. Resend code always
+    answers `202`.
 -   **Codes:** 6 digits, valid 15 minutes, dead after 5 wrong tries
     (`auth_codes`).
     -   A new code kills older codes of the same purpose; verify accepts
@@ -140,6 +144,9 @@ server refuses every other endpoint with `account_deleted`.
         RETURNING`) before the code is compared.
     -   `code_hash` is an HMAC with a server key (a plain hash of 6
         digits can be reversed), compared in constant time.
+    -   `code_expired` is answered only when the code typed is the right
+        one. Any other code, a dead code and an unknown email all answer
+        `code_wrong`.
     -   A correct reset code also marks the email verified.
     -   **Check reset code** lets the app show a wrong code on the code
         screen, before the owner types a new password. A wrong code
@@ -180,7 +187,9 @@ server refuses every other endpoint with `account_deleted`.
     -   Emailed and phone codes: at most 1 per minute, 5 per hour and 10
         per day per email or phone number.
     -   Failed logins and wrong codes: growing waits per email (from any
-        IP) and per IP.
+        IP) and per IP. Logins per email: 5 in 5 minutes, 10 an hour, 30
+        a day; a right password clears them. Per IP: 50 failures in 5
+        minutes, 200 an hour.
     -   Each IP has an hourly cap on all auth endpoints, kept loose
         because many mobile users share one IP.
     -   Fastify trusts `X-Forwarded-For` only from the real proxy, so the
@@ -538,7 +547,7 @@ This section lists where each protection lives.
 | Another business's data        | Business and account ID from the pass, composite keys, owner check on every `{id}`, fixed column list in pull |
 | Replayed or altered op         | `applied_ops` with op hash, same transaction as the apply, no upsert on create, undelete tied to an unanswered conflict |
 | Code brute force               | 5 tries counted atomically, newest code only, HMAC, rate limits incl. 10 codes a day |
-| Email probing                  | Same login error and timing, `202` on forgot password and resend code |
+| Email probing                  | Same login error and timing, `202` on register and resend code. Forgot password does say when an email is unknown; unknown emails are limited per IP |
 | Email squatting                | Re-register replaces an unverified password; reset and Google link mark the email verified |
 | Google account mix-up          | Look up by `google_sub` first, refuse a second Google account |
 | Deleted account or business    | Database checks per request, inside each op's transaction |

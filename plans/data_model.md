@@ -71,6 +71,8 @@ One row per logged-in device.
 | revoked_at   | timestamptz | set on log out, rotation, password reset or account delete |
 | revoked_reason | text      | `logout`, `rotation`, `password_reset`, `reuse_detected`, `account_deleted` or `account_erased` |
 | replaced_by  | uuid        | the new token's row after rotation            |
+| auth_time    | timestamptz | the real login time; copied at each refresh   |
+| next_token_enc | bytea     | the new token, encrypted (AES-256-GCM), for the 60-second grace; cleared when the new token is used |
 
 -   Each refresh swaps the token for a new one and revokes the old row.
     For 60 seconds after that, the old token still returns the same new

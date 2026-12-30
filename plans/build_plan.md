@@ -7,11 +7,13 @@ files each step names; if this file differs from them, stop and ask.
 Barcode scanning and PDF export are version 1.1 (`version_1_1.md`). Do
 not build them here.
 
-Status on 2026-12-25: only the project setup is done (an empty app
-screen, `GET /v1/health`, CI). No screen is built.
+Status on 2026-12-30: the login without Google is built (see "First test
+build"). No other screen is built.
 
 ## How to use it
 
+0.  While "First test build" below is not done, take its first part that
+    is not **Done**. Rule 2 does not apply to it.
 1.  Take the first step that is not **Done**. Read only the files and
     screens it names, and open each screen in Figma before building it
     (links: `design/DESIGN_CHANGES.md`, "Where the design is").
@@ -64,6 +66,75 @@ Version 1 is not finished until all but the last row are done.
 | Resend account and email domain | real emails, for the full run in 12-4 | the fake email sender in tests |
 | Terms and Privacy pages, with their web address | a public release | both links open a simple placeholder page in the app |
 
+## First test build
+
+The owner decided on 2026-12-30 to build a small app that works first,
+test it, and then go on from there: **login first, without Google**, then
+the owner tests it, then the rest. **Until the test build is done, follow
+this order instead of the step order below.** Each part builds only what
+its row says. The rest of the step is built afterwards.
+
+| Part | What | From step | Status |
+|------|------|-----------|--------|
+| T1 | Login: register, log in by email or phone, change a forgotten password, log out | 1, 2, 4 | Built 2026-12-30, waiting for the owner's test |
+| T2 | The rest of the base: shared components | 1 | Not started |
+| T3 | First business, phone database, stock calculation, sync queue | 3, 4, 5 | Not started |
+| T4 | Menu, Home and Products | 6 | Not started |
+| T5 | Add, view and edit a product | 7 | Not started |
+| T6 | Record stock, History | 8 | Not started |
+| T7 | Small sync: server and app | 3, 5 | Not started |
+| T8 | The owner tests it on two phones | | Not started |
+
+Do not start T2 until the owner has tested T1.
+
+### Login (T1)
+
+-   **Not built yet:** Google login (hidden on 05 and 06), the splash
+    (01, 02), choosing the language on first launch (02b), Update needed
+    (02c), the first business (M5), a deleted account (X4), and real
+    emails.
+-   After login the app opens a **test page** (`logged_in_screen.dart`).
+    It is not in Figma. T4 replaces it with Home.
+-   Email and phone codes are written to the server log
+    (`EMAIL_SENDER=log`, `SMS_SENDER=log`).
+-   The dark theme can be chosen and is remembered, but looks the same as
+    light until its colours are chosen.
+-   **To run it:** open Docker Desktop, then `pnpm server:setup` (once),
+    `pnpm dev`, and in `mobile/` the run command from `CLAUDE.md`.
+
+### Small sync (T7)
+
+It uses the real sync operation format, queue, tables and download cursor
+(`api.md` §6, §7; `data_model.md` §2, §3.4, §3.5), so the full sync is
+added to it later without starting again.
+
+| In the small sync | Added later |
+|-------------------|-------------|
+| Upload new products, categories and movements, and product edits | Deletes, restore |
+| Sending the same change twice saves it once | Upload lock and rate limits |
+| The newest edit of a field wins; prices are one block | Conflict log and its screens, delete against edit |
+| Download changes in pages, from the saved cursor | First sync progress, hiding stock during it |
+| Sync when the app opens, after a change, and every 30 seconds while open | Sync while the app is closed |
+| A failed upload stays in the queue and is tried at the next sync | Longer waits between tries |
+| One business for each account | Several businesses |
+
+-   Movements are never merged or overwritten: both phones' entries count.
+-   The data of the test build may be thrown away.
+
+### The test build is done when
+
+1.  With no internet, a product can be added, stock recorded, and both are
+    still there after closing the app.
+2.  With internet back, both show on a second phone within about 30
+    seconds, with the same stock number.
+3.  Two phones that each record stock offline end with the same number.
+4.  Tests cover the stock calculation, sending twice, and point 3.
+5.  The owner has tried it and said what to change.
+
+Then go through the steps below from step 1, and build what is still
+missing in each. Tick a box in `version_1.md` only when its whole check
+passes, not because the test build has a part of it.
+
 ## Overview
 
 | Step | What | Status |
@@ -93,9 +164,6 @@ Version 1 is not finished until all but the last row are done.
 -   **Screens:** 5 · Components.
 -   **Rules:** Design (all), Flow §3, §3b, §4, `requirement.md` §4,
     `data_model.md` §3.1, §3.2.
--   **Small points:** `requirement.md` §9.2 says CI runs `build_runner`
-    and checks that nothing changed, but `ci.yml` does not do it yet. Add
-    it with the first generated Dart code (`app.db`).
 -   **Done when:** `version_1.md` 1-1 to 1-5 are ticked.
 
 ### 2. Server: database and login
@@ -104,11 +172,12 @@ Version 1 is not finished until all but the last row are done.
     `SMS_SENDER` to `server/.env.example`.
 -   **Rules:** `data_model.md` §1, §2; `api.md` §1--4, §8;
     `requirement.md` §5.
--   **Small points:** answer `code_expired` only when the code typed is
-    the right one. Any other wrong code answers `code_wrong`, so nobody can
-    learn that an email has an account. Write this in `api.md` §3.
-    The words of the emails are not written yet. Write them in Khmer and
+-   **Small points:** the words of the emails are not written yet. Write them in Khmer and
     English, and show the owner before using them.
+-   **Before staging:** `TRUST_PROXY` must take the client IP from
+    `Fly-Client-IP` (`requirement.md` §5.5); now it only turns on
+    Fastify's own setting. Also remove phone accounts that were never
+    verified after 7 days, and old `rate_limits` rows.
 -   **Done when:** `version_1.md` 2-1 to 2-4 are ticked.
 
 ### 3. Server: businesses and sync

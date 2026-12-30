@@ -235,6 +235,7 @@ grace token.
 
 | Name                     | Notes |
 |--------------------------|-------|
+| `APP_ENV`                | `local`, `staging` or `prod`; counts as `prod` when not set |
 | `DATABASE_URL`           | transaction pooler URL |
 | `DATABASE_URL_MIGRATE`   | session pooler / direct URL, migrations only |
 | `JWT_PRIVATE_KEYS`       | Ed25519 keys as JWK set with `kid`; the newest signs, all verify |
@@ -243,6 +244,7 @@ grace token.
 | `GRACE_ENC_KEY`          | 32 random bytes, AES-256-GCM for the 60-second grace token |
 | `GOOGLE_CLIENT_IDS`      | allowed `aud` values for Google ID tokens |
 | `RESEND_API_KEY`         | |
+| `EMAIL_SENDER`           | `log`: emailed codes are written to the server log. Refused in prod. A Resend sender is added later |
 | `EMAIL_FROM`             | sender on the verified domain |
 | `SMS_SENDER`             | `log` in local and staging (v1: phone codes are written to the server log, no SMS cost). Prod refuses `log`; phone login stays off there until a real sender is added |
 | `MIN_APP_VERSION`        | below it, requests get `426 update_required` |

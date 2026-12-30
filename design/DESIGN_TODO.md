@@ -38,15 +38,14 @@ All of it is written up in `RESTOCK_SCREEN_FLOW.md` sections 2–6.
 
 1. Barcode in v1 (replaces SKU), typed only; scanning is version 1.1 (2026-12-25); product photos later.
 2. Register: email code first, then New business (M5). No shop name on Register.
-3. Never say an email already has an account (E4 removed).
+3. Register never says an email already has an account (E4 removed). Forgot password does say when no account uses the email (2026-12-30).
 4. Adjust reason is saved in the note.
 5. Keep Theme and Help & feedback; low-stock push alerts and CSV export later.
 6. No Record stock button on Products (Home and Product Detail have it).
 7. Search covers product names and barcodes; History searches by product.
 8. One Restock card; negative stock counts as Out of stock and is tagged "Count needed" (15e).
 
-**When building:** `shared/schema/sync_op.schema.json` still says `sku`. Rename it to `barcode`
-and run `pnpm codegen`.
+**Done 2026-12-30:** `sku` is renamed to `barcode` in `shared/schema/sync_op.schema.json`.
 
 **Version 1.1 only** (`plans/version_1_1.md`): a barcode scanner package, and a PDF and a print / share
 package (`pdf` and `printing` are the candidates; test Khmer product names first).
