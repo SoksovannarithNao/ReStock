@@ -1,4 +1,120 @@
 {
   "@@locale": "en",
-  "appTitle": "ReStock"
+  "appTitle": "ReStock",
+  "welcomeTitle": "Welcome to ReStock",
+  "loginWithPhone": "Log in with your phone number.",
+  "loginWithEmail": "Log in with your email.",
+  "phoneNumber": "Phone number",
+  "email": "Email",
+  "password": "Password",
+  "useEmail": "Use email instead",
+  "usePhone": "Use phone number instead",
+  "forgotPassword": "Forgot password?",
+  "logIn": "Log in",
+  "newToReStock": "New to ReStock?",
+  "createAccount": "Create account",
+  "offlineNote": "Internet is needed the first time. After that, ReStock works offline.",
+  "continueLabel": "Continue",
+  "retry": "Retry",
+  "enterCode": "Enter the code",
+  "codeSentTo": "We sent a 6-digit code to {destination}.",
+  "@codeSentTo": {
+    "placeholders": {
+      "destination": {
+        "type": "String"
+      }
+    }
+  },
+  "wrongNumber": "Wrong number? Edit",
+  "wrongEmail": "Wrong email? Edit",
+  "codeExpires": "The code expires in 15 minutes.",
+  "verify": "Verify",
+  "didntGetIt": "Didn't get it?",
+  "resendIn": "Resend in {time}",
+  "@resendIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "resend": "Resend",
+  "sendNewCode": "Send new code",
+  "registerTitle": "Create your account",
+  "registerSubtitle": "Set up your shop in under a minute.",
+  "passwordHint": "At least 8 characters.",
+  "haveAccount": "Already have an account?",
+  "forgotSubtitle": "Enter your email. We'll send you a 6-digit code to reset it.",
+  "sendCode": "Send code",
+  "backToLogin": "Back to log in",
+  "newPasswordTitle": "Set a new password",
+  "newPasswordSubtitle": "Choose a password you have not used before.",
+  "newPassword": "New password",
+  "savePassword": "Save password",
+  "passwordUpdated": "Password updated",
+  "wrongLogin": "Wrong email or password. Try again or reset your password.",
+  "wrongCode": "Wrong code. Check the message and try again. {count} tries left.",
+  "@wrongCode": {
+    "placeholders": {
+      "count": {
+        "type": "int"
+      }
+    }
+  },
+  "codeExpired": "This code has expired. Send a new one.",
+  "passwordShort": "Too short. Use at least 8 characters.",
+  "noInternet": "No internet connection",
+  "noInternetFirst": "Connect to Wi-Fi or mobile data to log in the first time. After that, ReStock works offline.",
+  "tooManyCodes": "Too many wrong codes. Send a new one.",
+  "tooManyLogins": "Too many tries. Try again in {time}, or reset your password.",
+  "@tooManyLogins": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "tryAgainIn": "Try again in {time}.",
+  "@tryAgainIn": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "wrongPhoneInput": "This phone number is not right. Check it and try again.",
+  "wrongEmailInput": "This email is not right. Check it and try again.",
+  "emailNotFound": "No account uses this email. Check the spelling, or create an account.",
+  "somethingWrong": "Something went wrong",
+  "somethingWrongMessage": "ReStock could not finish this. Wait a minute, then try again.",
+  "noInternetMessage": "Check your Wi-Fi or mobile data, then try again.",
+  "tooManyTries": "Too many tries. Try again in {time}.",
+  "@tooManyTries": {
+    "placeholders": {
+      "time": {
+        "type": "String"
+      }
+    }
+  },
+  "phoneLoginOff": "Phone login is not working right now. Use email instead.",
+  "sendingCode": "Sending code…",
+  "loggingIn": "Logging in…",
+  "checking": "Checking…",
+  "saving": "Saving…",
+  "notReady": "This page is not ready yet.",
+  "logOut": "Log out",
+  "termsBefore": "By creating an account you agree to the ",
+  "terms": "Terms",
+  "termsBetween": " and ",
+  "privacyPolicy": "Privacy Policy",
+  "termsAfter": ".",
+  "showPassword": "Show password",
+  "hidePassword": "Hide password",
+  "back": "Back",
+  "lightTheme": "Light theme",
+  "darkTheme": "Dark theme",
+  "testTitle": "You are logged in",
+  "testSubtitle": "This is a test page. Home comes here later.",
+  "testCheck": "Check with the server",
+  "testOk": "The server knows this login"
 }

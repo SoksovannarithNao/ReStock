@@ -11,6 +11,7 @@
     "lint": "pnpm --filter server lint",
     "typecheck": "pnpm --filter server typecheck",
     "test": "pnpm --filter server test",
-    "build": "pnpm --filter server build"
+    "build": "pnpm --filter server build",
+    "server:setup": "pnpm --filter server env:dev && pnpm --filter server db:up && pnpm --filter server db:migrate"
   }
 }

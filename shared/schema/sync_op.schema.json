@@ -155,7 +155,7 @@
             }
           ]
         },
-        "sku": {
+        "barcode": {
           "type": [
             "string",
             "null"
@@ -256,7 +256,7 @@
           "name",
           "unit",
           "category_id",
-          "sku",
+          "barcode",
           "price",
           "low_stock_level",
           "archived",

@@ -15,8 +15,9 @@
 -   Registering with an email address requires verification: the app
     emails a 6-digit code, and the owner types it in the app.
 -   **Forgot password** on the login screen emails a 6-digit code. The
-    owner types the code and sets a new password. Owners who use Google
-    sign-in do not need this.
+    owner types the code and sets a new password. If no account uses the
+    email, the app says so. Owners who use Google sign-in do not need
+    this.
 -   **Phone login:** the owner types a phone number (Cambodia, +855 by
     default) and gets a 6-digit code to type in the app. One screen is
     used to enter codes for both phone and email.

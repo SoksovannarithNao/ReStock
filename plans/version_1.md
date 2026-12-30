@@ -76,8 +76,9 @@ A function is done only when its own check **and** all of these are true:
 -   [ ] **2-1 Auth and account endpoints.** Every endpoint in `api.md` §3
     and §4 has a test on a real PostgreSQL, for success and for each
     error code. Emails are in the language the app sends. *Test*
--   [ ] **2-2 Private accounts.** Register, login, forgot password and
-    resend code never reveal whether an email has an account. *Test*
+-   [ ] **2-2 Private accounts.** Register, login and resend code never
+    reveal whether an email has an account. Forgot password does say when
+    no account uses the email, and limits how many can be tried. *Test*
 -   [ ] **2-3 Codes and limits.** A code dies after 15 minutes or 5 wrong
     tries, only the newest works, and going over a limit answers
     `429 rate_limited`. *Test*

@@ -236,7 +236,7 @@ Errors are states of existing screens, not new screens or routes. Greyscale in t
 
 Rules:
 - Show a field error after the user leaves the field or presses the button, not while typing.
-- **Never say that an email already has an account.** Register always goes on to Enter Code; the owner of an existing account gets an email saying so instead (api.md). E4 was removed for this reason.
+- **Register never says that an email already has an account.** It always goes on to Enter Code; the owner of an existing account gets an email saying so instead (api.md). E4 was removed for this reason. Only 07 Forgot Password says when no account uses an email (owner's decision, 2026-12-30).
 - **Google account mismatch** (`409 google_mismatch`): the Alert Banner, as in E6: "Can't use this Google account" / "This email is linked to a different Google account. Log in with that one."
 - Keep what the user typed (except clear the code boxes after a wrong code).
 - Error messages say what went wrong **and** what to do next.
@@ -250,6 +250,7 @@ Draft words from 2026-12-26: the owner still has to check them. They use the com
 |---|---|
 | The phone number is not valid (`400 invalid_phone`; also checked on the phone) | Field Error on 03: "This phone number is not right. Check it and try again." |
 | The email is not valid (checked on the phone) | Field Error on 05, 06, 07: "This email is not right. Check it and try again." |
+| No account uses the email (`404 email_not_found`) | Field Error on 07: "No account uses this email. Check the spelling, or create an account." |
 | Wrong password on X3 | Field Error: "Wrong password. Try again." |
 | Server error (any `5xx` not named here), no answer in time, or an error code not named in the plan files | "Something went wrong" / "ReStock could not finish this. Wait a minute, then try again." |
 | No internet after a button is pressed, not on first login (that is E6) | "No internet connection" / "Check your Wi-Fi or mobile data, then try again." |
